@@ -41,6 +41,12 @@ backend/
   * `symptoms.py`: Symptom extraction, diagnosis generation, and triage recommendations.
   * `users.py`: Profile retrievals, preferences update, and demographic updates.
   * `admin.py`: Administrative dashboard statistics, health profiles, and system diagnostic controls.
+* **`app/ai/`** — Clinical AI Engine & GGUF Local Fallback Orchestration:
+  * `engine.py`: Dynamic selector picking between Mistral Cloud API and local BioMistral inference.
+  * `local_model.py`: Direct bindings to llama-cpp-python to boot GGUF model paths.
+  * `mistral_client.py`: Primary mistralai developer REST interactions handler.
+  * `prompt_builder.py`: Formats user telemetry data into rigorous system instructions.
+  * `response_parser.py`: Cleans output streams and parses JSON schema matches.
 * **`app/services/`** — Business Logic Orchestration:
   * `auth_service.py`: Password hashing, JWT token signature, validation, and token revocation logic.
   * `chat_service.py`: Multi-turn conversational memory, clinical context formatting, and GGUF fallback bindings.
@@ -101,15 +107,22 @@ backend/
 
 ### 📚 2.4 `knowledge_base/` — Source Datasets for RAG Ingestion
 Contains clinical source files grouped by category to feed the retrieval engine:
-* **`drug_interactions/`**: Medical data listing pharmaceutical interactions and warnings.
+* **`drug_interactions/`**: Medical data listing pharmaceutical interactions.
+  * `warfarin_interactions.txt`: Key data on clinical risks of Warfarin when coupled with NSAIDs/aspirin.
 * **`icd10_descriptions/`**: Comprehensive mapping of ICD-10 medical diagnostics classifications codes.
-* **`lab_reference_ranges/`**: Clinical metrics normal ranges guidelines categorized by age, gender, and biological parameters.
+  * `icd10_cardiovascular.txt`: Reference codes matching primary cardiac diagnostics definitions.
+* **`lab_reference_ranges/`**: Clinical metrics normal ranges guidelines.
+  * `cbc_ranges.txt`: Complete Blood Count (Hemoglobin, white blood counts, platelets) boundaries.
 * **`medical_guidelines/`**: Clinical guidelines and diagnostic workflows.
+  * `hypertension_guidelines.txt`: Standard guidelines detailing parameters for blood pressure categories.
 
 ---
 
 ### 🤖 2.5 `models/` — Machine Learning Weights & Translators
-* **`models/translation/`**: Stores local lightweight machine translation and language detection parameters (e.g. models used by deep-translator and spacy entities extractors).
+* **`models/translation/`**: Stores local lightweight machine translation translation models:
+  * `opus-mt-en-hi/`: Local Helsinki NLP models translating English strings into Hindi.
+  * `opus-mt-en-te/`: Local Helsinki NLP models translating English strings into Telugu.
+  * `opus-mt-te-en/`: Local Helsinki NLP models translating Telugu strings back into English.
 * **`models/*.gguf`**: Local LLM binaries (such as `BioMistral-7B.Q4_K_M.gguf` or similar local models) loaded by llama-cpp-python when `USE_LOCAL_MODEL=true`.
 
 ---
@@ -129,11 +142,19 @@ Contains clinical source files grouped by category to feed the retrieval engine:
 
 ### 🧪 2.8 `tests/` — Automated Test Suite
 * **`tests/run_all_tests.py`**: Automated runner command script.
-* **`tests/unit/`**: Isolated unit assertions verifying database functions, parsers, and utilities.
-* **`tests/integration/`**: End-to-end routing validation tests verifying authentication, symtoms triage, lab upload flows, and chatbot interactions.
-* **`tests/fixtures/`**: Pre-loaded mock profiles, sample PDF text, and authentication token mock dictionaries used by testing modules.
+* **`tests/test_phase5_admin.py`**: Integration check for administrative control endpoints.
+* **`tests/test_phase5_auth.py`**: Integration check for OAuth2 token security scopes.
+* **`tests/test_phase5_chat.py`**: Integration check for dialog memory sequences.
+* **`tests/test_phase5_knowledge.py`**: Integration check for ingestions.
+* **`tests/test_phase5_labs.py`**: Integration check for lab biomarker classifications.
+* **`tests/test_phase5_symptoms.py`**: Integration check for NER symptom extractions.
+* **`tests/test_phase5_users.py`**: Integration check for user profile timelines.
+* **`tests/unit/`**: *[Directory]* Isolated unit assertions verifying database functions, parsers, and utilities (empty by default).
+* **`tests/integration/`**: *[Directory]* End-to-end routing validation tests verifying authentication, symtoms triage, lab upload flows, and chatbot interactions (empty by default).
+* **`tests/fixtures/`**: *[Directory]* Pre-loaded mock profiles, sample PDF text, and authentication token mock dictionaries used by testing modules (empty by default).
 
 ---
 
 ### 📁 2.9 `tmp/` — Temporary Processing Cache
 * **Purpose**: Local temporary cache workspace used during PyMuPDF and OCR operations to store intermediate frames or layout components before database storage.
+
