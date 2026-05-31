@@ -95,13 +95,19 @@ backend/
 ---
 
 ### 💾 2.2 `chroma_db/` — Vector Database Store
-* **Purpose**: Local disk persistence directory for ChromaDB vector embeddings. It contains SQLite indexes, binary segment mappings, and chunk data used by the RAG search pipeline.
+* **Purpose**: Local disk persistence directory for ChromaDB vector embeddings:
+  * `chroma.sqlite3`: Relational database index tracking collections, metadata, and chunk ids.
+  * `medical_en.faiss` / `medical_en.pkl`: Serialized index structures holding lexical key values.
+  * `800cb29d-6a3e-4ba2-9d86-04116fac49a5/`: Segment indices folder housing direct embedding binary arrays:
+    * `data_level0.bin`, `header.bin`, `length.bin`, `link_lists.bin`
 
 ---
 
 ### 📊 2.3 `data/` — Dynamic System Data Storage
-* **`data/indexes/`**: Houses local lexical index structures (like serialized BM25 parameters).
-* **`data/uploads/`**: System media directory that stores actual patient-uploaded lab files (images and PDFs) in an encrypted structure on the local disk.
+* **`data/indexes/`**: Houses local lexical index structures (BM25 or FAISS mapping directories).
+* **`data/uploads/`**: Encrypted medical file upload storage. Files are automatically renamed to secure UUID handles upon staging:
+  * `*.pdf`: Enforce structured text mappings (e.g. `5ded2288-e6ed-48f2-9e7b-be339fa4b486.pdf`).
+  * `*.jpg` / `*.png`: Scanned patient telemetry screenshots (e.g. `13e050c3-9b15-4cb2-ad59-fb5f6254da2c.jpg`).
 
 ---
 
@@ -128,7 +134,10 @@ Contains clinical source files grouped by category to feed the retrieval engine:
 ---
 
 ### 📂 2.6 `models_cache/` — Transformers Model Cache
-* **Purpose**: Cache path used by sentence-transformers to download and cache local pre-trained dense models (like `all-MiniLM-L6-v2` or local Clinical NER pipelines), ensuring offline capabilities and preventing repeated downloads.
+* **Purpose**: Local HuggingFace cache folder containing downloaded models:
+  * `models--sentence-transformers--all-MiniLM-L6-v2/`: Weights and tokenizer maps for lexical text embeddings.
+  * `models--cross-encoder--ms-marco-MiniLM-L-6-v2/`: Local weights cache for semantic Rerank algorithms.
+  * `CACHEDIR.TAG`: Internal system cache check tag.
 
 ---
 
