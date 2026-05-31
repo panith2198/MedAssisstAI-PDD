@@ -1,0 +1,252 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- app_ -->
+    <string name="app_name">MedAssist AI</string>
+    <string name="app_tagline">आपका क्लिनिकल एआई साथी</string>
+    <string name="app_version">संस्करण %1$s</string>
+    <string name="app_disclaimer">MedAssist AI केवल जानकारी प्रदान करता है और यह पेशेवर चिकित्सा सलाह का विकल्प नहीं है।</string>
+    <string name="app_not_medical_advice">चिकित्सा सलाह नहीं</string>
+
+    <!-- onboarding_ -->
+    <string name="onboarding_title_1">MedAssist AI में आपका स्वागत है</string>
+    <string name="onboarding_desc_1">बुद्धिमान लक्षण जाँच और लैब रिपोर्ट के लिए आपका भरोसेमंद डिजिटल स्वास्थ्य भागीदार।</string>
+    <string name="onboarding_title_2">लक्षण विश्लेषण</string>
+    <string name="onboarding_desc_2">लक्षणों की जल्दी से जाँच करें और क्लिनिकल संदर्भ के साथ व्यवस्थित सिफारिशें प्राप्त करें।</string>
+    <string name="onboarding_title_3">लैब रिपोर्ट अंतर्दृष्टि</string>
+    <string name="onboarding_desc_3">बायोमार्कर का विश्लेषण करने और विसंगतियों का पता लगाने के लिए अपनी लैब फाइलें अपलोड करें।</string>
+    <string name="btn_next">आगे</string>
+    <string name="btn_skip">छोड़ें</string>
+    <string name="btn_get_started">शुरू करें</string>
+    <string name="onboarding_language_prompt">भाषा चुनें</string>
+    <string name="onboarding_select_language">जारी रखने के लिए कृपया अपनी पसंदीदा भाषा चुनें।</string>
+    <string name="onboarding_welcome_back">वापसी पर स्वागत है!</string>
+
+    <!-- auth_ -->
+    <string name="auth_login_title">MedAssist AI में लॉगिन करें</string>
+    <string name="auth_register_title">खाता बनाएं</string>
+    <string name="auth_label_name">पूरा नाम</string>
+    <string name="auth_label_email">ईमेल पता</string>
+    <string name="auth_label_password">पासवर्ड</string>
+    <string name="auth_label_phone">फ़ोन नंबर</string>
+    <string name="auth_label_dob">जन्म तिथि</string>
+    <string name="btn_login">लॉगिन</string>
+    <string name="btn_register">रजिस्टर करें</string>
+    <string name="btn_continue">जारी रखें</string>
+    <string name="auth_no_account">खाता नहीं है? रजिस्टर करें</string>
+    <string name="auth_has_account">पहले से खाता है? लॉगिन करें</string>
+    <string name="error_invalid_email">कृपया एक मान्य ईमेल पता दर्ज करें।</string>
+    <string name="error_invalid_password">पासवर्ड कम से कम 8 वर्णों का होना चाहिए।</string>
+    <string name="error_invalid_name">कृपया अपना पूरा नाम दर्ज करें।</string>
+    <string name="error_invalid_phone">कृपया एक मान्य फ़ोन नंबर दर्ज करें।</string>
+    <string name="error_invalid_dob">कृपया एक मान्य जन्म तिथि दर्ज करें।</string>
+    <string name="error_auth_failed">प्रमाणीकरण विफल। कृपया अपने विवरण की जाँच करें।</string>
+
+    <!-- home_ -->
+    <string name="home_greeting_morning">शुभ प्रभात</string>
+    <string name="home_greeting_afternoon">नमस्कार</string>
+    <string name="home_greeting_evening">शुभ संध्या</string>
+    <string name="home_action_symptom">लक्षणों की जाँच करें</string>
+    <string name="home_action_lab">लैब रिपोर्ट का विश्लेषण करें</string>
+    <string name="home_action_chat">एआई चैट से परामर्श करें</string>
+    <string name="home_header_recent_symptoms">हालिया लक्षण जाँच</string>
+    <string name="home_header_recent_labs">हालिया लैब रिपोर्ट</string>
+    <string name="home_empty_prompt">आपका डैशबोर्ड खाली है। स्वास्थ्य जाँच शुरू करें!</string>
+    <string name="home_btn_see_all">सभी देखें</string>
+
+    <!-- symptom_ -->
+    <string name="symptom_title">लक्षण जाँचकर्ता</string>
+    <string name="symptom_instruction">आप कैसा महसूस कर रहे हैं, इसका वर्णन करें या मूल्यांकन के लिए सामान्य लक्षणों को चुनें।</string>
+    <string name="symptom_hint">जैसे: 2 दिनों से बुखार, हल्की सूखी खांसी...</string>
+    <string name="symptom_char_counter">%1$d / %2$d वर्ण</string>
+    <string name="btn_analyze">लक्षणों का विश्लेषण करें</string>
+    <string name="symptom_voice_start">बोलने के लिए टैप करें</string>
+    <string name="symptom_voice_listening">सुन रहा है...</string>
+    <string name="symptom_disclaimer">यह विश्लेषण एआई द्वारा उत्पन्न किया गया है और केवल सूचनात्मक उद्देश्यों के लिए है।</string>
+    <string name="symptom_header_urgency">आपातकालीन स्तर</string>
+    <string name="symptom_header_symptoms">मूल्यांकन किए गए लक्षण</string>
+    <string name="symptom_header_differentials">संभावित निदान</string>
+    <string name="symptom_header_advice">क्लिनिकल मार्गदर्शन</string>
+    <string name="symptom_header_seek_care">अगले कदम</string>
+    <string name="btn_share_summary">सारांश साझा करें</string>
+    <string name="btn_save_history">इतिहास में सहेजें</string>
+    <string name="btn_back_home">होम पर वापस जाएं</string>
+    <string name="symptom_share_format">MedAssist AI विश्लेषण - आपातकाल: %1$s. लक्षण: %2$s. अनुशंसित: %3$s.</string>
+    <string name="symptom_low_urgency">कम आपातकाल</string>
+    <string name="symptom_medium_urgency">मध्यम आपातकाल</string>
+    <string name="symptom_high_urgency">उच्च आपातकाल</string>
+    <string name="symptom_emergency_urgency">आपातकाल - तुरंत चिकित्सा सहायता लें!</string>
+    <string name="symptom_no_history">कोई लक्षण इतिहास नहीं मिला।</string>
+
+    <!-- lab_ -->
+    <string name="lab_title">लैब रिपोर्ट विश्लेषक</string>
+    <string name="lab_upload_zone">फाइलों को खींचें और छोड़ें या पीडीएफ/छवि चुनने के लिए टैप करें</string>
+    <string name="lab_format_hint">पीडीएफ, पीएनजी, जेपीजी का समर्थन (अधिकतम 5एमबी)</string>
+    <string name="lab_take_photo">फोटो लें</string>
+    <string name="lab_state_uploading">लैब रिपोर्ट अपलोड हो रही है...</string>
+    <string name="lab_state_processing">बायोमार्कर का विश्लेषण किया जा रहा है...</string>
+    <string name="lab_state_success">विश्लेषण पूरा हुआ!</string>
+    <string name="lab_state_failed">दस्तावेज़ का विश्लेषण करने में विफल।</string>
+    <string name="lab_header_summary">एआई सारांश</string>
+    <string name="lab_header_anomalies">सामान्य सीमा से बाहर की विसंगतियां</string>
+    <string name="lab_header_biomarkers">बायोमार्कर पाए गए</string>
+    <string name="lab_header_recommendations">सिफारिशें</string>
+    <string name="lab_status_normal">सामान्य</string>
+    <string name="lab_status_low">कम</string>
+    <string name="lab_status_high">उच्च</string>
+    <string name="lab_status_critical">गंभीर</string>
+    <string name="btn_download_pdf">रिपोर्ट पीडीएफ डाउनलोड करें</string>
+    <string name="lab_chip_all">सभी</string>
+    <string name="lab_chip_blood">रक्त</string>
+    <string name="lab_chip_urine">मूत्र</string>
+    <string name="lab_chip_metabolic">चयापचय</string>
+    <string name="lab_chip_anomalies">विसंगतियां</string>
+    <string name="lab_empty_state">अभी तक कोई लैब रिपोर्ट अपलोड नहीं की गई है।</string>
+    <string name="lab_upload_another">दूसरा अपलोड करें</string>
+    <string name="lab_poll_status">स्थिति की जाँच की जा रही है...</string>
+
+    <!-- chat_ -->
+    <string name="chat_title">एआई स्वास्थ्य परामर्श</string>
+    <string name="chat_context_badge">संदर्भ: %1$s</string>
+    <string name="chat_hint">अपने स्वास्थ्य के बारे में अनुवर्ती प्रश्न पूछें...</string>
+    <string name="btn_send">भेजें</string>
+    <string name="btn_attach">रिपोर्ट संलग्न करें</string>
+    <string name="chat_disclaimer">एआई प्रतिक्रियाएं केवल शैक्षिक उद्देश्यों के लिए हैं। किसी भी निदान के लिए डॉक्टर से परामर्श करें।</string>
+    <string name="chat_empty_prompt">अपने चिकित्सा एआई सहायक के साथ बातचीत शुरू करें।</string>
+    <string name="accessibility_typing_indicator">एआई टाइप कर रहा है...</string>
+    <string name="chat_citation_chip">स्रोत: %1$s</string>
+    <string name="error_send_failed">संदेश भेजने में विफल। कृपया पुन: प्रयास करें।</string>
+
+    <!-- history_ -->
+    <string name="history_title">चिकित्सा इतिहास</string>
+    <string name="history_tab_symptoms">लक्षण जाँच</string>
+    <string name="history_tab_labs">लैब विश्लेषण</string>
+    <string name="history_tab_chats">एआई परामर्श</string>
+    <string name="history_empty_symptoms">कोई लक्षण जाँच दर्ज नहीं की गई।</string>
+    <string name="history_empty_labs">कोई लैब विश्लेषण दर्ज नहीं किया गया।</string>
+    <string name="history_empty_chats">कोई बातचीत दर्ज नहीं की गई।</string>
+    <string name="history_date_filter">तिथि के अनुसार फ़िल्टर करें</string>
+    <string name="history_delete_action">रिकॉर्ड हटाएं</string>
+    <string name="history_undo_message">रिकॉर्ड हटा दिया गया</string>
+    <string name="btn_undo">पूर्ववत करें</string>
+    <string name="history_delete_confirm_title">रिकॉर्ड हटाएं?</string>
+    <string name="history_delete_confirm_message">क्या आप वाकई इस स्वास्थ्य रिकॉर्ड को स्थायी रूप से हटाना चाहते हैं?</string>
+    <string name="btn_delete">हटाएं</string>
+    <string name="btn_cancel">रद्द करें</string>
+
+    <!-- profile_ -->
+    <string name="profile_title">स्वास्थ्य प्रोफ़ाइल</string>
+    <string name="profile_sec_personal">व्यक्तिगत जानकारी</string>
+    <string name="profile_sec_vitals">महत्वपूर्ण संकेत और शरीर</string>
+    <string name="profile_sec_clinical">चिकित्सीय इतिहास</string>
+    <string name="profile_label_name">नाम</string>
+    <string name="profile_label_dob">जन्म तिथि</string>
+    <string name="profile_label_phone">फ़ोन</string>
+    <string name="profile_label_language">पसंदीदा भाषा</string>
+    <string name="profile_label_height">ऊंचाई (सेमी)</string>
+    <string name="profile_label_weight">वजन (किग्रा)</string>
+    <string name="profile_label_bmi">बॉडी मास इंडेक्स (BMI)</string>
+    <string name="profile_bmi_underweight">अल्पवजन</string>
+    <string name="profile_bmi_normal">सामान्य</string>
+    <string name="profile_bmi_overweight">अधिक वजन</string>
+    <string name="profile_bmi_obese">मोटापा</string>
+    <string name="profile_sec_conditions">पुरानी बीमारियां</string>
+    <string name="profile_sec_allergies">एलर्जी</string>
+    <string name="profile_sec_medications">सक्रिय दवाएं</string>
+    <string name="btn_add_condition">बीमारी जोड़ें</string>
+    <string name="btn_add_allergy">एलर्जी जोड़ें</string>
+    <string name="btn_add_medication">दवा जोड़ें</string>
+    <string name="btn_save_profile">प्रोफ़ाइल सहेजें</string>
+
+    <!-- settings_ -->
+    <string name="settings_title">सेटिंग्स</string>
+    <string name="settings_sec_account">खाता सेटिंग्स</string>
+    <string name="settings_sec_preferences">वरीयताएं</string>
+    <string name="settings_sec_security">सुरक्षा और गोपनीयता</string>
+    <string name="settings_sec_notifications">सूचनाएं</string>
+    <string name="settings_sec_support">सहायता और प्रतिक्रिया</string>
+    <string name="settings_sec_about">विवरण</string>
+    <string name="settings_item_language">ऐप की भाषा</string>
+    <string name="settings_desc_language">ऐप इंटरफ़ेस के लिए प्राथमिक भाषा चुनें।</string>
+    <string name="settings_item_theme">डार्क थीम</string>
+    <string name="settings_desc_theme">लाइट और डार्क मोड के बीच स्विच करें।</string>
+    <string name="settings_item_notifications">पुश सूचनाएं</string>
+    <string name="settings_desc_notifications">अपडेट और जाँच अनुस्मारक प्राप्त करें।</string>
+    <string name="settings_item_biometrics">बायोमेट्रिक लॉक</string>
+    <string name="settings_desc_biometrics">फिंगरप्रिंट या फेस अनलॉक का उपयोग करके अपने नैदानिक डेटा को सुरक्षित करें।</string>
+    <string name="settings_item_privacy">गोपनीयता नीति</string>
+    <string name="settings_item_terms">सेवा की शर्तें</string>
+    <string name="btn_logout">लॉग आउट</string>
+    <string name="btn_delete_account">खाता हटाएं</string>
+    <string name="settings_logout_confirm_title">लॉग आउट करें?</string>
+    <string name="settings_logout_confirm_message">क्या आप वाकई अपने वर्तमान सत्र से लॉग आउट करना चाहते हैं?</string>
+    <string name="settings_delete_confirm_title">खाता हटाएं?</string>
+    <string name="settings_delete_confirm_message">चेतावनी: यह आपकी मेडिकल प्रोफ़ाइल को स्थायी रूप से हटा देगा। इस क्रिया को पूर्ववत नहीं किया जा सकता।</string>
+    <string name="settings_version">MedAssist संस्करण</string>
+    <string name="settings_check_updates">अपडेट के लिए जाँच करें</string>
+    <string name="settings_theme_light">लाइट</string>
+    <string name="settings_theme_dark">डार्क</string>
+    <string name="settings_theme_system">सिस्टम डिफ़ॉल्ट</string>
+
+    <!-- error_ -->
+    <string name="error_generic_network">नेटवर्क कनेक्शन त्रुटि। कृपया अपने इंटरनेट की जाँच करें।</string>
+    <string name="error_generic_server">सर्वर अस्थायी रूप से अनुपलब्ध है। कृपया बाद में प्रयास करें।</string>
+    <string name="error_generic_timeout">अनुरोध का समय समाप्त हो गया। कृपया पुन: प्रयास करें।</string>
+    <string name="error_generic_unknown">एक अप्रत्याशित त्रुटि उत्पन्न हुई।</string>
+    <string name="btn_retry">पुन: प्रयास करें</string>
+    <string name="error_empty_symptoms">कोई लक्षण चेकलिस्ट उपलब्ध नहीं है।</string>
+    <string name="error_empty_labs">कोई लैब डेटा लोड नहीं किया जा सका।</string>
+    <string name="error_empty_history">आपका इतिहास लॉग खाली है।</string>
+    <string name="error_empty_profile">प्रोफ़ाइल लोड नहीं की जा सकी। कृपया रीफ़्रेश करें।</string>
+    <string name="error_field_required">यह फ़ील्ड आवश्यक है।</string>
+    <string name="error_session_expired">सत्र समाप्त हो गया। कृपया फिर से लॉगिन करें।</string>
+    <string name="error_refresh_token_failed">टोकन रीफ़्रेश विफल रहा। कृपया लॉगिन करें।</string>
+
+    <!-- accessibility_ -->
+    <string name="accessibility_back_button">पीछे जाएं</string>
+    <string name="accessibility_send_button">संदेश भेजें</string>
+    <string name="accessibility_attach_button">फ़ाइल संलग्न करें</string>
+    <string name="accessibility_menu_button">मुख्य मेनू खोलें</string>
+    <string name="accessibility_profile_avatar">उपयोगकर्ता प्रोफ़ाइल अवतार</string>
+    <string name="accessibility_settings_icon">ऐप सेटिंग्स</string>
+    <string name="accessibility_voice_button">आवाज से लिखना शुरू करें</string>
+    <string name="accessibility_notification_bell">ऐप सूचनाएं</string>
+    <string name="accessibility_add_icon">नई प्रविष्टि जोड़ें</string>
+    <string name="accessibility_delete_icon">रिकॉर्ड हटाएं</string>
+    <string name="accessibility_retry_icon">क्रिया पुन: प्रयास करें</string>
+    <string name="accessibility_download_icon">फ़ाइल डाउनलोड करें</string>
+    <string name="accessibility_share_icon">स्वास्थ्य सारांश साझा करें</string>
+    <string name="accessibility_home_tab">डैशबोर्ड टैब</string>
+    <string name="accessibility_history_tab">इतिहास लॉग टैब</string>
+    <string name="accessibility_chat_tab">परामर्श चैट टैब</string>
+    <string name="accessibility_profile_tab">प्रोफ़ाइल टैब</string>
+    <string name="accessibility_settings_tab">सेटिंग्स टैब</string>
+    <string name="accessibility_theme_switch">डार्क थीम टॉगल करें</string>
+    <string name="accessibility_biometrics_switch">बायोमेट्रिक सुरक्षा टॉगल करें</string>
+    <string name="accessibility_notifications_switch">पुश सूचनाएं टॉगल करें</string>
+    <string name="accessibility_urgency_badge">आपातकालीन स्तर सूचक</string>
+    <string name="accessibility_biomarker_alert">बायोमार्कर सीमा से बाहर होने की चेतावनी</string>
+    <string name="accessibility_biomarker_normal">बायोमार्कर सामान्य सीमा में होने का संकेत</string>
+    <string name="accessibility_chat_typing">एआई सहायक टाइपिंग एनीमेशन</string>
+    <string name="accessibility_onboarding_dot">ट्यूटोरियल स्लाइड सूचक</string>
+    <string name="accessibility_clear_icon">इनपुट फ़ील्ड खाली करें</string>
+    <string name="accessibility_info_icon">चिकित्सा जानकारी अस्वीकरण</string>
+    <string name="accessibility_history_filter">चिकित्सा इतिहास फ़िल्टर करें</string>
+    <string name="accessibility_language_picker">ऐप भाषा चयनकर्ता</string>
+
+    <!-- plurals -->
+    <plurals name="symptom_count">
+        <item quantity="zero">कोई लक्षण नहीं मिला</item>
+        <item quantity="one">%1$d लक्षण मिला</item>
+        <item quantity="other">%1$d लक्षण मिले</item>
+    </plurals>
+    <plurals name="biomarker_count">
+        <item quantity="zero">कोई मान सीमा से बाहर नहीं</item>
+        <item quantity="one">%1$d मान सीमा से बाहर</item>
+        <item quantity="other">%1$d मान सीमा से बाहर</item>
+    </plurals>
+    <plurals name="conversation_message_count">
+        <item quantity="zero">कोई संदेश नहीं</item>
+        <item quantity="one">%1$d संदेश</item>
+        <item quantity="other">%1$d संदेश</item>
+    </plurals>
+</resources>

@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Base text appearances matching the design system scale -->
+    <style name="TextAppearance.MedAssist" parent="android:TextAppearance">
+        <item name="android:fontFamily">sans-serif</item>
+    </style>
+
+    <!-- Display -->
+    <style name="TextAppearance.MedAssist.DisplayLarge" parent="TextAppearance.MedAssist">
+        <item name="android:textSize">57sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="TextAppearance.MedAssist.DisplayMedium" parent="TextAppearance.MedAssist">
+        <item name="android:textSize">45sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="TextAppearance.MedAssist.DisplaySmall" parent="TextAppearance.MedAssist">
+        <item name="android:textSize">36sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- Headline -->
+    <style name="TextAppearance.MedAssist.HeadlineLarge" parent="TextAppearance.MedAssist">
+        <item name="android:textSize">32sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="TextAppearance.MedAssist.HeadlineMedium" parent="TextAppearance.MedAssist">
+        <item name="android:textSize">28sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="TextAppearance.MedAssist.HeadlineSmall" parent="TextAppearance.MedAssist">
+        <item name="android:textSize">24sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- Title -->
+    <style name="TextAppearance.MedAssist.TitleLarge" parent="TextAppearance.MedAssist">
+        <item name="android:textSize">22sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="TextAppearance.MedAssist.TitleMedium" parent="TextAppearance.MedAssist">
+        <item name="android:textSize">16sp</item>
+    </style>
+    <style name="TextAppearance.MedAssist.TitleSmall" parent="TextAppearance.MedAssist">
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <!-- Body -->
+    <style name="TextAppearance.MedAssist.BodyLarge" parent="TextAppearance.MedAssist">
+        <item name="android:textSize">16sp</item>
+    </style>
+    <style name="TextAppearance.MedAssist.BodyMedium" parent="TextAppearance.MedAssist">
+        <item name="android:textSize">14sp</item>
+    </style>
+    <style name="TextAppearance.MedAssist.BodySmall" parent="TextAppearance.MedAssist">
+        <item name="android:textSize">12sp</item>
+    </style>
+
+    <!-- Label -->
+    <style name="TextAppearance.MedAssist.LabelLarge" parent="TextAppearance.MedAssist">
+        <item name="android:textSize">14sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="TextAppearance.MedAssist.LabelMedium" parent="TextAppearance.MedAssist">
+        <item name="android:textSize">12sp</item>
+    </style>
+    <style name="TextAppearance.MedAssist.LabelSmall" parent="TextAppearance.MedAssist">
+        <item name="android:textSize">11sp</item>
+    </style>
+</resources>

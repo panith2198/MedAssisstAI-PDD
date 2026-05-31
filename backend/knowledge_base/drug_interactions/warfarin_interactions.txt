@@ -1,0 +1,4 @@
+Warfarin Drug Interactions Guide:
+- Warfarin + Aspirin: Increased risk of bleeding. Monitor Prothrombin Time (PT) and INR closely.
+- Warfarin + NSAIDs (e.g. Ibuprofen): High risk of gastrointestinal bleeding. Avoid combination.
+- Warfarin + Acetaminophen (Paracetamol): High doses (>2g/day) may increase INR. Limit acetaminophen intake.

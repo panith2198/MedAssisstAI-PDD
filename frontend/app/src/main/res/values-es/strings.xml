@@ -1,0 +1,252 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- app_ -->
+    <string name="app_name">MedAssist AI</string>
+    <string name="app_tagline">Su compañero clínico de IA</string>
+    <string name="app_version">Versión %1$s</string>
+    <string name="app_disclaimer">MedAssist AI proporciona información únicamente y no sustituye el asesoramiento médico profesional.</string>
+    <string name="app_not_medical_advice">No es consejo médico</string>
+
+    <!-- onboarding_ -->
+    <string name="onboarding_title_1">Bienvenido a MedAssist AI</string>
+    <string name="onboarding_desc_1">Su socio de salud digital de confianza para comprobaciones inteligentes de síntomas e informes de laboratorio.</string>
+    <string name="onboarding_title_2">Análisis de síntomas</string>
+    <string name="onboarding_desc_2">Compruebe los síntomas rápidamente y obtenga recomendaciones estructuradas con contexto clínico.</string>
+    <string name="onboarding_title_3">Información sobre informes de laboratorio</string>
+    <string name="onboarding_desc_3">Cargue sus archivos de laboratorio para analizar biomarcadores y rastrear anomalías.</string>
+    <string name="btn_next">Siguiente</string>
+    <string name="btn_skip">Omitir</string>
+    <string name="btn_get_started">Comenzar</string>
+    <string name="onboarding_language_prompt">Elegir idioma</string>
+    <string name="onboarding_select_language">Seleccione su idioma preferido para continuar.</string>
+    <string name="onboarding_welcome_back">¡Bienvenido de nuevo!</string>
+
+    <!-- auth_ -->
+    <string name="auth_login_title">Iniciar sesión en MedAssist AI</string>
+    <string name="auth_register_title">Crear una cuenta</string>
+    <string name="auth_label_name">Nombre completo</string>
+    <string name="auth_label_email">Correo electrónico</string>
+    <string name="auth_label_password">Contraseña</string>
+    <string name="auth_label_phone">Número de teléfono</string>
+    <string name="auth_label_dob">Fecha de nacimiento</string>
+    <string name="btn_login">Entrar</string>
+    <string name="btn_register">Registrarse</string>
+    <string name="btn_continue">Continuar</string>
+    <string name="auth_no_account">¿No tiene una cuenta? Regístrese</string>
+    <string name="auth_has_account">¿Ya tiene una cuenta? Inicie sesión</string>
+    <string name="error_invalid_email">Por favor, introduzca un correo electrónico válido.</string>
+    <string name="error_invalid_password">La contraseña debe tener al menos 8 caracteres.</string>
+    <string name="error_invalid_name">Por favor, introduzca su nombre completo.</string>
+    <string name="error_invalid_phone">Por favor, introduzca un número de teléfono válido.</string>
+    <string name="error_invalid_dob">Por favor, introduzca una fecha de nacimiento válida.</string>
+    <string name="error_auth_failed">Fallo en la autenticación. Por favor, compruebe sus credenciales.</string>
+
+    <!-- home_ -->
+    <string name="home_greeting_morning">Buenos días</string>
+    <string name="home_greeting_afternoon">Buenas tardes</string>
+    <string name="home_greeting_evening">Buenas noches</string>
+    <string name="home_action_symptom">Comprobar síntomas</string>
+    <string name="home_action_lab">Analizar informe de laboratorio</string>
+    <string name="home_action_chat">Consultar chat de IA</string>
+    <string name="home_header_recent_symptoms">Comprobaciones de síntomas recientes</string>
+    <string name="home_header_recent_labs">Informes de laboratorio recientes</string>
+    <string name="home_empty_prompt">Su panel de control está limpio. ¡Comience una verificación de salud!</string>
+    <string name="home_btn_see_all">Ver todo</string>
+
+    <!-- symptom_ -->
+    <string name="symptom_title">Analizador de síntomas</string>
+    <string name="symptom_instruction">Describa cómo se siente o elija síntomas comunes para evaluar.</string>
+    <string name="symptom_hint">Ej. Fiebre por 2 días, tos seca leve...</string>
+    <string name="symptom_char_counter">%1$d / %2$d caracteres</string>
+    <string name="btn_analyze">Analizar síntomas</string>
+    <string name="symptom_voice_start">Toca para hablar</string>
+    <string name="symptom_voice_listening">Escuchando...</string>
+    <string name="symptom_disclaimer">El análisis es generado por IA y es solo para fines informativos.</string>
+    <string name="symptom_header_urgency">Nivel de urgencia</string>
+    <string name="symptom_header_symptoms">Síntomas evaluados</string>
+    <string name="symptom_header_differentials">Diagnóstico diferencial</string>
+    <string name="symptom_header_advice">Orientación clínica</string>
+    <string name="symptom_header_seek_care">Próximos pasos</string>
+    <string name="btn_share_summary">Compartir resumen</string>
+    <string name="btn_save_history">Guardar en historial</string>
+    <string name="btn_back_home">Volver al inicio</string>
+    <string name="symptom_share_format">Análisis de MedAssist AI - Urgencia: %1$s. Síntomas: %2$s. Recomendado: %3$s.</string>
+    <string name="symptom_low_urgency">Urgencia baja</string>
+    <string name="symptom_medium_urgency">Urgencia media</string>
+    <string name="symptom_high_urgency">Urgencia alta</string>
+    <string name="symptom_emergency_urgency">¡Urgencia - Busque atención inmediata!</string>
+    <string name="symptom_no_history">No se encontró historial de síntomas.</string>
+
+    <!-- lab_ -->
+    <string name="lab_title">Analizador de informes de laboratorio</string>
+    <string name="lab_upload_zone">Arrastre y suelte archivos o toque para elegir PDF/Imagen</string>
+    <string name="lab_format_hint">Soporta PDF, PNG, JPG (máx. 5MB)</string>
+    <string name="lab_take_photo">Tomar foto</string>
+    <string name="lab_state_uploading">Cargando informe de laboratorio...</string>
+    <string name="lab_state_processing">Analizando biomarcadores...</string>
+    <string name="lab_state_success">¡Análisis completo!</string>
+    <string name="lab_state_failed">Error al analizar el documento.</string>
+    <string name="lab_header_summary">Resumen de IA</string>
+    <string name="lab_header_anomalies">Anomalías fuera de rango</string>
+    <string name="lab_header_biomarkers">Biomarcadores detectados</string>
+    <string name="lab_header_recommendations">Recomendaciones</string>
+    <string name="lab_status_normal">Normal</string>
+    <string name="lab_status_low">Bajo</string>
+    <string name="lab_status_high">Alto</string>
+    <string name="lab_status_critical">Crítico</string>
+    <string name="btn_download_pdf">Descargar PDF del informe</string>
+    <string name="lab_chip_all">Todo</string>
+    <string name="lab_chip_blood">Sangre</string>
+    <string name="lab_chip_urine">Orina</string>
+    <string name="lab_chip_metabolic">Metabólico</string>
+    <string name="lab_chip_anomalies">Anomalías</string>
+    <string name="lab_empty_state">Aún no se han cargado informes de laboratorio.</string>
+    <string name="lab_upload_another">Cargar otro</string>
+    <string name="lab_poll_status">Consultando estado...</string>
+
+    <!-- chat_ -->
+    <string name="chat_title">Consulta de salud con IA</string>
+    <string name="chat_context_badge">Contexto: %1$s</string>
+    <string name="chat_hint">Haga preguntas de seguimiento sobre su salud...</string>
+    <string name="btn_send">Enviar</string>
+    <string name="btn_attach">Adjuntar informe</string>
+    <string name="chat_disclaimer">Las respuestas de la IA son para fines educativos. Consulte a un médico para cualquier diagnóstico.</string>
+    <string name="chat_empty_prompt">Inicie una conversación con su asistente médico de IA.</string>
+    <string name="accessibility_typing_indicator">La IA está escribiendo...</string>
+    <string name="chat_citation_chip">Fuente: %1$s</string>
+    <string name="error_send_failed">Error al enviar el mensaje. Intente de nuevo.</string>
+
+    <!-- history_ -->
+    <string name="history_title">Historial médico</string>
+    <string name="history_tab_symptoms">Chequeos de síntomas</string>
+    <string name="history_tab_labs">Análisis de laboratorio</string>
+    <string name="history_tab_chats">Consultas de IA</string>
+    <string name="history_empty_symptoms">No hay registros de comprobaciones de síntomas.</string>
+    <string name="history_empty_labs">No hay registros de análisis de laboratorio.</string>
+    <string name="history_empty_chats">No hay conversaciones grabadas.</string>
+    <string name="history_date_filter">Filtrar por fecha</string>
+    <string name="history_delete_action">Eliminar registro</string>
+    <string name="history_undo_message">Registro eliminado</string>
+    <string name="btn_undo">Deshacer</string>
+    <string name="history_delete_confirm_title">¿Eliminar registro?</string>
+    <string name="history_delete_confirm_message">¿Está seguro de que desea eliminar permanentemente este registro de salud?</string>
+    <string name="btn_delete">Eliminar</string>
+    <string name="btn_cancel">Cancelar</string>
+
+    <!-- profile_ -->
+    <string name="profile_title">Perfil de salud</string>
+    <string name="profile_sec_personal">Información personal</string>
+    <string name="profile_sec_vitals">Signos vitales y cuerpo</string>
+    <string name="profile_sec_clinical">Historial clínico</string>
+    <string name="profile_label_name">Nombre</string>
+    <string name="profile_label_dob">Fecha de nacimiento</string>
+    <string name="profile_label_phone">Teléfono</string>
+    <string name="profile_label_language">Idioma preferido</string>
+    <string name="profile_label_height">Altura (cm)</string>
+    <string name="profile_label_weight">Peso (kg)</string>
+    <string name="profile_label_bmi">Índice de masa corporal (IMC)</string>
+    <string name="profile_bmi_underweight">Bajo peso</string>
+    <string name="profile_bmi_normal">Normal</string>
+    <string name="profile_bmi_overweight">Sobrepeso</string>
+    <string name="profile_bmi_obese">Obeso</string>
+    <string name="profile_sec_conditions">Condiciones crónicas</string>
+    <string name="profile_sec_allergies">Alergias</string>
+    <string name="profile_sec_medications">Medicamentos activos</string>
+    <string name="btn_add_condition">Agregar condición</string>
+    <string name="btn_add_allergy">Agregar alergia</string>
+    <string name="btn_add_medication">Agregar medicamento</string>
+    <string name="btn_save_profile">Guardar perfil</string>
+
+    <!-- settings_ -->
+    <string name="settings_title">Ajustes</string>
+    <string name="settings_sec_account">Configuración de cuenta</string>
+    <string name="settings_sec_preferences">Preferencias</string>
+    <string name="settings_sec_security">Seguridad y privacidad</string>
+    <string name="settings_sec_notifications">Notificaciones</string>
+    <string name="settings_sec_support">Soporte y comentarios</string>
+    <string name="settings_sec_about">Acerca de</string>
+    <string name="settings_item_language">Idioma de la aplicación</string>
+    <string name="settings_desc_language">Seleccione el idioma principal de la interfaz.</string>
+    <string name="settings_item_theme">Tema oscuro</string>
+    <string name="settings_desc_theme">Cambiar entre modos claro y oscuro.</string>
+    <string name="settings_item_notifications">Notificaciones Push</string>
+    <string name="settings_desc_notifications">Recibir actualizaciones y recordatorios.</string>
+    <string name="settings_item_biometrics">Bloqueo biométrico</string>
+    <string name="settings_desc_biometrics">Proteja sus datos clínicos mediante huella dactilar o rostro.</string>
+    <string name="settings_item_privacy">Política de privacidad</string>
+    <string name="settings_item_terms">Términos de servicio</string>
+    <string name="btn_logout">Cerrar sesión</string>
+    <string name="btn_delete_account">Eliminar cuenta</string>
+    <string name="settings_logout_confirm_title">¿Cerrar sesión?</string>
+    <string name="settings_logout_confirm_message">¿Está seguro de que desea cerrar su sesión actual?</string>
+    <string name="settings_delete_confirm_title">¿Eliminar cuenta?</string>
+    <string name="settings_delete_confirm_message">ADVERTENCIA: Esto eliminará permanentemente su perfil médico. Esta acción no se puede deshacer.</string>
+    <string name="settings_version">Versión de MedAssist</string>
+    <string name="settings_check_updates">Buscar actualizaciones</string>
+    <string name="settings_theme_light">Claro</string>
+    <string name="settings_theme_dark">Oscuro</string>
+    <string name="settings_theme_system">Predeterminado del sistema</string>
+
+    <!-- error_ -->
+    <string name="error_generic_network">Error de conexión de red. Compruebe su internet.</string>
+    <string name="error_generic_server">El servidor no está disponible temporalmente. Inténtelo más tarde.</string>
+    <string name="error_generic_timeout">Tiempo de solicitud agotado. Inténtelo de nuevo.</string>
+    <string name="error_generic_unknown">Ocurrió un error inesperado.</string>
+    <string name="btn_retry">Reintentar</string>
+    <string name="error_empty_symptoms">Lista de síntomas no disponible.</string>
+    <string name="error_empty_labs">No se pudieron cargar los datos de laboratorio.</string>
+    <string name="error_empty_history">Su registro de historial está vacío.</string>
+    <string name="error_empty_profile">No se pudo cargar el perfil. Por favor, actualice.</string>
+    <string name="error_field_required">Este campo es requerido.</string>
+    <string name="error_session_expired">Sesión expirada. Por favor inicie sesión de nuevo.</string>
+    <string name="error_refresh_token_failed">Fallo al refrescar token. Por favor inicie sesión.</string>
+
+    <!-- accessibility_ -->
+    <string name="accessibility_back_button">Navegar hacia atrás</string>
+    <string name="accessibility_send_button">Enviar mensaje</string>
+    <string name="accessibility_attach_button">Adjuntar archivo</string>
+    <string name="accessibility_menu_button">Abrir menú principal</string>
+    <string name="accessibility_profile_avatar">Avatar del perfil de usuario</string>
+    <string name="accessibility_settings_icon">Ajustes de la aplicación</string>
+    <string name="accessibility_voice_button">Iniciar dictado por voz</string>
+    <string name="accessibility_notification_bell">Notificaciones de la aplicación</string>
+    <string name="accessibility_add_icon">Agregar nueva entrada</string>
+    <string name="accessibility_delete_icon">Eliminar registro</string>
+    <string name="accessibility_retry_icon">Reintentar operación</string>
+    <string name="accessibility_download_icon">Descargar archivo</string>
+    <string name="accessibility_share_icon">Compartir resumen de salud</string>
+    <string name="accessibility_home_tab">Pestaña del panel de control</string>
+    <string name="accessibility_history_tab">Pestaña del registro de historial</string>
+    <string name="accessibility_chat_tab">Pestaña del chat de consulta</string>
+    <string name="accessibility_profile_tab">Pestaña de perfil</string>
+    <string name="accessibility_settings_tab">Pestaña de ajustes</string>
+    <string name="accessibility_theme_switch">Alternar tema oscuro</string>
+    <string name="accessibility_biometrics_switch">Alternar seguridad biométrica</string>
+    <string name="accessibility_notifications_switch">Alternar notificaciones push</string>
+    <string name="accessibility_urgency_badge">Indicador del nivel de urgencia</string>
+    <string name="accessibility_biomarker_alert">Advertencia de biomarcador fuera de rango</string>
+    <string name="accessibility_biomarker_normal">Biomarcador dentro del rango normal</string>
+    <string name="accessibility_chat_typing">Animación de escritura del asistente de IA</string>
+    <string name="accessibility_onboarding_dot">Indicador de diapositiva del tutorial</string>
+    <string name="accessibility_clear_icon">Limpiar campo de entrada</string>
+    <string name="accessibility_info_icon">Descargo de responsabilidad de información médica</string>
+    <string name="accessibility_history_filter">Filtrar registros del historial médico</string>
+    <string name="accessibility_language_picker">Selector de idioma de la aplicación</string>
+
+    <!-- plurals -->
+    <plurals name="symptom_count">
+        <item quantity="zero">Ningún síntoma identificado</item>
+        <item quantity="one">%1$d síntoma identificado</item>
+        <item quantity="other">%1$d síntomas identificados</item>
+    </plurals>
+    <plurals name="biomarker_count">
+        <item quantity="zero">Ningún valor fuera de rango</item>
+        <item quantity="one">%1$d valor fuera de rango</item>
+        <item quantity="other">%1$d valores fuera de rango</item>
+    </plurals>
+    <plurals name="conversation_message_count">
+        <item quantity="zero">Sin mensajes</item>
+        <item quantity="one">%1$d mensaje</item>
+        <item quantity="other">%1$d mensajes</item>
+    </plurals>
+</resources>

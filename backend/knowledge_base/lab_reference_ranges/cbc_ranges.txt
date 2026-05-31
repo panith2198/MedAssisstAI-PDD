@@ -1,0 +1,5 @@
+Complete Blood Count (CBC) Adult Reference Ranges:
+- Hemoglobin (Hb): Male: 13.8 - 17.2 g/dL, Female: 12.1 - 15.1 g/dL. Lower levels suggest anemia.
+- White Blood Cell (WBC): 4.5 - 11.0 x 10^9 / L. High values indicate infection or inflammation.
+- Platelets: 150 - 450 x 10^9 / L.
+- Glucose (Fasting): 70 - 99 mg/dL. High fasting blood sugar (>126 mg/dL) indicates potential diabetes.

@@ -1,0 +1,35 @@
+# Root .gitignore for MedAssist AI Project
+
+# Common OS / IDE files
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Backend-specific files
+backend/.env
+backend/.venv/
+backend/__pycache__/
+backend/chroma_db/
+backend/uploads/*
+!backend/uploads/.gitkeep
+backend/tmp/
+backend/models_cache/
+backend/models/*.gguf
+backend/.pytest_cache/
+
+# Frontend-specific files
+frontend/.gradle/
+frontend/build/
+frontend/local.properties
+frontend/.idea/caches/
+frontend/.idea/libraries/
+frontend/.idea/modules.xml
+frontend/.idea/workspace.xml
+frontend/.idea/navEditor.xml
+frontend/.idea/assetWizardSettings.xml
+frontend/.externalNativeBuild/
+frontend/.cxx/

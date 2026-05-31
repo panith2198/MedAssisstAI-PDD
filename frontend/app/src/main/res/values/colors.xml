@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brand Primary & Secondary Color Mirroring (Light theme) -->
+    <color name="med_primary">#0C6CF2</color>
+    <color name="med_secondary">#009688</color>
+    <color name="med_background">#F8FAFF</color>
+    <color name="med_surface">#FFFFFF</color>
+    <color name="med_surface_variant">#EEF2FB</color>
+
+    <!-- Brand Primary & Secondary Color Mirroring (Dark theme) -->
+    <color name="med_primary_dark">#90C4FF</color>
+    <color name="med_secondary_dark">#5ADFD4</color>
+    <color name="med_background_dark">#0D1117</color>
+    <color name="med_surface_dark">#161D27</color>
+    <color name="med_surface_variant_dark">#1E2A38</color>
+
+    <!-- System and Window UI Color Mirrors -->
+    <color name="status_bar_color">#F8FAFF</color>
+    <color name="status_bar_color_dark">#0D1117</color>
+    
+    <!-- Notification elements -->
+    <color name="notification_icon_tint">#0C6CF2</color>
+    
+    <!-- Splash Screen elements -->
+    <color name="splash_background">#F8FAFF</color>
+    <color name="splash_background_dark">#0D1117</color>
+    
+    <!-- Window backgrounds -->
+    <color name="window_background">#F8FAFF</color>
+    <color name="window_background_dark">#0D1117</color>
+</resources>

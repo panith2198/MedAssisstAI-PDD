@@ -1,0 +1,252 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- app_ -->
+    <string name="app_name">MedAssist AI</string>
+    <string name="app_tagline">مساعدك السريري الذكي</string>
+    <string name="app_version">الإصدار %1$s</string>
+    <string name="app_disclaimer">يوفر MedAssist AI معلومات فقط ولا يعد بديلاً عن الاستشارة الطبية المتخصصة.</string>
+    <string name="app_not_medical_advice">ليست نصيحة طبية</string>
+
+    <!-- onboarding_ -->
+    <string name="onboarding_title_1">مرحبًا بك في MedAssist AI</string>
+    <string name="onboarding_desc_1">شريكك الرقمي الموثوق للتحقق الذكي من الأعراض وتقارير المختبر.</string>
+    <string name="onboarding_title_2">تحليل الأعراض</string>
+    <string name="onboarding_desc_2">تحقق من الأعراض بسرعة واحصل على توصيات منظمة مع سياق سريري.</string>
+    <string name="onboarding_title_3">رؤى تقارير المختبر</string>
+    <string name="onboarding_desc_3">قم بتحميل ملفات المختبر الخاصة بك لتحليل المؤشرات الحيوية وتتبع الاستثناءات.</string>
+    <string name="btn_next">التالي</string>
+    <string name="btn_skip">تخطي</string>
+    <string name="btn_get_started">ابدأ الآن</string>
+    <string name="onboarding_language_prompt">اختر اللغة</string>
+    <string name="onboarding_select_language">يرجى اختيار لغتك المفضلة للمتابعة.</string>
+    <string name="onboarding_welcome_back">مرحبًا بعودتك!</string>
+
+    <!-- auth_ -->
+    <string name="auth_login_title">تسجيل الدخول إلى MedAssist AI</string>
+    <string name="auth_register_title">إنشاء حساب</string>
+    <string name="auth_label_name">الاسم الكامل</string>
+    <string name="auth_label_email">البريد الإلكتروني</string>
+    <string name="auth_label_password">كلمة المرور</string>
+    <string name="auth_label_phone">رقم الهاتف</string>
+    <string name="auth_label_dob">تاريخ الميلاد</string>
+    <string name="btn_login">تسجيل الدخول</string>
+    <string name="btn_register">تسجيل الحساب</string>
+    <string name="btn_continue">متابعة</string>
+    <string name="auth_no_account">ليس لديك حساب؟ سجل الآن</string>
+    <string name="auth_has_account">لديك حساب بالفعل؟ سجل الدخول</string>
+    <string name="error_invalid_email">يرجى إدخال بريد إلكتروني صحيح.</string>
+    <string name="error_invalid_password">يجب أن تتكون كلمة المرور من 8 أحرف على الأقل.</string>
+    <string name="error_invalid_name">يرجى إدخال اسمك الكامل.</string>
+    <string name="error_invalid_phone">يرجى إدخال رقم هاتف صحيح.</string>
+    <string name="error_invalid_dob">يرجى إدخال تاريخ ميلاد صحيح.</string>
+    <string name="error_auth_failed">فشل المصادقة. يرجى التحقق من بيانات الاعتماد الخاصة بك.</string>
+
+    <!-- home_ -->
+    <string name="home_greeting_morning">صباح الخير</string>
+    <string name="home_greeting_afternoon">مساء الخير</string>
+    <string name="home_greeting_evening">مساء الخير</string>
+    <string name="home_action_symptom">التحقق من الأعراض</string>
+    <string name="home_action_lab">تحليل تقرير المختبر</string>
+    <string name="home_action_chat">استشارة الدردشة الذكية</string>
+    <string name="home_header_recent_symptoms">عمليات فحص الأعراض الأخيرة</string>
+    <string name="home_header_recent_labs">تقارير المختبر الأخيرة</string>
+    <string name="home_empty_prompt">لوحة التحكم فارغة. ابدأ فحصًا صحيًا الآن!</string>
+    <string name="home_btn_see_all">عرض الكل</string>
+
+    <!-- symptom_ -->
+    <string name="symptom_title">فاحص الأعراض</string>
+    <string name="symptom_instruction">صف كيف تشعر أو اختر الأعراض الشائعة لتقييمها.</string>
+    <string name="symptom_hint">مثال: حمى منذ يومين، سعال جاف خفيف...</string>
+    <string name="symptom_char_counter">%1$d / %2$d حرفًا</string>
+    <string name="btn_analyze">تحليل الأعراض</string>
+    <string name="symptom_voice_start">انقر للتحدث</string>
+    <string name="symptom_voice_listening">جاري الاستماع...</string>
+    <string name="symptom_disclaimer">التحليل تم إنشاؤه بواسطة الذكاء الاصطناعي وهو للأغراض الإعلامية فقط.</string>
+    <string name="symptom_header_urgency">مستوى الاستعجال</string>
+    <string name="symptom_header_symptoms">الأعراض التي تم تقييمها</string>
+    <string name="symptom_header_differentials">التشخيص التفريقي</string>
+    <string name="symptom_header_advice">الإرشادات السريرية</string>
+    <string name="symptom_header_seek_care">الخطوات التالية</string>
+    <string name="btn_share_summary">مشاركة الملخص</string>
+    <string name="btn_save_history">حفظ في السجل</string>
+    <string name="btn_back_home">العودة للرئيسية</string>
+    <string name="symptom_share_format">تحليل MedAssist AI - الاستعجال: %1$s. الأعراض: %2$s. الموصى به: %3$s.</string>
+    <string name="symptom_low_urgency">استعجال منخفض</string>
+    <string name="symptom_medium_urgency">استعجال متوسط</string>
+    <string name="symptom_high_urgency">استعجال عالٍ</string>
+    <string name="symptom_emergency_urgency">حالة طارئة - اطلب الرعاية الطبية فورًا!</string>
+    <string name="symptom_no_history">لم يتم العثور على سجل للأعراض.</string>
+
+    <!-- lab_ -->
+    <string name="lab_title">محلل تقارير المختبر</string>
+    <string name="lab_upload_zone">اسحب وأسقط الملفات أو انقر لاختيار ملف PDF أو صورة</string>
+    <string name="lab_format_hint">يدعم PDF و PNG و JPG (الحد الأقصى 5 ميجابايت)</string>
+    <string name="lab_take_photo">التقاط صورة</string>
+    <string name="lab_state_uploading">جاري تحميل تقرير المختبر...</string>
+    <string name="lab_state_processing">جاري تحليل المؤشرات الحيوية...</string>
+    <string name="lab_state_success">اكتمل التحليل!</string>
+    <string name="lab_state_failed">فشل تحليل المستند.</string>
+    <string name="lab_header_summary">ملخص الذكاء الاصطعي</string>
+    <string name="lab_header_anomalies">المؤشرات الخارجة عن النطاق</string>
+    <string name="lab_header_biomarkers">المؤشرات الحيوية المكتشفة</string>
+    <string name="lab_header_recommendations">التوصيات</string>
+    <string name="lab_status_normal">طبيعي</string>
+    <string name="lab_status_low">منخفض</string>
+    <string name="lab_status_high">مرتفع</string>
+    <string name="lab_status_critical">حرج</string>
+    <string name="btn_download_pdf">تحميل تقرير PDF</string>
+    <string name="lab_chip_all">الكل</string>
+    <string name="lab_chip_blood">دم</string>
+    <string name="lab_chip_urine">بول</string>
+    <string name="lab_chip_metabolic">التمثيل الغذائي</string>
+    <string name="lab_chip_anomalies">الاستثناءات</string>
+    <string name="lab_empty_state">لم يتم تحميل أي تقارير مختبر بعد.</string>
+    <string name="lab_upload_another">تحميل تقرير آخر</string>
+    <string name="lab_poll_status">جاري التحقق من الحالة...</string>
+
+    <!-- chat_ -->
+    <string name="chat_title">استشارة صحية بالذكاء الاصطناعي</string>
+    <string name="chat_context_badge">السياق: %1$s</string>
+    <string name="chat_hint">اطرح أسئلة متابعة حول صحتك...</string>
+    <string name="btn_send">إرسال</string>
+    <string name="btn_attach">إرفاق تقرير</string>
+    <string name="chat_disclaimer">إجابات الذكاء الاصطناعي لأغراض تعليمية فقط. استشر طبيبًا للتشخيص.</string>
+    <string name="chat_empty_prompt">ابدأ محادثة مع مساعدك الطبي الذكي.</string>
+    <string name="accessibility_typing_indicator">المساعد يكتب...</string>
+    <string name="chat_citation_chip">المصدر: %1$s</string>
+    <string name="error_send_failed">فشل إرسال الرسالة. يرجى إعادة المحاولة.</string>
+
+    <!-- history_ -->
+    <string name="history_title">السجل الطبي</string>
+    <string name="history_tab_symptoms">فحص الأعراض</string>
+    <string name="history_tab_labs">تحاليل المختبر</string>
+    <string name="history_tab_chats">محادثات الذكاء الاصطناعي</string>
+    <string name="history_empty_symptoms">لم يتم تسجيل أي فحوصات للأعراض.</string>
+    <string name="history_empty_labs">لم يتم تسجيل أي تحاليل مختبر.</string>
+    <string name="history_empty_chats">لم يتم تسجيل أي محادثات.</string>
+    <string name="history_date_filter">تصفية حسب التاريخ</string>
+    <string name="history_delete_action">حذف السجل</string>
+    <string name="history_undo_message">تم حذف السجل</string>
+    <string name="btn_undo">تراجع</string>
+    <string name="history_delete_confirm_title">حذف السجل؟</string>
+    <string name="history_delete_confirm_message">هل أنت متأكد أنك تريد حذف هذا السجل الصحي نهائيًا؟</string>
+    <string name="btn_delete">حذف</string>
+    <string name="btn_cancel">إلغاء</string>
+
+    <!-- profile_ -->
+    <string name="profile_title">الملف الصحي</string>
+    <string name="profile_sec_personal">المعلومات الشخصية</string>
+    <string name="profile_sec_vitals">المؤشرات الحيوية والجسم</string>
+    <string name="profile_sec_clinical">التاريخ الطبي</string>
+    <string name="profile_label_name">الاسم</string>
+    <string name="profile_label_dob">تاريخ الميلاد</string>
+    <string name="profile_label_phone">الهاتف</string>
+    <string name="profile_label_language">اللغة المفضلة</string>
+    <string name="profile_label_height">الارتفاع (سم)</string>
+    <string name="profile_label_weight">الوزن (كجم)</string>
+    <string name="profile_label_bmi">مؤشر كتلة الجسم (BMI)</string>
+    <string name="profile_bmi_underweight">نقص الوزن</string>
+    <string name="profile_bmi_normal">طبيعي</string>
+    <string name="profile_bmi_overweight">زيادة في الوزن</string>
+    <string name="profile_bmi_obese">سمنة</string>
+    <string name="profile_sec_conditions">الأمراض المزمنة</string>
+    <string name="profile_sec_allergies">الحساسية</string>
+    <string name="profile_sec_medications">الأدوية النشطة</string>
+    <string name="btn_add_condition">إضافة مرض</string>
+    <string name="btn_add_allergy">إضافة حساسية</string>
+    <string name="btn_add_medication">إضافة دواء</string>
+    <string name="btn_save_profile">حفظ الملف الشخصي</string>
+
+    <!-- settings_ -->
+    <string name="settings_title">الإعدادات</string>
+    <string name="settings_sec_account">إعدادات الحساب</string>
+    <string name="settings_sec_preferences">التفضيلات</string>
+    <string name="settings_sec_security">الأمان والخصوصية</string>
+    <string name="settings_sec_notifications">الإشعارات</string>
+    <string name="settings_sec_support">الدعم والملاحظات</string>
+    <string name="settings_sec_about">حول التطبيق</string>
+    <string name="settings_item_language">لغة التطبيق</string>
+    <string name="settings_desc_language">اختر اللغة الأساسية لواجهة التطبيق.</string>
+    <string name="settings_item_theme">المظهر الداكن</string>
+    <string name="settings_desc_theme">التبديل بين المظهر الفاتح والداكن.</string>
+    <string name="settings_item_notifications">إشعارات الدفع</string>
+    <string name="settings_desc_notifications">تلقي التحديثات وتذكيرات الفحص.</string>
+    <string name="settings_item_biometrics">القفل البيومتري</string>
+    <string name="settings_desc_biometrics">تأمين بياناتك الطبية باستخدام بصمة الإصبع أو الوجه.</string>
+    <string name="settings_item_privacy">سياسة الخصوصية</string>
+    <string name="settings_item_terms">شروط الخدمة</string>
+    <string name="btn_logout">تسجيل الخروج</string>
+    <string name="btn_delete_account">حذف الحساب</string>
+    <string name="settings_logout_confirm_title">تسجيل الخروج؟</string>
+    <string name="settings_logout_confirm_message">هل أنت متأكد أنك تريد تسجيل الخروج من الجلسة الحالية؟</string>
+    <string name="settings_delete_confirm_title">حذف الحساب؟</string>
+    <string name="settings_delete_confirm_message">تحذير: سيؤدي هذا إلى حذف ملفك الطبي نهائيًا. لا يمكن التراجع عن هذا الإجراء.</string>
+    <string name="settings_version">إصدار MedAssist</string>
+    <string name="settings_check_updates">التحقق من التحديثات</string>
+    <string name="settings_theme_light">فاتح</string>
+    <string name="settings_theme_dark">داكن</string>
+    <string name="settings_theme_system">تلقائي حسب النظام</string>
+
+    <!-- error_ -->
+    <string name="error_generic_network">خطأ في الاتصال بالشبكة. يرجى التحقق من الإنترنت.</string>
+    <string name="error_generic_server">الخادم غير متاح حاليًا. يرجى المحاولة لاحقًا.</string>
+    <string name="error_generic_timeout">انتهت مهلة الطلب. يرجى إعادة المحاولة.</string>
+    <string name="error_generic_unknown">حدث خطأ غير متوقع.</string>
+    <string name="btn_retry">إعادة المحاولة</string>
+    <string name="error_empty_symptoms">قائمة الأعراض غير متوفرة.</string>
+    <string name="error_empty_labs">تعذر تحميل بيانات المختبر.</string>
+    <string name="error_empty_history">سجل تاريخك الطبي فارغ.</string>
+    <string name="error_empty_profile">تعذر تحميل الملف الشخصي. يرجى التحديث.</string>
+    <string name="error_field_required">هذا الحقل مطلوب.</string>
+    <string name="error_session_expired">انتهت صلاحية الجلسة. يرجى تسجيل الدخول مجددًا.</string>
+    <string name="error_refresh_token_failed">فشل تحديث رمز الوصول. يرجى تسجيل الدخول.</string>
+
+    <!-- accessibility_ -->
+    <string name="accessibility_back_button">الرجوع للخلف</string>
+    <string name="accessibility_send_button">إرسال الرسالة</string>
+    <string name="accessibility_attach_button">إرفاق ملف</string>
+    <string name="accessibility_menu_button">فتح القائمة الرئيسية</string>
+    <string name="accessibility_profile_avatar">الصورة الشخصية للمستخدم</string>
+    <string name="accessibility_settings_icon">إعدادات التطبيق</string>
+    <string name="accessibility_voice_button">بدء الكتابة بالصوت</string>
+    <string name="accessibility_notification_bell">إشعارات التطبيق</string>
+    <string name="accessibility_add_icon">إضافة إدخال جديد</string>
+    <string name="accessibility_delete_icon">حذف السجل</string>
+    <string name="accessibility_retry_icon">إعادة محاولة العملية</string>
+    <string name="accessibility_download_icon">تنزيل الملف</string>
+    <string name="accessibility_share_icon">مشاركة ملخص الصحة</string>
+    <string name="accessibility_home_tab">تبويب لوحة التحكم</string>
+    <string name="accessibility_history_tab">تبويب سجل التاريخ الطبي</string>
+    <string name="accessibility_chat_tab">تبويب دردشة الاستشارة</string>
+    <string name="accessibility_profile_tab">تبويب الملف الشخصي</string>
+    <string name="accessibility_settings_tab">تبويب الإعدادات</string>
+    <string name="accessibility_theme_switch">تبديل المظهر الداكن</string>
+    <string name="accessibility_biometrics_switch">تبديل الأمان البيومتري</string>
+    <string name="accessibility_notifications_switch">تبديل إشعارات الدفع</string>
+    <string name="accessibility_urgency_badge">مؤشر مستوى حالة الاستعجال</string>
+    <string name="accessibility_biomarker_alert">تحذير من مؤشر حيوي خارج النطاق</string>
+    <string name="accessibility_biomarker_normal">علامة صح لمؤشر حيوي طبيعي</string>
+    <string name="accessibility_chat_typing">حركة كتابة المساعد الذكي</string>
+    <string name="accessibility_onboarding_dot">مؤشر شريحة الدليل التوضيحي</string>
+    <string name="accessibility_clear_icon">مسح حقل الإدخال</string>
+    <string name="accessibility_info_icon">إخلاء المسؤولية عن المعلومات الطبية</string>
+    <string name="accessibility_history_filter">تصفية سجل التاريخ الطبي</string>
+    <string name="accessibility_language_picker">محدد لغة التطبيق</string>
+
+    <!-- plurals -->
+    <plurals name="symptom_count">
+        <item quantity="zero">لم يتم التعرف على أي أعراض</item>
+        <item quantity="one">تم التعرف على عرض واحد (%1$d)</item>
+        <item quantity="other">تم التعرف على %1$d من الأعراض</item>
+    </plurals>
+    <plurals name="biomarker_count">
+        <item quantity="zero">لا توجد مؤشرات خارج النطاق</item>
+        <item quantity="one">مؤشر واحد خارج النطاق (%1$d)</item>
+        <item quantity="other">%1$d من المؤشرات خارج النطاق</item>
+    </plurals>
+    <plurals name="conversation_message_count">
+        <item quantity="zero">لا توجد رسائل</item>
+        <item quantity="one">رسالة واحدة (%1$d)</item>
+        <item quantity="other">%1$d رسائل</item>
+    </plurals>
+</resources>

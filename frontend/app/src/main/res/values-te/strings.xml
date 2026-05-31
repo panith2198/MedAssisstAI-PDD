@@ -1,0 +1,252 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- app_ -->
+    <string name="app_name">MedAssist AI</string>
+    <string name="app_tagline">మీ క్లినికల్ AI సహాయకుడు</string>
+    <string name="app_version">వెర్షన్ %1$s</string>
+    <string name="app_disclaimer">MedAssist AI సమాచారాన్ని మాత్రమే అందిస్తుంది మరియు ఇది వృత్తిపరమైన వైద్య సలహాకు ప్రత్యామ్నాయం కాదు.</string>
+    <string name="app_not_medical_advice">వైద్య సలహా కాదు</string>
+
+    <!-- onboarding_ -->
+    <string name="onboarding_title_1">MedAssist AI కి స్వాగతం</string>
+    <string name="onboarding_desc_1">తెలివైన లక్షణాల తనిఖీ మరియు ల్యాబ్ నివేదికల కోసం మీ విశ్వసనీయ డిజిటల్ ఆరోగ్య భాగస్వామి.</string>
+    <string name="onboarding_title_2">లక్షణాల విశ్లేషణ</string>
+    <string name="onboarding_desc_2">లక్షణాలను త్వరగా తనిఖీ చేయండి మరియు క్లినికల్ సందర్భంతో కూడిన సిఫార్సులను పొందండి.</string>
+    <string name="onboarding_title_3">ల్యాబ్ నివేదిక అంతర్దృష్టులు</string>
+    <string name="onboarding_desc_3">బయోమార్కర్లను విశ్లేషించడానికి మరియు వ్యత్యాసాలను గుర్తించడానికి మీ ల్యాబ్ ఫైళ్లను అప్‌లోడ్ చేయండి.</string>
+    <string name="btn_next">తరువాత</string>
+    <string name="btn_skip">వదిలేయి</string>
+    <string name="btn_get_started">ప్రారంభించండి</string>
+    <string name="onboarding_language_prompt">భాషను ఎంచుకోండి</string>
+    <string name="onboarding_select_language">కొనసాగించడానికి దయచేసి మీ ప్రాధాన్యత భాషను ఎంచుకోండి.</string>
+    <string name="onboarding_welcome_back">తిరిగి వచ్చినందుకు స్వాగతం!</string>
+
+    <!-- auth_ -->
+    <string name="auth_login_title">MedAssist AI లో లాగిన్ అవ్వండి</string>
+    <string name="auth_register_title">ఖాతాను సృష్టించండి</string>
+    <string name="auth_label_name">పూర్తి పేరు</string>
+    <string name="auth_label_email">ఇమెయిల్ చిరునామా</string>
+    <string name="auth_label_password">పాస్‌వర్డ్</string>
+    <string name="auth_label_phone">ఫోన్ నంబర్</string>
+    <string name="auth_label_dob">పుట్టిన తేదీ</string>
+    <string name="btn_login">లాగిన్</string>
+    <string name="btn_register">నమోదు చేయండి</string>
+    <string name="btn_continue">కొనసాగించు</string>
+    <string name="auth_no_account">ఖాతా లేదా? నమోదు చేయండి</string>
+    <string name="auth_has_account">ఇప్పటికే ఖాతా ఉందా? లాగిన్ అవ్వండి</string>
+    <string name="error_invalid_email">దయచేసి చెల్లుబాటు అయ్యే ఇమెయిల్ చిరునామాను నమోదు చేయండి.</string>
+    <string name="error_invalid_password">పాస్‌వర్డ్ కనీసం 8 అక్షరాలు ఉండాలి.</string>
+    <string name="error_invalid_name">దయచేసి మీ పూర్తి పేరును నమోదు చేయండి.</string>
+    <string name="error_invalid_phone">దయచేసి చెల్లుబాటు అయ్యే ఫోన్ నంబర్‌ను నమోదు చేయండి.</string>
+    <string name="error_invalid_dob">దయచేసి చెల్లుబాటు అయ్యే పుట్టిన తేదీని నమోదు చేయండి.</string>
+    <string name="error_auth_failed">ధృవీకరణ విఫలమైంది. దయచేసి మీ వివరాలను తనిఖీ చేయండి.</string>
+
+    <!-- home_ -->
+    <string name="home_greeting_morning">శుభోదయం</string>
+    <string name="home_greeting_afternoon">నమస్కారం</string>
+    <string name="home_greeting_evening">శుభ సాయంత్రం</string>
+    <string name="home_action_symptom">లక్షణాలను తనిఖీ చేయండి</string>
+    <string name="home_action_lab">ల్యాబ్ నివేదికను విశ్లేషించండి</string>
+    <string name="home_action_chat">AI చాట్‌ను సంప్రదించండి</string>
+    <string name="home_header_recent_symptoms">ఇటీవలి లక్షణాల తనిఖీలు</string>
+    <string name="home_header_recent_labs">ఇటీవలి ల్యాబ్ నివేదికలు</string>
+    <string name="home_empty_prompt">మీ డాష్‌బోర్డ్ ఖాళీగా ఉంది. ఆరోగ్య తనిఖీని ప్రారంభించండి!</string>
+    <string name="home_btn_see_all">అన్నీ చూడండి</string>
+
+    <!-- symptom_ -->
+    <string name="symptom_title">లక్షణాల తనిఖీదారు</string>
+    <string name="symptom_instruction">మీకు ఎలా అనిపిస్తుందో వివరించండి లేదా మూల్యాంకనం కోసం సాధారణ లక్షణాలను ఎంచుకోండి.</string>
+    <string name="symptom_hint">ఉదా: 2 రోజులుగా జ్వరం, స్వల్ప పొడి దగ్గు...</string>
+    <string name="symptom_char_counter">%1$d / %2$d అక్షరాలు</string>
+    <string name="btn_analyze">లక్షణాలను విశ్లేషించండి</string>
+    <string name="symptom_voice_start">మాట్లాడటానికి నొక్కండి</string>
+    <string name="symptom_voice_listening">వింటున్నారు...</string>
+    <string name="symptom_disclaimer">ఈ విశ్లేషణ AI ద్వారా రూపొందించబడింది మరియు ఇది సమాచార ప్రయోజనాల కోసం మాత్రమే.</string>
+    <string name="symptom_header_urgency">అవసరమైన తీవ్రత</string>
+    <string name="symptom_header_symptoms">మూల్యాంకనం చేయబడిన లక్షణాలు</string>
+    <string name="symptom_header_differentials">సంభావ్య వ్యాధి నిర్ధారణ</string>
+    <string name="symptom_header_advice">క్లినికల్ మార్గదర్శకత్వం</string>
+    <string name="symptom_header_seek_care">తదుపరి చర్యలు</string>
+    <string name="btn_share_summary">సారాంశాన్ని భాగస్వామ్యం చేయండి</string>
+    <string name="btn_save_history">చరిత్రలో సేవ్ చేయండి</string>
+    <string name="btn_back_home">హోమ్‌కు తిరిగి వెళ్ళండి</string>
+    <string name="symptom_share_format">MedAssist AI విశ్లేషణ - తీవ్రత: %1$s. లక్షణాలు: %2$s. సిఫార్సు చేయబడింది: %3$s.</string>
+    <string name="symptom_low_urgency">తక్కువ తీవ్రత</string>
+    <string name="symptom_medium_urgency">మధ్యమ తీవ్రత</string>
+    <string name="symptom_high_urgency">అధిక తీవ్రత</string>
+    <string name="symptom_emergency_urgency">అత్యవసరం - వెంటనే వైద్య సహాయం తీసుకోండి!</string>
+    <string name="symptom_no_history">లక్షణాల చరిత్ర కనుగొనబడలేదు.</string>
+
+    <!-- lab_ -->
+    <string name="lab_title">ల్యాబ్ నివేదిక విశ్లేషకుడు</string>
+    <string name="lab_upload_zone">ఫైళ్ళను ఇక్కడకు లాగండి లేదా PDF/చిత్రాన్ని ఎంచుకోవడానికి నొక్కండి</string>
+    <string name="lab_format_hint">PDF, PNG, JPG మద్దతు ఇస్తుంది (గరిష్టంగా 5MB)</string>
+    <string name="lab_take_photo">ఫోటో తీయండి</string>
+    <string name="lab_state_uploading">ల్యాబ్ నివేదిక అప్‌లోడ్ అవుతోంది...</string>
+    <string name="lab_state_processing">బయోమార్కర్లను విశ్లేషిస్తున్నారు...</string>
+    <string name="lab_state_success">విశ్లేషణ పూర్తయింది!</string>
+    <string name="lab_state_failed">పత్రాన్ని విశ్లేషించడంలో విఫలమైంది.</string>
+    <string name="lab_header_summary">AI సారాంశం</string>
+    <string name="lab_header_anomalies">పరిమితికి వెలుపల ఉన్న వ్యత్యాసాలు</string>
+    <string name="lab_header_biomarkers">గుర్తించబడిన బయోమార్కర్లు</string>
+    <string name="lab_header_recommendations">సిఫార్సులు</string>
+    <string name="lab_status_normal">సాధారణం</string>
+    <string name="lab_status_low">తక్కువ</string>
+    <string name="lab_status_high">అధికం</string>
+    <string name="lab_status_critical">తీవ్రమైన</string>
+    <string name="btn_download_pdf">నివేదిక PDF ని డౌన్‌లోడ్ చేయండి</string>
+    <string name="lab_chip_all">అన్నీ</string>
+    <string name="lab_chip_blood">రక్తం</string>
+    <string name="lab_chip_urine">మూత్రం</string>
+    <string name="lab_chip_metabolic">జీవక్రియ</string>
+    <string name="lab_chip_anomalies">వ్యత్యాసాలు</string>
+    <string name="lab_empty_state">ఇంకా ల్యాబ్ నివేదికలు అప్‌లోడ్ చేయబడలేదు.</string>
+    <string name="lab_upload_another">మరొకటి అప్‌లోడ్ చేయండి</string>
+    <string name="lab_poll_status">స్థితిని తనిఖీ చేస్తున్నారు...</string>
+
+    <!-- chat_ -->
+    <string name="chat_title">AI ఆరోగ్య సంప్రదింపులు</string>
+    <string name="chat_context_badge">సందర్భం: %1$s</string>
+    <string name="chat_hint">మీ ఆరోగ్యం గురించి తదుపరి ప్రశ్నలను అడగండి...</string>
+    <string name="btn_send">పంపండి</string>
+    <string name="btn_attach">నివేదికను జత చేయండి</string>
+    <string name="chat_disclaimer">AI సమాధానాలు విద్యా ప్రయోజనాల కోసం మాత్రమే. రోగ నిర్ధారణ కోసం వైద్యుడిని సంప్రదించండి.</string>
+    <string name="chat_empty_prompt">మీ వైద్య AI సహాయకుడితో సంభాషణను ప్రారంభించండి.</string>
+    <string name="accessibility_typing_indicator">AI టైప్ చేస్తోంది...</string>
+    <string name="chat_citation_chip">మూలం: %1$s</string>
+    <string name="error_send_failed">సందేశాన్ని పంపడంలో విఫలమైంది. దయచేసి మళ్ళీ ప్రయత్నించండి.</string>
+
+    <!-- history_ -->
+    <string name="history_title">వైద్య చరిత్ర</string>
+    <string name="history_tab_symptoms">లక్షణాల తనిఖీలు</string>
+    <string name="history_tab_labs">ల్యాబ్ విశ్లేషణలు</string>
+    <string name="history_tab_chats">AI సంప్రదింపులు</string>
+    <string name="history_empty_symptoms">లక్షణాల తనిఖీలు ఏవీ నమోదు చేయబడలేదు.</string>
+    <string name="history_empty_labs">ల్యాబ్ విశ్లేషణలు ఏవీ నమోదు చేయబడలేదు.</string>
+    <string name="history_empty_chats">సంభాషణలు ఏవీ నమోదు చేయబడలేదు.</string>
+    <string name="history_date_filter">తేదీ ప్రకారం ఫిల్టర్ చేయండి</string>
+    <string name="history_delete_action">రికార్డును తొలగించండి</string>
+    <string name="history_undo_message">రికార్డు తొలగించబడింది</string>
+    <string name="btn_undo">వెనక్కి తీసుకో</string>
+    <string name="history_delete_confirm_title">రికార్డును తొలగించాలా?</string>
+    <string name="history_delete_confirm_message">ఈ ఆరోగ్య రికార్డును మీరు శాశ్వతంగా తొలగించాలనుకుంటున్నారా?</string>
+    <string name="btn_delete">తొలగించు</string>
+    <string name="btn_cancel">రద్దు చేయి</string>
+
+    <!-- profile_ -->
+    <string name="profile_title">ఆరోగ్య ప్రొఫైల్</string>
+    <string name="profile_sec_personal">వ్యక్తిగత సమాచారం</string>
+    <string name="profile_sec_vitals">ముఖ్యమైన సంకేతాలు &amp; శరీరం</string>
+    <string name="profile_sec_clinical">వైద్య చరిత్ర</string>
+    <string name="profile_label_name">పేరు</string>
+    <string name="profile_label_dob">పుట్టిన తేదీ</string>
+    <string name="profile_label_phone">ఫోన్</string>
+    <string name="profile_label_language">ప్రాధాన్యత భాష</string>
+    <string name="profile_label_height">ఎత్తు (సెం.మీ.)</string>
+    <string name="profile_label_weight">బరువు (కిలోలు)</string>
+    <string name="profile_label_bmi">బాడీ మాస్ ఇండెక్స్ (BMI)</string>
+    <string name="profile_bmi_underweight">తక్కువ బరువు</string>
+    <string name="profile_bmi_normal">సాధారణం</string>
+    <string name="profile_bmi_overweight">అధిక బరువు</string>
+    <string name="profile_bmi_obese">స్థూలకాయం</string>
+    <string name="profile_sec_conditions">దీర్ఘకాలిక వ్యాధులు</string>
+    <string name="profile_sec_allergies">అలెర్జీలు</string>
+    <string name="profile_sec_medications">వాడుతున్న మందులు</string>
+    <string name="btn_add_condition">వ్యాధిని జోడించండి</string>
+    <string name="btn_add_allergy">అలెర్జీని జోడించండి</string>
+    <string name="btn_add_medication">మందును జోడించండి</string>
+    <string name="btn_save_profile">ప్రొఫైల్‌ను సేవ్ చేయండి</string>
+
+    <!-- settings_ -->
+    <string name="settings_title">సెట్టింగ్స్</string>
+    <string name="settings_sec_account">ఖాతా సెట్టింగ్స్</string>
+    <string name="settings_sec_preferences">ప్రాధాన్యతలు</string>
+    <string name="settings_sec_security">భద్రత &amp; గోప్యత</string>
+    <string name="settings_sec_notifications">నోటిఫికేషన్లు</string>
+    <string name="settings_sec_support">సహాయం &amp; అభిప్రాయం</string>
+    <string name="settings_sec_about">గురించి</string>
+    <string name="settings_item_language">యాప్ భాష</string>
+    <string name="settings_desc_language">యాప్ ఇంటర్‌ఫేస్ కోసం ప్రాధాన్యత భాషను ఎంచుకోండి.</string>
+    <string name="settings_item_theme">డార్క్ థీమ్</string>
+    <string name="settings_desc_theme">లైట్ మరియు డార్క్ మోడ్‌ల మధ్య మారండి.</string>
+    <string name="settings_item_notifications">పుష్ నోటిఫికేషన్లు</string>
+    <string name="settings_desc_notifications">అప్‌డేట్‌లు మరియు తనిఖీ రిమైండర్‌లను పొందండి.</string>
+    <string name="settings_item_biometrics">బయోమెట్రిక్ లాక్</string>
+    <string name="settings_desc_biometrics">వేలిముద్ర లేదా ఫేస్ అన్‌లాక్ ఉపయోగించి మీ వైద్య డేటాను సురక్షితం చేయండి.</string>
+    <string name="settings_item_privacy">గోప్యతా విధానం</string>
+    <string name="settings_item_terms">సేవా నిబంధనలు</string>
+    <string name="btn_logout">లాగ్ అవుట్</string>
+    <string name="btn_delete_account">ఖాతాను తొలగించండి</string>
+    <string name="settings_logout_confirm_title">లాగ్ అవుట్ చేయాలా?</string>
+    <string name="settings_logout_confirm_message">మీరు మీ ప్రస్తుత సెషన్ నుండి లాగ్ అవుట్ చేయాలనుకుంటున్నారా?</string>
+    <string name="settings_delete_confirm_title">ఖాతాను తొలగించాలా?</string>
+    <string name="settings_delete_confirm_message">హెచ్చరిక: ఇది మీ వైద్య ప్రొఫైల్‌ను శాశ్వతంగా తొలగిస్తుంది. ఈ చర్యను వెనక్కి తీసుకోలేరు.</string>
+    <string name="settings_version">MedAssist వెర్షన్</string>
+    <string name="settings_check_updates">అప్‌డేట్‌ల కోసం తనిఖీ చేయండి</string>
+    <string name="settings_theme_light">లైట్</string>
+    <string name="settings_theme_dark">డార్క్</string>
+    <string name="settings_theme_system">సిస్టమ్ డిఫాల్ట్</string>
+
+    <!-- error_ -->
+    <string name="error_generic_network">నెట్‌వర్క్ కనెక్షన్ లోపం. దయచేసి మీ ఇంటర్నెట్‌ను తనిఖీ చేయండి.</string>
+    <string name="error_generic_server">సర్వర్ తాత్కాలికంగా అందుబాటులో లేదు. దయచేసి తర్వాత ప్రయత్నించండి.</string>
+    <string name="error_generic_timeout">అభ్యర్థన సమయం ముగిసింది. దయచేసి మళ్ళీ ప్రయత్నించండి.</string>
+    <string name="error_generic_unknown">అనూహ్య లోపం సంభవించింది.</string>
+    <string name="btn_retry">మళ్ళీ ప్రయత్నించు</string>
+    <string name="error_empty_symptoms">లక్షణాల చెక్‌లిస్ట్ అందుబాటులో లేదు.</string>
+    <string name="error_empty_labs">ల్యాబ్ డేటాను లోడ్ చేయడం సాధ్యపడలేదు.</string>
+    <string name="error_empty_history">మీ చరిత్ర లాగ్ ఖాళీగా ఉంది.</string>
+    <string name="error_empty_profile">ప్రొఫైల్‌ను లోడ్ చేయడం సాధ్యపడలేదు. దయచేసి రీఫ్రెష్ చేయండి.</string>
+    <string name="error_field_required">ఈ ఫీల్డ్ అవసరం.</string>
+    <string name="error_session_expired">సెషన్ ముగిసింది. దయచేసి మళ్ళీ లాగిన్ అవ్వండి.</string>
+    <string name="error_refresh_token_failed">టోకెన్ రీఫ్రెష్ విఫలమైంది. దयచేసి లాగిన్ అవ్వండి.</string>
+
+    <!-- accessibility_ -->
+    <string name="accessibility_back_button">వెనుకకు వెళ్ళండి</string>
+    <string name="accessibility_send_button">సందేశాన్ని పంపండి</string>
+    <string name="accessibility_attach_button">ఫైల్‌ను జత చేయండి</string>
+    <string name="accessibility_menu_button">ప్రధాన మెనూని తెరవండి</string>
+    <string name="accessibility_profile_avatar">వినియోగదారు ప్రొఫైల్ అవతార్</string>
+    <string name="accessibility_settings_icon">యాప్ సెట్టింగ్స్</string>
+    <string name="accessibility_voice_button">వాయిస్ టైపింగ్ ప్రారంభించండి</string>
+    <string name="accessibility_notification_bell">యాప్ నోటిఫికేషన్లు</string>
+    <string name="accessibility_add_icon">కొత్త నమోదును జోడించండి</string>
+    <string name="accessibility_delete_icon">రికార్డును తొలగించండి</string>
+    <string name="accessibility_retry_icon">చర్యను మళ్ళీ ప్రయత్నించండి</string>
+    <string name="accessibility_download_icon">ఫైల్‌ను డౌన్‌లోడ్ చేయండి</string>
+    <string name="accessibility_share_icon">ఆరోగ్య సారాంశాన్ని భాగస్వామ్యం చేయండి</string>
+    <string name="accessibility_home_tab">డాష్‌బోర్డ్ ట్యాబ్</string>
+    <string name="accessibility_history_tab">చరిత్ర లాగ్ ట్యాబ్</string>
+    <string name="accessibility_chat_tab">సంప్రదింపుల చాట్ ట్యాబ్</string>
+    <string name="accessibility_profile_tab">ప్రొఫైల్ ట్యాబ్</string>
+    <string name="accessibility_settings_tab">సెట్టింగ్స్ ట్యాబ్</string>
+    <string name="accessibility_theme_switch">డార్క్ థీమ్ మార్చండి</string>
+    <string name="accessibility_biometrics_switch">బయోమెట్రిక్ భద్రతను మార్చండి</string>
+    <string name="accessibility_notifications_switch">పుష్ నోటిఫिकేషన్లను మార్చండి</string>
+    <string name="accessibility_urgency_badge">అవసరమైన తీవ్రత స్థాయి సూచిక</string>
+    <string name="accessibility_biomarker_alert">బయోమార్కర్ పరిమితి దాటినప్పుడు హెచ్చరిక</string>
+    <string name="accessibility_biomarker_normal">బయోమార్కర్ సాధారణ పరిమితిలో ఉన్నప్పుడు సూచిక</string>
+    <string name="accessibility_chat_typing">AI సహాయకుడి టైపింగ్ యానిమేషన్</string>
+    <string name="accessibility_onboarding_dot">ట్యుటోరియల్ స్లైడ్ సూచిక</string>
+    <string name="accessibility_clear_icon">ఇన్‌పుట్ ఫీల్డ్‌ను క్లియర్ చేయండి</string>
+    <string name="accessibility_info_icon">వైద్య సమాచార నిరాకరణ</string>
+    <string name="accessibility_history_filter">వైద్య చరిత్రను ఫిల్టర్ చేయండి</string>
+    <string name="accessibility_language_picker">యాప్ భాషా ఎంపికదారు</string>
+
+    <!-- plurals -->
+    <plurals name="symptom_count">
+        <item quantity="zero">ఎటువంటి లక్షణాలు గుర్తించబడలేదు</item>
+        <item quantity="one">%1$d లక్షణం గుర్తించబడింది</item>
+        <item quantity="other">%1$d లక్షణాలు గుర్తించబడ్డాయి</item>
+    </plurals>
+    <plurals name="biomarker_count">
+        <item quantity="zero">ఎటువంటి విలువలు పరిమితికి వెలుపల లేవు</item>
+        <item quantity="one">%1$d విలువ పరిమితికి వెలుపల ఉంది</item>
+        <item quantity="other">%1$d విలువలు పరిమితికి వెలుపల ఉన్నాయి</item>
+    </plurals>
+    <plurals name="conversation_message_count">
+        <item quantity="zero">ఎటువంటి సందేశాలు లేవు</item>
+        <item quantity="one">%1$d సందేశం</item>
+        <item quantity="other">%1$d సందేశాలు</item>
+    </plurals>
+</resources>

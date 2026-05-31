@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.MedAssist" parent="android:Theme.Material.Light.NoActionBar">
+        <!-- Transparent status bar and navigation bar background -->
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowBackground">@color/med_background</item>
+        <!-- Allow drawing behind system bars -->
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+    </style>
+
+    <style name="Theme.MedAssist.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">#0A55C4</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash_logo</item>
+        <item name="postSplashScreenTheme">@style/Theme.MedAssist</item>
+    </style>
+</resources>

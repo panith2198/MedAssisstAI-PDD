@@ -1,0 +1,4 @@
+ICD-10 Code Descriptions for Common Cardiovascular Conditions:
+- I10: Essential (primary) hypertension.
+- I25.1: Atherosclerotic heart disease of native coronary artery.
+- I50.9: Heart failure, unspecified.

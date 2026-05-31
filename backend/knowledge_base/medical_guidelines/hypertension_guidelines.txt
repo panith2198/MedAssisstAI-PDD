@@ -1,0 +1,10 @@
+Hypertension clinical guidelines:
+Adult Blood Pressure Categories:
+- Normal: Systolic < 120 and Diastolic < 80 mmHg.
+- Elevated: Systolic 120-129 and Diastolic < 80 mmHg.
+- Stage 1 Hypertension: Systolic 130-139 or Diastolic 80-89 mmHg.
+- Stage 2 Hypertension: Systolic 140 or higher or Diastolic 90 mmHg or higher.
+- Hypertensive Crisis: Systolic > 180 and/or Diastolic > 120 mmHg.
+Recommendations:
+Stage 1: Lifestyle modifications, reevaluate in 3-6 months.
+Stage 2: Lifestyle changes and start BP lowering medications.
