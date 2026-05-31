@@ -10,7 +10,6 @@
 Thumbs.db
 
 # Backend-specific files
-backend/.env
 backend/.venv/
 backend/__pycache__/
 backend/chroma_db/
