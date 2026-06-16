@@ -87,16 +87,35 @@ alembic upgrade head
 
 ---
 
-## 💻 Running the Backend Services
+## 💻 Running the Backend Services & Interactive CLI
 
-To run the complete platform, start both the FastAPI server and the Celery async task workers. You can do this with a single unified command, or individually.
+To run the complete platform, start both the FastAPI server and the Celery async task workers. You can also run the interactive clinical assistant directly inside your terminal.
 
-### Recommended: Run Both Services Together
-Ensure your local Redis server is running, then run the unified startup script from the `backend/` directory:
+### 1. Recommended: Run Both Server Services Together
+Ensure your local Redis server and MySQL databases are running, then run the unified startup script from the `backend/` directory:
 ```bash
 python start.py
 ```
-This automatically launches the FastAPI Uvicorn server (port 8000, host 0.0.0.0 for external testing) and the Celery worker concurrently, streaming both output streams into a single console window. Press `Ctrl+C` to cleanly terminate both services at once.
+This launches a professional **developer dashboard** using `rich`:
+- **Pre-flight Checks**: Live diagnostics verifying connectivity to MySQL and Redis before spawning services.
+- **Process Status Panel**: Real-time display showing process PIDs, ports, database health, and queue status.
+- **Dual-Pane Logs**: Side-by-side terminal logs scrolling Uvicorn (FastAPI) and Celery outputs concurrently using clean ANSI mapping.
+- **Graceful Termination**: Press `Ctrl+C` to cleanly close and stop both processes simultaneously.
+
+---
+
+### 2. Recommended: Interactive Clinical Chat CLI
+We have built a premium, terminal-based clinical interactive chat client styled after the Claude/Gemini CLI:
+```bash
+python chat_cli.py
+```
+#### CLI Features:
+- **Title Banner**: A colorful gradient-based ASCII art console banner.
+- **Bootstrap Mock Profile**: Auto-provisions a default clinical profile (`cli_patient@example.com`) containing sample allergies, chronic conditions, and medications so RAG/AI inference work immediately out-of-the-box.
+- **Clinical Wizard**: Type `/profile` to interactively view and edit patient statistics, heights, weights, allergies, and chronic conditions.
+- **Markdown Rendering**: Natively parses headers, lists, code blocks, and diagnostics from AI responses.
+- **Sources Citation**: Lists all retrieved medical guidelines and interaction manuals used as sources during retrieval.
+- **Console Controls**: Supports `/clear` to reset layout logs, and `/exit` or `/quit` to terminate the session safely.
 
 ---
 
@@ -153,6 +172,8 @@ backend/
 │   ├── utils/         # Caching helpers and structured logger
 │   └── main.py        # FastAPI app factory and envelope wrapper
 ├── alembic.ini        # Migration tool configuration
+├── chat_cli.py        # Premium interactive terminal chat client CLI
 ├── requirements.txt   # Third-party Python dependencies
+├── start.py           # Unified service launcher developer dashboard
 └── README.md          # This documentation guide
 ```

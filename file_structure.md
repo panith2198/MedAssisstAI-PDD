@@ -40,8 +40,9 @@ backend/
 ├── scripts/               # DB administrative seeding scripts
 ├── Dockerfile             # Production-grade multi-stage container configuration
 ├── Makefile               # CLI automation scripts (make run, migrate, docker-up)
-├── start.py               # Parallel runtime daemon (concurrent FastAPI + Celery launches)
+├── start.py               # Unified FastAPI/Celery developer server dashboard
 ├── alembic.ini            # alembic migration path configuration
+├── chat_cli.py            # Interactive clinical AI assistant console CLI
 ├── requirements.txt       # Production pinned python packages
 └── file_structure.md      # Backend-specific directory map
 ```

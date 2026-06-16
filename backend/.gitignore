@@ -147,8 +147,10 @@ cython_debug/
 
 # Project-specific paths
 /chroma_db/
-/uploads/*
-!/uploads/.gitkeep
+/data/uploads/*
+!/data/uploads/.gitkeep
+/data/indexes/*
+!/data/indexes/.gitkeep
 /tmp/
 /models_cache/
 /models/*.gguf

@@ -13,8 +13,10 @@ Thumbs.db
 backend/.venv/
 backend/__pycache__/
 backend/chroma_db/
-backend/uploads/*
-!backend/uploads/.gitkeep
+backend/data/uploads/*
+!backend/data/uploads/.gitkeep
+backend/data/indexes/*
+!backend/data/indexes/.gitkeep
 backend/tmp/
 backend/models_cache/
 backend/models/*.gguf
@@ -32,3 +34,8 @@ frontend/.idea/navEditor.xml
 frontend/.idea/assetWizardSettings.xml
 frontend/.externalNativeBuild/
 frontend/.cxx/
+frontend/*.log
+frontend/hs_err_pid*
+frontend/replay_pid*
+frontend/.kotlin/
+

@@ -20,9 +20,10 @@ backend/
 ├── Dockerfile            # Production-grade multi-stage container manifest
 ├── Makefile              # Automation CLI CLI orchestrator
 ├── alembic.ini           # Database schema migrations configurator
+├── chat_cli.py           # Interactive Clinical AI Assistant Console CLI
 ├── nginx.conf            # Nginx proxy forwarding configuration
 ├── requirements.txt      # Version-locked python packages
-├── start.py              # Parallel Uvicorn/Celery concurrent launch daemon
+├── start.py              # Unified FastAPI/Celery developer server dashboard
 └── file_structure.md     # Complete backend directory map (This document)
 ```
 
