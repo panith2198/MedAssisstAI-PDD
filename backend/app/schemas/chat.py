@@ -101,8 +101,22 @@ class ConversationMessageItem(BaseModel):
     content: str
     language: str
     created_at: datetime
+    sources: List[ChatMessageSource] = []
 
 class ConversationMessageHistoryResponse(BaseModel):
     messages: List[ConversationMessageItem]
     total: int
+
+
+class ConversationListItem(BaseModel):
+    conversation_id: str
+    title: Optional[str] = None
+    context_type: str
+    reference_id: Optional[int] = None
+    message_count: int = 0
+    created_at: datetime
+
+
+class ConversationListResponse(BaseModel):
+    conversations: List[ConversationListItem]
 

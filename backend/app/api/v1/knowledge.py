@@ -18,6 +18,7 @@ from app.rag.retriever import Retriever
 from app.rag.query_preprocessor import QueryPreprocessor
 from app.rag.vector_store import VectorStore
 from app.utils.logger import logger
+from app.utils.file_utils import clean_source_path
 
 router = APIRouter()
 
@@ -163,7 +164,7 @@ async def search_knowledge(
             
         results.append(
             KnowledgeSearchResultItem(
-                title=item["metadata"].get("title") or item["metadata"].get("source") or "Medical Guideline",
+                title=clean_source_path(item["metadata"].get("title") or item["metadata"].get("source") or "Medical Guideline"),
                 content=item["text"],
                 score=max(0.0, min(1.0, float(score))) # Clamp between 0.0 and 1.0
             )

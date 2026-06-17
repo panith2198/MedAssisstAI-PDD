@@ -14,7 +14,21 @@ class Settings(BaseSettings):
     ENV: str = Field("development", env="ENV")
     DEBUG: bool = Field(True, env="DEBUG")
     SECRET_KEY: str = Field("super-secret-key-change-in-production-deployments", env="SECRET_KEY")
-    CORS_ORIGINS: List[str] = Field(["http://localhost:3000", "http://127.0.0.1:3000", "http://localhost:8000"], env="CORS_ORIGINS")
+    CORS_ORIGINS: List[str] = Field(
+        [
+            "http://localhost:3000",
+            "http://127.0.0.1:3000",
+            "http://localhost:5173",
+            "http://127.0.0.1:5173",
+            "http://localhost:5174",
+            "http://127.0.0.1:5174",
+            "http://localhost:4173",
+            "http://127.0.0.1:4173",
+            "http://localhost:8000",
+            "http://127.0.0.1:8000"
+        ],
+        env="CORS_ORIGINS"
+    )
 
     # Database (MySQL via XAMPP with async driver aiomysql)
     DATABASE_URL: str = Field("mysql+aiomysql://root@localhost/medassist_db", env="DATABASE_URL")

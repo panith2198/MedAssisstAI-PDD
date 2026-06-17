@@ -6,6 +6,8 @@ from datetime import date
 # Ensure backend root is in sys.path
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 
+import app.patch_platform
+
 from rich.console import Console
 from rich.panel import Panel
 from rich.text import Text
@@ -36,8 +38,6 @@ try:
     from sqlalchemy import text
     from app.models.user import User, UserHealthProfile
     from app.models.conversation import Conversation
-    from app.services.chat_service import ChatService
-    from app.services.user_service import UserService
     from app.schemas.user import UserHealthProfileUpdate
     from app.config import settings
     HAS_BACKEND = True
@@ -126,6 +126,8 @@ def display_user_profile(user: User):
 
 async def edit_profile_flow(db, user: User):
     """Interactive loop to update the patient clinical profile parameters."""
+    from app.services.user_service import UserService
+    
     profile = user.health_profile
     if not profile:
         console.print("[danger]Profile not initialized. Creating placeholder...[/]")
@@ -184,6 +186,7 @@ async def chat_loop():
             status.update("[bold yellow]Loading clinical patient session...")
             user = await get_or_create_cli_user(db)
             # Fetch eagerly
+            from app.services.user_service import UserService
             user = await UserService.get_by_id(db, user.id)
         except Exception as conn_err:
             console.print(Panel(f"[bold red]Failed to establish DB connection:[/] {str(conn_err)}\nMake sure MySQL/XAMPP database is started and migrations are applied.", border_style="red"))
@@ -238,6 +241,7 @@ async def chat_loop():
             elif user_input.lower() == "/profile":
                 await edit_profile_flow(db, user)
                 # Refresh user profile references in session
+                from app.services.user_service import UserService
                 user = await UserService.get_by_id(db, user.id)
                 continue
             elif user_input.lower() == "/help":
@@ -248,6 +252,7 @@ async def chat_loop():
             console.print()
             with Status("[bold magenta]Consulting medical knowledge base & routing query...", console=console):
                 try:
+                    from app.services.chat_service import ChatService
                     # Execute backend Chat Logic (RAG + Prompt Assembly + LLM generation)
                     _, assistant_msg, sources = await ChatService._execute_chat_logic(
                         db=db,

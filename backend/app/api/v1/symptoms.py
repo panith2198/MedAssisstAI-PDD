@@ -81,3 +81,20 @@ async def get_symptom_by_id(
         f"User retrieved symptom check details for UUID: {check_id}"
     )
     return res
+
+@router.delete("/{check_id}", status_code=status.HTTP_200_OK)
+async def delete_symptom_check(
+    check_id: str,
+    current_user: User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db)
+):
+    """Delete a symptom check record by its UUID or ID."""
+    await SymptomService.delete_symptom_check(db, current_user.id, check_id)
+    await AuditService.log_action(
+        db,
+        "delete_symptom_check",
+        current_user.id,
+        f"User deleted symptom check UUID/ID: {check_id}"
+    )
+    return {"message": "Symptom check deleted"}
+

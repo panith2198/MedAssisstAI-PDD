@@ -11,6 +11,19 @@ async def clear_db():
         await conn.execute(text("DELETE FROM user_health_profiles"))
         await conn.execute(text("DELETE FROM user_refresh_tokens"))
         await conn.execute(text("DELETE FROM users"))
+    
+    # Clean Redis leftover keys
+    try:
+        redis_client = cache.redis_client
+        verify_keys = await redis_client.keys("verify_email:*")
+        for k in verify_keys:
+            await redis_client.delete(k)
+        reset_keys = await redis_client.keys("reset_password:*")
+        for k in reset_keys:
+            await redis_client.delete(k)
+    except Exception:
+        pass
+        
     print("Cleaned successfully.")
 
 async def run_user_tests():

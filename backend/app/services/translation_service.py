@@ -14,6 +14,16 @@ class TranslationService:
 
     SUPPORTED_LANGUAGES = ["en", "hi", "te", "ar", "es", "fr", "de"]
 
+    LANGUAGE_NAMES = {
+        "en": "English",
+        "hi": "Hindi",
+        "te": "Telugu",
+        "ar": "Arabic",
+        "es": "Spanish",
+        "fr": "French",
+        "de": "German"
+    }
+
     MOCK_TRANSLATIONS = {
         ("hi", "en"): {
             "mujhe sar dard aur bukhar hai teen din se": "I have headache and fever for three days",
@@ -100,52 +110,23 @@ class TranslationService:
         pipeline_key = f"{src}-{tgt}"
 
         if pipeline_key not in cls._pipelines:
-            if os.path.exists(local_dir):
+            # Check if local directory exists and contains a valid configuration file
+            if os.path.exists(local_dir) and os.path.isdir(local_dir) and os.path.exists(os.path.join(local_dir, "config.json")):
                 logger.info("loading_translation_model_from_local", src=src, tgt=tgt, path=local_dir)
                 cls._pipelines[pipeline_key] = pipeline("translation", model=local_dir, tokenizer=local_dir)
             else:
-                logger.info("downloading_translation_model_from_hub", model=model_name)
-                os.makedirs(local_dir, exist_ok=True)
-                tokenizer = AutoTokenizer.from_pretrained(model_name)
-                model = AutoModelForSeq2SeqLM.from_pretrained(model_name)
-                tokenizer.save_pretrained(local_dir)
-                model.save_pretrained(local_dir)
-                cls._pipelines[pipeline_key] = pipeline("translation", model=local_dir, tokenizer=local_dir)
+                raise FileNotFoundError(f"Local translation model {model_name} config.json not found in {local_dir}")
                 
         trans_pipeline = cls._pipelines[pipeline_key]
         result = trans_pipeline(text)
         return result[0]["translation_text"]
 
     @classmethod
-    def translate_sync(cls, text: str, target_lang: str = "en", source_lang: str = "auto") -> str:
+    def translate_pipeline_sync(cls, text: str, source_lang: str, target_lang: str) -> str:
         """
-        Synchronously translates text between languages.
-        Returns original text on failure or if source and target languages match.
+        Synchronously runs the local Helsinki-NLP pipeline for translation.
         """
-        if not text or not text.strip():
-            return ""
-            
-        detected = source_lang
-        if source_lang == "auto":
-            detected = cls.detect_language_sync(text)
-            
-        if detected == target_lang:
-            return text
-
-        detected = detected.lower()
-        target_lang = target_lang.lower()
-        key = (detected, target_lang)
-
-        # 1. Attempt mock dictionary lookup on the ENTIRE stripped string first
-        text_clean = text.strip().lower().rstrip(".")
-        if key in cls.MOCK_TRANSLATIONS:
-            if text_clean in cls.MOCK_TRANSLATIONS[key]:
-                val = cls.MOCK_TRANSLATIONS[key][text_clean]
-                if text.strip().endswith("."):
-                    val += "."
-                return val
-
-        # 2. Split text into lines/sentences to enable modular translation
+        key = (source_lang, target_lang)
         segments = re.split(r"(\n|\. )", text)
         translated_segments = []
         
@@ -165,18 +146,108 @@ class TranslationService:
                     translated_segments.append(val)
                     found_mock = True
             
-            # 3. Fall back to pipeline translation
             if not found_mock:
-                try:
-                    translated_seg = cls._run_opus_translation(seg, detected, target_lang)
-                    translated_segments.append(translated_seg)
-                except Exception as e:
-                    logger.warning("opus_translation_failed_falling_back_to_original", src=detected, tgt=target_lang, error=str(e))
-                    translated_segments.append(seg)
-                    
+                translated_seg = cls._run_opus_translation(seg, source_lang, target_lang)
+                translated_segments.append(translated_seg)
+                
         return "".join(translated_segments)
 
     @classmethod
+    async def translate_via_llm(cls, text: str, target_lang: str, source_lang: str) -> str:
+        """Translates text using the AI engine (Mistral or local fallback)."""
+        import json
+        from app.ai.engine import ai_engine
+        
+        src_name = cls.LANGUAGE_NAMES.get(source_lang, source_lang.upper())
+        tgt_name = cls.LANGUAGE_NAMES.get(target_lang, target_lang.upper())
+        
+        system_prompt = (
+            f"You are a professional medical translator. Translate the given text from {src_name} to {tgt_name}.\n"
+            "You must respond in valid JSON format. Format your response strictly as a JSON object with a single key 'translation'.\n"
+            "Example format: {\"translation\": \"translated text goes here\"}\n"
+            "Preserve all original meaning, formatting, paragraph breaks, lists, and spacing."
+        )
+        
+        try:
+            messages = [{"role": "user", "content": text}]
+            translated_raw, _ = await ai_engine.generate_chat(
+                messages=messages,
+                system_prompt=system_prompt,
+                max_tokens=2048
+            )
+            translated_raw = translated_raw.strip()
+            
+            # Clean up potential markdown wrappers
+            cleaned = translated_raw
+            if cleaned.startswith("```json"):
+                cleaned = cleaned[7:].rstrip("`").strip()
+            elif cleaned.startswith("```"):
+                cleaned = cleaned[3:].rstrip("`").strip()
+                
+            # Try parsing direct JSON
+            try:
+                data = json.loads(cleaned)
+                if isinstance(data, dict):
+                    if "translation" in data and isinstance(data["translation"], str):
+                        return data["translation"].strip()
+                    # Try other common keys
+                    for k in ["translation", "translated_text", target_lang, "text"]:
+                        if k in data and isinstance(data[k], str):
+                            return data[k].strip()
+                    strings = [v for v in data.values() if isinstance(v, str)]
+                    if strings:
+                        return max(strings, key=len).strip()
+            except Exception:
+                pass
+                
+            # If all parsing fails, strip quotes if any
+            translated = translated_raw
+            if (translated.startswith('"') and translated.endswith('"')) or (translated.startswith("'") and translated.endswith("'")):
+                translated = translated[1:-1].strip()
+            return translated
+        except Exception as e:
+            logger.critical("translation_via_llm_failed", error=str(e), text=text[:100])
+            return text
+
+    @classmethod
     async def translate(cls, text: str, target_lang: str = "en", source_lang: str = "auto") -> str:
-        """Asynchronously translates text using thread delegation."""
-        return await asyncio.to_thread(cls.translate_sync, text, target_lang, source_lang)
+        """
+        Asynchronously translates text between languages.
+        Uses mock dictionary, local pipeline, or LLM fallback.
+        """
+        if not text or not text.strip():
+            return ""
+            
+        detected = source_lang
+        if source_lang == "auto":
+            detected = await cls.detect_language(text)
+            
+        detected = detected.lower()
+        target_lang = target_lang.lower()
+        
+        if detected == target_lang:
+            return text
+
+        key = (detected, target_lang)
+
+        # 1. Attempt mock dictionary lookup on the ENTIRE stripped string first
+        text_clean = text.strip().lower().rstrip(".")
+        if key in cls.MOCK_TRANSLATIONS:
+            if text_clean in cls.MOCK_TRANSLATIONS[key]:
+                val = cls.MOCK_TRANSLATIONS[key][text_clean]
+                if text.strip().endswith("."):
+                    val += "."
+                return val
+
+        # 2. Attempt pipeline translation (Helsinki NLP)
+        # We delegate this CPU-bound process to a thread
+        try:
+            translated = await asyncio.to_thread(cls.translate_pipeline_sync, text, detected, target_lang)
+            if translated != text:
+                return translated
+        except Exception as e:
+            logger.warning("pipeline_translation_failed_will_try_llm", src=detected, tgt=target_lang, error=str(e))
+
+        # 3. Fall back to high-quality LLM translation
+        logger.info("falling_back_to_llm_translation", src=detected, tgt=target_lang)
+        return await cls.translate_via_llm(text, target_lang, source_lang=detected)

@@ -43,7 +43,7 @@ class UserLoginResponse(BaseModel):
     expires_in: int
 
 class TokenRefreshRequest(BaseModel):
-    refresh_token: str
+    refresh_token: Optional[str] = None
 
 class TokenRefreshResponse(BaseModel):
     access_token: str
@@ -61,5 +61,14 @@ class ForgotPasswordRequest(BaseModel):
 class ForgotPasswordResponse(BaseModel):
     message: str
 
+class ResetPasswordRequest(BaseModel):
+    email: EmailStr
+    otp: str
+    new_password: str
+
+class ResetPasswordResponse(BaseModel):
+    message: str
+
 class LogoutResponse(BaseModel):
     message: str
+

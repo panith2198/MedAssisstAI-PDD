@@ -274,17 +274,53 @@ class LabReportService:
             # Parse JSON Output
             try:
                 structured_data = extract_json_payload(ai_response_raw)
+                
+                # Check for preferred language translation
+                pref_lang = user_record.preferred_lang if user_record else "en"
+                if pref_lang and pref_lang != "en":
+                    from app.services.translation_service import TranslationService
+                    if "summary" in structured_data and structured_data["summary"]:
+                        structured_data["summary"] = await TranslationService.translate(
+                            structured_data["summary"], target_lang=pref_lang, source_lang="en"
+                        )
+                    if "key_findings" in structured_data and structured_data["key_findings"]:
+                        structured_data["key_findings"] = [
+                            await TranslationService.translate(kf, target_lang=pref_lang, source_lang="en")
+                            for kf in structured_data["key_findings"]
+                        ]
+                    if "recommendations" in structured_data and structured_data["recommendations"]:
+                        structured_data["recommendations"] = [
+                            await TranslationService.translate(rec, target_lang=pref_lang, source_lang="en")
+                            for rec in structured_data["recommendations"]
+                        ]
+
                 db_report.summary = structured_data.get("summary", "Interpretation complete.")
                 # Save structured findings as serialized JSON in ai_analysis column
                 db_report.ai_analysis = json.dumps(structured_data)
             except Exception as json_err:
                 logger.warning("failed_to_extract_structured_ai_json_falling_back", error=str(json_err))
-                db_report.summary = ai_response_raw[:300].split("\n")[0]
+                
+                pref_lang = user_record.preferred_lang if user_record else "en"
+                final_raw_response = ai_response_raw
+                if pref_lang and pref_lang != "en":
+                    from app.services.translation_service import TranslationService
+                    final_raw_response = await TranslationService.translate(
+                        ai_response_raw, target_lang=pref_lang, source_lang="en"
+                    )
+                
+                db_report.summary = final_raw_response[:300].split("\n")[0]
                 fallback_data = {
                     "summary": db_report.summary,
-                    "key_findings": [ai_response_raw],
+                    "key_findings": [final_raw_response],
                     "recommendations": ["Consult a medical physician to review the report details."]
                 }
+                
+                if pref_lang and pref_lang != "en":
+                    from app.services.translation_service import TranslationService
+                    fallback_data["recommendations"] = [
+                        await TranslationService.translate(rec, target_lang=pref_lang, source_lang="en")
+                        for rec in fallback_data["recommendations"]
+                    ]
                 db_report.ai_analysis = json.dumps(fallback_data)
 
             db_report.status = ReportStatusEnum.done.value
@@ -322,15 +358,27 @@ class LabReportService:
         """
         Polls the status of the lab report and extracts key findings/anomalies if done.
         """
-        query = (
-            select(LabReport)
-            .options(selectinload(LabReport.biomarkers))
-            .where(
+        # Check if report_uuid is a numeric ID
+        is_int = False
+        try:
+            int_id = int(report_uuid)
+            is_int = True
+        except ValueError:
+            pass
+
+        query = select(LabReport).options(selectinload(LabReport.biomarkers))
+        if is_int:
+            query = query.where(
+                LabReport.id == int_id,
+                LabReport.user_id == user_id,
+                LabReport.is_deleted == False
+            )
+        else:
+            query = query.where(
                 LabReport.uuid == report_uuid,
                 LabReport.user_id == user_id,
                 LabReport.is_deleted == False
             )
-        )
         res = await db.execute(query)
         report = res.scalar_one_or_none()
         if not report:
@@ -343,6 +391,8 @@ class LabReportService:
             return LabReportStatusResponse(
                 status=report.status,
                 report_id=report.uuid,
+                file_name=report.file_name,
+                file_type=report.file_type,
                 biomarkers=[],
                 summary=report.summary,
                 ai_analysis=None,
@@ -360,7 +410,9 @@ class LabReportService:
                     value=val_float,
                     unit=bio.unit,
                     status=bio.status,
-                    flag=bio.flag
+                    flag=bio.flag,
+                    reference_low=float(bio.reference_low) if bio.reference_low is not None else None,
+                    reference_high=float(bio.reference_high) if bio.reference_high is not None else None
                 )
             )
             # Scan for anomalies
@@ -395,11 +447,71 @@ class LabReportService:
         return LabReportStatusResponse(
             status=report.status,
             report_id=report.uuid,
+            file_name=report.file_name,
+            file_type=report.file_type,
             biomarkers=biomarker_list,
             summary=report.summary,
             ai_analysis=ai_data,
             anomalies=anomalies_list
         )
+
+    @staticmethod
+    async def get_report_file(
+        db: AsyncSession,
+        user_id: int,
+        report_uuid: str
+    ) -> tuple[bytes, str, str]:
+        """
+        Retrieves, decrypts, and returns the lab report file contents, filename, and file type.
+        """
+        # Check if report_uuid is a numeric ID
+        is_int = False
+        try:
+            int_id = int(report_uuid)
+            is_int = True
+        except ValueError:
+            pass
+
+        if is_int:
+            query = select(LabReport).where(
+                LabReport.id == int_id,
+                LabReport.user_id == user_id,
+                LabReport.is_deleted == False
+            )
+        else:
+            query = select(LabReport).where(
+                LabReport.uuid == report_uuid,
+                LabReport.user_id == user_id,
+                LabReport.is_deleted == False
+            )
+        res = await db.execute(query)
+        report = res.scalar_one_or_none()
+        if not report:
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND,
+                detail="Lab report not found"
+            )
+
+        if not report.file_path or not os.path.exists(report.file_path):
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND,
+                detail="File not found on disk"
+            )
+
+        try:
+            with open(report.file_path, "rb") as f:
+                encrypted_content = f.read()
+
+            from cryptography.fernet import Fernet
+            fernet = Fernet(settings.FILE_ENCRYPTION_KEY.encode())
+            content = fernet.decrypt(encrypted_content)
+            return content, report.file_name, report.file_type
+        except Exception as e:
+            logger.error("failed_to_decrypt_file_for_download", path=report.file_path, error=str(e))
+            raise HTTPException(
+                status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+                detail="Failed to retrieve decrypted file content"
+            )
 
     @staticmethod
     async def list_reports(
@@ -480,11 +592,26 @@ class LabReportService:
         """
         Soft-deletes a lab report in DB and physically removes the file from disk storage.
         """
-        query = select(LabReport).where(
-            LabReport.uuid == report_uuid,
-            LabReport.user_id == user_id,
-            LabReport.is_deleted == False
-        )
+        # Check if report_uuid is a numeric ID
+        is_int = False
+        try:
+            int_id = int(report_uuid)
+            is_int = True
+        except ValueError:
+            pass
+
+        if is_int:
+            query = select(LabReport).where(
+                LabReport.id == int_id,
+                LabReport.user_id == user_id,
+                LabReport.is_deleted == False
+            )
+        else:
+            query = select(LabReport).where(
+                LabReport.uuid == report_uuid,
+                LabReport.user_id == user_id,
+                LabReport.is_deleted == False
+            )
         res = await db.execute(query)
         report = res.scalar_one_or_none()
         if not report:

@@ -1,3 +1,5 @@
+import os
+os.environ["TESTING"] = "1"
 import asyncio
 from httpx import AsyncClient, ASGITransport
 from app.main import app
@@ -140,13 +142,53 @@ async def run_auth_tests():
         res = await ac.post("/api/v1/auth/forgot-password", json=forgot_payload)
         print(f"Forgot password status: {res.status_code}")
         assert res.status_code == 200, res.text
-        assert res.json()["message"] == "Reset link sent if email exists"
+        assert res.json()["message"] == "Reset code sent if email exists"
         
         # Double check Redis for reset password key
         reset_keys = await redis_client.keys("reset_password:*")
         assert len(reset_keys) == 1
-        reset_token = reset_keys[0].split(":")[-1]
-        print(f"Discovered Reset password token: {reset_token}")
+        
+        reset_otp = await redis_client.get(reset_keys[0])
+        if isinstance(reset_otp, bytes):
+            reset_otp = reset_otp.decode("utf-8")
+        print(f"Discovered Reset password OTP: {reset_otp}")
+
+        print("\n--- 7.5 Testing POST /api/v1/auth/reset-password ---")
+        # Test reset password with invalid OTP
+        invalid_reset_payload = {
+            "email": "test_auth_dev@example.com",
+            "otp": "000000",
+            "new_password": "NewSecureP@ss1"
+        }
+        res = await ac.post("/api/v1/auth/reset-password", json=invalid_reset_payload)
+        print(f"Reset password with invalid OTP status: {res.status_code}")
+        assert res.status_code == 400
+
+        # Test reset password with valid OTP
+        valid_reset_payload = {
+            "email": "test_auth_dev@example.com",
+            "otp": reset_otp,
+            "new_password": "NewSecureP@ss1"
+        }
+        res = await ac.post("/api/v1/auth/reset-password", json=valid_reset_payload)
+        print(f"Reset password with valid OTP status: {res.status_code}")
+        assert res.status_code == 200, res.text
+        assert res.json()["message"] == "Password reset successfully"
+
+        # Verify key deleted from Redis
+        reset_keys_after = await redis_client.keys("reset_password:*")
+        assert len(reset_keys_after) == 0
+
+        # Test logging in with new password
+        login_payload_new = {
+            "email": "test_auth_dev@example.com",
+            "password": "NewSecureP@ss1"
+        }
+        res = await ac.post("/api/v1/auth/login", json=login_payload_new)
+        print(f"Login with new password status: {res.status_code}")
+        assert res.status_code == 200, res.text
+        assert "access_token" in res.json()
+
 
         print("\n--- 8. Testing POST /api/v1/auth/logout ---")
         # Log out using the access token

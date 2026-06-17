@@ -6,7 +6,7 @@ from app.schemas.chat import (
     ChatMessageRequest, ChatMessageResponse,
     ConversationCreateRequest, ConversationCreateResponse,
     ChatMessageRequestV2, ChatMessageResponseV2,
-    ConversationMessageHistoryResponse
+    ConversationMessageHistoryResponse, ConversationListResponse
 )
 from app.models.user import User
 from app.services.chat_service import ChatService
@@ -45,6 +45,15 @@ async def create_conversation(
         current_user.id,
         f"User created new conversation thread (uuid={res.conversation_id}, type={payload.context_type})"
     )
+    return res
+
+@router.get("/conversations", response_model=ConversationListResponse)
+async def list_conversations(
+    current_user: User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db)
+):
+    """Retrieve all conversations for the authenticated user."""
+    res = await ChatService.get_conversations(db, current_user.id)
     return res
 
 @router.post("/conversations/{conv_id}/messages")

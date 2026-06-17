@@ -12,7 +12,7 @@ from app.schemas.chat import (
     ChatMessageRequest, ChatMessageResponse, ContextTypeEnum, MessageRoleEnum,
     ConversationCreateRequest, ConversationCreateResponse, ChatMessageRequestV2,
     ChatMessageSource, ChatMessageResponseV2, ConversationMessageItem,
-    ConversationMessageHistoryResponse
+    ConversationMessageHistoryResponse, ConversationListResponse, ConversationListItem
 )
 from app.models.conversation import Conversation, Message
 from app.models.lab_report import LabReport, LabBiomarker
@@ -24,6 +24,8 @@ from app.rag.query_preprocessor import QueryPreprocessor
 from app.rag.context_assembler import ContextAssembler
 from app.services.translation_service import TranslationService
 from app.utils.logger import logger
+from app.utils.file_utils import clean_source_path
+
 
 class ChatService:
     @staticmethod
@@ -90,7 +92,19 @@ class ChatService:
         RAG retrieval, reranking, and AI message generation.
         """
         # 1. Detect language and translate query to English if needed
-        message_lang = language or await TranslationService.detect_language(content)
+        from app.models.user import User
+        query_user = select(User.preferred_lang).where(User.id == user_id)
+        res_user = await db.execute(query_user)
+        user_lang = res_user.scalar_one_or_none() or "en"
+
+        message_lang = language
+        if not message_lang or message_lang == "en":
+            message_lang = user_lang
+
+        detected_lang = await TranslationService.detect_language(content)
+        if detected_lang != "en":
+            message_lang = detected_lang
+
         translated_query = content
         if message_lang != "en":
             translated_query = await TranslationService.translate(content, target_lang="en", source_lang=message_lang)
@@ -226,7 +240,8 @@ class ChatService:
             if cid in seen_chunks:
                 continue
             seen_chunks.add(cid)
-            title = c.get("metadata", {}).get("source") or c.get("metadata", {}).get("title") or "Medical Guideline"
+            raw_title = c.get("metadata", {}).get("source") or c.get("metadata", {}).get("title") or "Medical Guideline"
+            title = clean_source_path(raw_title)
             sources_list.append(ChatMessageSource(title=title, chunk_id=cid))
 
         return user_msg, assistant_msg, sources_list
@@ -326,6 +341,33 @@ class ChatService:
             await asyncio.sleep(0.01)
 
     @staticmethod
+    async def get_conversations(db: AsyncSession, user_id: int) -> ConversationListResponse:
+        """
+        Retrieves all active (non-archived) conversations for a user.
+        """
+        query = select(Conversation).where(
+            Conversation.user_id == user_id,
+            Conversation.is_archived == False
+        ).order_by(Conversation.created_at.desc())
+        
+        result = await db.execute(query)
+        conversations = result.scalars().all()
+        
+        items = [
+            ConversationListItem(
+                conversation_id=c.uuid,
+                title=c.title or "General Chat",
+                context_type=c.context_type,
+                reference_id=c.reference_id,
+                message_count=c.message_count or 0,
+                created_at=c.created_at
+            )
+            for c in conversations
+        ]
+        
+        return ConversationListResponse(conversations=items)
+
+    @staticmethod
     async def get_conversation_messages(
         db: AsyncSession,
         user_id: int,
@@ -367,13 +409,44 @@ class ChatService:
 
         items = []
         for m in messages:
+            sources_mapped = []
+            if m.rag_chunks_used:
+                try:
+                    chunk_ids = m.rag_chunks_used
+                    if isinstance(chunk_ids, str):
+                        chunk_ids = json.loads(chunk_ids)
+                    if isinstance(chunk_ids, list):
+                        seen = set()
+                        for cid in chunk_ids:
+                            if not cid or cid in seen:
+                                continue
+                            seen.add(cid)
+                            
+                            if cid.startswith("guide_biomarker_"):
+                                title = f"Biomarker Ref: {cid[16:].replace('_', ' ').title()}"
+                            elif cid.startswith("guide_"):
+                                title = f"Clinical Guideline: {cid[6:].replace('_', ' ').title()}"
+                            elif cid.startswith("icd_"):
+                                title = f"ICD-10 Code: {cid[4:].replace('_', '.').upper()}"
+                            elif "\\" in cid or "/" in cid or cid.endswith((".txt", ".md", ".pdf", ".json", ".csv")):
+                                title = clean_source_path(cid)
+                            else:
+                                title = clean_source_path(f"Reference: {cid}")
+                                
+                            sources_mapped.append(
+                                ChatMessageSource(title=title, chunk_id=cid)
+                            )
+                except Exception as ex:
+                    logger.warning("failed_to_parse_stored_rag_chunks", error=str(ex))
+            
             items.append(
                 ConversationMessageItem(
                     message_id=m.uuid or f"msg-legacy-{m.id}",
                     role=m.role,
                     content=m.content,
                     language=m.language,
-                    created_at=m.created_at
+                    created_at=m.created_at,
+                    sources=sources_mapped
                 )
             )
 

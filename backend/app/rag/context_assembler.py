@@ -47,6 +47,18 @@ DEFAULT_TEMPLATES = {
         "History: {{ history }}\n\n"
         "Question: {{ question }}\n\n"
         "Response:"
+    ),
+    "symptom": (
+        "System: You are MedAssist AI, a helpful clinical health assistant. "
+        "Use the following retrieved medical context guidelines to answer the patient's questions about their symptoms.\n\n"
+        "Context:\n"
+        "{% for chunk in chunks %}\n"
+        "--- Source Chunk (Reranker Score: {{ (chunk.metadata | default({})).reranker_score | default('0.0') }}) ---\n"
+        "{{ chunk.text }}\n"
+        "{% endfor %}\n\n"
+        "History: {{ history }}\n\n"
+        "Question: {{ question }}\n\n"
+        "Response:"
     )
 }
 
@@ -96,7 +108,7 @@ async def load_active_template(mode: str) -> Tuple[str, str]:
 
     # 3. Apply default template fallback if none returned from DB
     if not template_text:
-        template_text = DEFAULT_TEMPLATES.get(mode, "")
+        template_text = DEFAULT_TEMPLATES.get(mode) or DEFAULT_TEMPLATES.get("general") or ""
         version = "default-1.0.0"
 
     # 4. Cache template in Redis for 60 seconds

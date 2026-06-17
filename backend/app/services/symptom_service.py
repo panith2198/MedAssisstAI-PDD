@@ -386,6 +386,21 @@ class SymptomService:
 
         # 8. Translation of narrative values to target language
         target_lang = request.language
+        
+        # Default target_lang to the user's preferred language if 'en' is requested
+        from app.models.user import User
+        query_user = select(User.preferred_lang).where(User.id == user_id)
+        res_user = await db.execute(query_user)
+        user_lang = res_user.scalar_one_or_none() or "en"
+        
+        if target_lang == "en" and user_lang != "en":
+            target_lang = user_lang
+
+        # If the input text is in a non-English language but English was left selected,
+        # fallback to translating the response to the user's detected input language for a professional clinical experience.
+        if input_lang != "en" and target_lang == "en":
+            target_lang = input_lang
+
         if target_lang != "en":
             for key in ["urgency_reason", "advice", "when_to_seek_care", "disclaimer"]:
                 val = structured_data.get(key)
@@ -506,11 +521,24 @@ class SymptomService:
         user_id: int,
         uuid: str
     ) -> SymptomCheckerAnalyzeResponse:
-        """Retrieves a specific symptom check by UUID, ensuring owner authentication."""
-        query = select(SymptomCheck).where(
-            SymptomCheck.uuid == uuid,
-            SymptomCheck.user_id == user_id
-        )
+        """Retrieves a specific symptom check by UUID or ID, ensuring owner authentication."""
+        is_int = False
+        try:
+            int_id = int(uuid)
+            is_int = True
+        except ValueError:
+            pass
+
+        if is_int:
+            query = select(SymptomCheck).where(
+                SymptomCheck.id == int_id,
+                SymptomCheck.user_id == user_id
+            )
+        else:
+            query = select(SymptomCheck).where(
+                SymptomCheck.uuid == uuid,
+                SymptomCheck.user_id == user_id
+            )
         result = await db.execute(query)
         record = result.scalar_one_or_none()
 
@@ -521,3 +549,40 @@ class SymptomService:
             )
 
         return _map_to_new_response(record)
+
+    @staticmethod
+    async def delete_symptom_check(
+        db: AsyncSession,
+        user_id: int,
+        check_id: str
+    ) -> None:
+        """Physically deletes a symptom check record ensuring owner authentication."""
+        is_int = False
+        try:
+            int_id = int(check_id)
+            is_int = True
+        except ValueError:
+            pass
+
+        if is_int:
+            query = select(SymptomCheck).where(
+                SymptomCheck.id == int_id,
+                SymptomCheck.user_id == user_id
+            )
+        else:
+            query = select(SymptomCheck).where(
+                SymptomCheck.uuid == check_id,
+                SymptomCheck.user_id == user_id
+            )
+        result = await db.execute(query)
+        record = result.scalar_one_or_none()
+
+        if not record:
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND,
+                detail="Symptom check record not found or already deleted"
+            )
+
+        await db.delete(record)
+        await db.commit()
+

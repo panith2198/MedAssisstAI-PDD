@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, UploadFile, File, Form, Query, status, BackgroundTasks
+from fastapi import APIRouter, Depends, UploadFile, File, Form, Query, status, BackgroundTasks, Response
 from sqlalchemy.ext.asyncio import AsyncSession
 from datetime import date
 from typing import Optional
@@ -144,6 +144,31 @@ async def list_lab_reports(
         f"User listed lab reports (page={page}, page_size={page_size})"
     )
     return res
+
+@router.get("/{report_id}/file", status_code=status.HTTP_200_OK)
+async def get_lab_report_file(
+    report_id: str,
+    current_user: User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db)
+):
+    """
+    Retrieve and decrypt the uploaded lab report file for preview.
+    """
+    file_content, file_name, file_type = await LabReportService.get_report_file(db, current_user.id, report_id)
+    
+    media_type = "application/pdf"
+    if file_type == "png":
+        media_type = "image/png"
+    elif file_type in ("jpeg", "jpg"):
+        media_type = "image/jpeg"
+        
+    return Response(
+        content=file_content,
+        media_type=media_type,
+        headers={
+            "Content-Disposition": f'inline; filename="{file_name}"'
+        }
+    )
 
 @router.delete("/{report_id}", status_code=status.HTTP_200_OK)
 async def delete_lab_report(

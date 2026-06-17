@@ -140,6 +140,12 @@ class AuthService:
                 detail="User account is inactive"
             )
 
+        if not user.is_verified:
+            raise HTTPException(
+                status_code=status.HTTP_403_FORBIDDEN,
+                detail="Email not verified. Please verify your email first."
+            )
+
         access_token = create_access_token(
             user_id=user.id,
             uuid_str=user.uuid,
@@ -334,7 +340,7 @@ class AuthService:
     async def forgot_password(db: AsyncSession, email: str) -> bool:
         """
         Initiates password reset flow by checking user presence,
-        generating a reset token, and caching it in Redis.
+        generating a 6-digit OTP, and caching it in Redis.
         """
         query = select(User).where(User.email == email)
         result = await db.execute(query)
@@ -345,19 +351,56 @@ class AuthService:
             logger.warning("forgot_password_email_not_found_ignored", email=email)
             return True
 
-        # Generate password reset token
-        reset_token = str(uuid.uuid4())
-        reset_key = f"reset_password:{reset_token}"
-        await cache.set(reset_key, email, expire=900)  # 15 minutes
+        # Generate 6-digit OTP code
+        otp_code = f"{random.randint(100000, 999999)}"
+        reset_key = f"reset_password:{email}"
+        await cache.set(reset_key, otp_code, expire=900)  # 15 minutes
 
-        # Log reset link to the console for testing/debugging
-        reset_link = f"http://localhost:8000/api/v1/auth/reset-password?token={reset_token}"
-        logger.info("password_reset_flow_initiated", email=email, reset_link=reset_link)
+        # Log OTP to the console for testing/debugging
+        logger.info("password_reset_flow_initiated", email=email, otp=otp_code)
         
         # Send password reset email via NotificationService
         try:
-            await NotificationService.send_password_reset(email, reset_link)
+            await NotificationService.send_password_reset_otp(email, otp_code)
         except Exception as e:
             logger.error("forgot_password_email_failed_sending", email=email, error=str(e))
             
         return True
+
+    @staticmethod
+    async def reset_password(db: AsyncSession, email: str, otp: str, new_password: str) -> bool:
+        """
+        Verifies the password reset OTP and updates the user's password.
+        """
+        if len(new_password) < 8:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="Password must be at least 8 characters long"
+            )
+
+        # Check if OTP matches
+        reset_key = f"reset_password:{email}"
+        cached_otp = await cache.get(reset_key)
+        
+        if not cached_otp or cached_otp != otp:
+            logger.warning("password_reset_failed_invalid_otp", email=email)
+            return False
+
+        query = select(User).where(User.email == email)
+        result = await db.execute(query)
+        user = result.scalar_one_or_none()
+
+        if not user:
+            logger.warning("password_reset_failed_user_not_found", email=email)
+            return False
+
+        # Update user's password
+        user.hashed_password = get_password_hash(new_password)
+        await db.commit()
+
+        # Remove OTP from Redis cache
+        await cache.delete(reset_key)
+
+        logger.info("password_reset_successful", email=email)
+        return True
+

@@ -91,6 +91,8 @@ class LabBiomarkerStatusResponse(BaseModel):
     unit: Optional[str] = None
     status: Optional[str] = None
     flag: Optional[str] = None
+    reference_low: Optional[float] = None
+    reference_high: Optional[float] = None
 
 class LabReportAiAnalysis(BaseModel):
     key_findings: List[str] = []
@@ -104,6 +106,8 @@ class LabReportAnomaly(BaseModel):
 class LabReportStatusResponse(BaseModel):
     status: str
     report_id: str
+    file_name: Optional[str] = None
+    file_type: Optional[str] = None
     biomarkers: List[LabBiomarkerStatusResponse] = []
     summary: Optional[str] = None
     ai_analysis: Optional[LabReportAiAnalysis] = None

@@ -8,6 +8,7 @@ from app.schemas.auth import (
     TokenRefreshRequest, TokenRefreshResponse,
     VerifyEmailRequest, VerifyEmailResponse,
     ForgotPasswordRequest, ForgotPasswordResponse,
+    ResetPasswordRequest, ResetPasswordResponse,
     LogoutResponse
 )
 from app.services.auth_service import AuthService
@@ -156,6 +157,28 @@ async def forgot_password(
     payload: ForgotPasswordRequest,
     db: AsyncSession = Depends(get_db)
 ):
-    """Initiate password reset flow by caching reset link token mapping in Redis."""
+    """Initiate password reset flow by caching reset OTP mapping in Redis."""
     await AuthService.forgot_password(db, payload.email)
-    return ForgotPasswordResponse(message="Reset link sent if email exists")
+    return ForgotPasswordResponse(message="Reset code sent if email exists")
+
+@router.post("/reset-password", response_model=ResetPasswordResponse, status_code=status.HTTP_200_OK)
+@limiter.limit("30/minute")
+async def reset_password(
+    request: Request,
+    payload: ResetPasswordRequest,
+    db: AsyncSession = Depends(get_db)
+):
+    """Reset password via email and 6-digit OTP code."""
+    success = await AuthService.reset_password(
+        db=db,
+        email=payload.email,
+        otp=payload.otp,
+        new_password=payload.new_password
+    )
+    if not success:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Invalid or expired reset password OTP code"
+        )
+    return ResetPasswordResponse(message="Password reset successfully")
+

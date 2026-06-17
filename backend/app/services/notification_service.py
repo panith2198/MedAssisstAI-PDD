@@ -147,9 +147,9 @@ class NotificationService:
         await cls.send_email(to_email, subject, html_content)
 
     @classmethod
-    async def send_password_reset(cls, to_email: str, reset_link: str):
-        """Send a premium HTML password reset email with the reset link."""
-        subject = "Reset Your MedAssist AI Password"
+    async def send_password_reset_otp(cls, to_email: str, otp_code: str):
+        """Send a premium HTML password reset email with the 6-digit OTP."""
+        subject = f"Reset Your MedAssist AI Password: {otp_code}"
         
         html_content = f"""
         <!DOCTYPE html>
@@ -200,19 +200,20 @@ class NotificationService:
                     font-size: 15px;
                     margin-bottom: 30px;
                 }}
-                .btn-container {{
+                .otp-box {{
+                    background-color: #f0f7f7;
+                    border: 1px dashed #203a43;
+                    border-radius: 8px;
+                    padding: 20px;
                     text-align: center;
                     margin: 30px 0;
                 }}
-                .btn {{
-                    background: linear-gradient(135deg, #203a43, #2c5364);
-                    color: #ffffff !important;
-                    padding: 14px 28px;
-                    text-decoration: none;
-                    font-weight: 600;
-                    border-radius: 6px;
-                    display: inline-block;
-                    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+                .otp-code {{
+                    font-size: 36px;
+                    font-weight: 700;
+                    letter-spacing: 8px;
+                    color: #203a43;
+                    margin: 0;
                 }}
                 .footer {{
                     background-color: #fafbfc;
@@ -236,13 +237,13 @@ class NotificationService:
                 <div class="content">
                     <div class="greeting">Hello,</div>
                     <div class="instructions">
-                        We received a request to reset your password for your MedAssist AI account. Click the button below to choose a new password:
+                        We received a request to reset the password for your MedAssist AI account. Please use the 6-digit confirmation code below to reset your password:
                     </div>
-                    <div class="btn-container">
-                        <a href="{reset_link}" class="btn">Reset Password</a>
+                    <div class="otp-box">
+                        <div class="otp-code">{otp_code}</div>
                     </div>
                     <div class="instructions" style="margin-bottom: 0;">
-                        This link is valid for 15 minutes. If you did not request a password reset, you can safely ignore this email.
+                        This code is valid for 15 minutes. If you did not request a password reset, you can safely ignore this email.
                     </div>
                 </div>
                 <div class="footer">
@@ -254,3 +255,4 @@ class NotificationService:
         </html>
         """
         await cls.send_email(to_email, subject, html_content)
+

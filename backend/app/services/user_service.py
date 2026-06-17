@@ -54,6 +54,8 @@ class UserService:
 
         update_data = data.model_dump(exclude_unset=True)
         for field, value in update_data.items():
+            if value == "":
+                value = None
             setattr(profile, field, value)
 
         await db.commit()

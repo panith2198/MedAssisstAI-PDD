@@ -11,6 +11,19 @@ async def clear_db():
     print("--- Cleaning Database for Lab Analyzer Tests ---")
     async with engine.begin() as conn:
         await conn.execute(text("DELETE FROM users WHERE email = 'test_lab_dev@example.com'"))
+    
+    # Clean Redis leftover keys
+    try:
+        redis_client = cache.redis_client
+        verify_keys = await redis_client.keys("verify_email:*")
+        for k in verify_keys:
+            await redis_client.delete(k)
+        reset_keys = await redis_client.keys("reset_password:*")
+        for k in reset_keys:
+            await redis_client.delete(k)
+    except Exception:
+        pass
+        
     print("Cleaned successfully.")
 
 async def run_analyze_task(report_uuid, user_id):
