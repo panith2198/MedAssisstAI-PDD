@@ -30,7 +30,7 @@ android {
             buildConfigField("String", "BASE_URL", "\"https://api.medassist.ai/\"")
         }
         debug {
-            buildConfigField("String", "BASE_URL", "\"http://10.200.48.57:8000/\"")
+            buildConfigField("String", "BASE_URL", "\"http://192.168.31.46:8000/\"")
         }
     }
     compileOptions {

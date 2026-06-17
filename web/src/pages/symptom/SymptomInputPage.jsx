@@ -13,7 +13,7 @@ import { ROUTES } from '../../config/routes';
 
 export default function SymptomInputPage() {
   const [text, setText] = useState('');
-  const [language, setLanguage] = useState('en');
+  const [language, setLanguage] = useState('auto');
   const [includeHistory, setIncludeHistory] = useState(true);
   const [urgencyCheck, setUrgencyCheck] = useState(true);
   const [errorMsg, setErrorMsg] = useState('');

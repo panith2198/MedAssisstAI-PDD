@@ -387,6 +387,10 @@ class SymptomService:
         # 8. Translation of narrative values to target language
         target_lang = request.language
         
+        # If 'auto' is selected, use the detected input language
+        if target_lang == "auto":
+            target_lang = input_lang
+        
         # Default target_lang to the user's preferred language if 'en' is requested
         from app.models.user import User
         query_user = select(User.preferred_lang).where(User.id == user_id)

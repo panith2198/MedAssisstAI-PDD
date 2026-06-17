@@ -1,61 +1,47 @@
+@file:OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 package com.medassist.ai.presentation.chat
 
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.core.Spring
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.spring
-import androidx.compose.animation.expandVertically
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.*
-import androidx.compose.material.icons.outlined.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.rotate
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.text.font.FontStyle
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import org.json.JSONArray
+import org.json.JSONException
+import org.json.JSONObject
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Top-level composable — renders a complete AI response card
+// Entry point — call this with the raw AI JSON string from the API
 // ─────────────────────────────────────────────────────────────────────────────
 
 /**
- * Renders a [ResponseCard] as a rich, structured message card inside the chat.
- * This replaces the plain text bubble for structured AI responses.
+ * Top-level composable.
+ * Accepts the raw JSON string from the AI. Handles:
+ *  - Valid JSON objects / arrays
+ *  - Cutoff / truncated JSON (best-effort partial render)
+ *  - Plain text fallback
  *
- * Usage in ChatScreen / ChatBubble:
- * ```
- * when (val parsed = ChatResponseParser.parse(message.content)) {
- *     is ParsedResponse.PlainText    -> PlainTextBubble(parsed.text)
- *     is ParsedResponse.Structured  -> StructuredResponseCard(parsed.card)
- * }
- * ```
+ * The renderer unwraps common wrapper keys ("translation", "response",
+ * "data", "result") so the actual payload is always shown at the top level.
  */
 @Composable
 fun StructuredResponseCard(
-    card: ResponseCard,
+    rawJson: String,
     isDark: Boolean = false,
     modifier: Modifier = Modifier
 ) {
-    val colors = MedCardColors(isDark)
+    val colors = RendererColors(isDark)
+    val parsed = rememberParsedJson(rawJson)
 
     Column(
         modifier = modifier
@@ -63,767 +49,511 @@ fun StructuredResponseCard(
             .clip(RoundedCornerShape(topStart = 4.dp, topEnd = 16.dp, bottomStart = 16.dp, bottomEnd = 16.dp))
             .background(colors.cardBg)
             .border(
-                width = 1.dp,
-                color = colors.cardBorder,
-                shape = RoundedCornerShape(topStart = 4.dp, topEnd = 16.dp, bottomStart = 16.dp, bottomEnd = 16.dp)
+                1.dp,
+                colors.cardBorder,
+                RoundedCornerShape(topStart = 4.dp, topEnd = 16.dp, bottomStart = 16.dp, bottomEnd = 16.dp)
             )
-            .padding(0.dp),
-        verticalArrangement = Arrangement.spacedBy(0.dp)
+            .padding(14.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        // ── Urgency Banner ────────────────────────────────────────────────────
-        card.urgency?.let { urgency ->
-            UrgencyBanner(urgency, colors)
-        }
-
-        // ── Sections ──────────────────────────────────────────────────────────
-        Column(
-            modifier = Modifier.padding(
-                start = 16.dp, end = 16.dp,
-                top = if (card.urgency != null) 14.dp else 16.dp,
-                bottom = if (card.disclaimer != null) 8.dp else 16.dp
-            ),
-            verticalArrangement = Arrangement.spacedBy(14.dp)
-        ) {
-            card.sections.forEach { section ->
-                SectionRenderer(section = section, colors = colors, isDark = isDark)
+        when (parsed) {
+            is ParseResult.Success -> {
+                // Unwrap wrapper keys transparently
+                val unwrapped = unwrapRoot(parsed.value)
+                JsonNodeView(node = unwrapped, depth = 0, colors = colors, isDark = isDark, parentLabel = "")
             }
-        }
 
-        // ── Disclaimer ────────────────────────────────────────────────────────
-        card.disclaimer?.let { disclaimer ->
-            DisclaimerFooter(disclaimer, colors)
-        }
-    }
-}
+            is ParseResult.Partial -> {
+                // Truncated JSON — show what we could parse + a warning banner
+                val unwrapped = unwrapRoot(parsed.value)
+                JsonNodeView(node = unwrapped, depth = 0, colors = colors, isDark = isDark, parentLabel = "")
+                CutoffBanner(colors)
+            }
 
-// ─────────────────────────────────────────────────────────────────────────────
-// Section router
-// ─────────────────────────────────────────────────────────────────────────────
-
-@Composable
-private fun SectionRenderer(section: Section, colors: MedCardColors, isDark: Boolean) {
-    when (section) {
-        is Section.MessageBlock  -> MessageBlockView(section, colors, isDark)
-        is Section.BulletList    -> BulletListView(section, colors)
-        is Section.KeyValueList  -> KeyValueListView(section, colors)
-        is Section.DiagnosisList -> DiagnosisListView(section, colors)
-        is Section.CalloutBlock  -> CalloutBlockView(section, colors, isDark)
-        is Section.Divider       -> HorizontalDivider(color = colors.divider, thickness = 1.dp)
-        is Section.CodeBlock     -> CodeBlockView(section, colors)
-        is Section.TableBlock    -> TableBlockView(section, colors)
-    }
-}
-
-// ─────────────────────────────────────────────────────────────────────────────
-// Urgency Banner
-// ─────────────────────────────────────────────────────────────────────────────
-
-@Composable
-private fun UrgencyBanner(urgency: UrgencyInfo, colors: MedCardColors) {
-    val (bgBrush, icon, label) = urgencyStyle(urgency.level)
-
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .background(bgBrush)
-            .padding(horizontal = 14.dp, vertical = 10.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(10.dp)
-    ) {
-        Box(
-            modifier = Modifier
-                .size(28.dp)
-                .background(Color.White.copy(alpha = 0.2f), CircleShape),
-            contentAlignment = Alignment.Center
-        ) {
-            Icon(icon, contentDescription = null, tint = Color.White, modifier = Modifier.size(16.dp))
-        }
-
-        Column(modifier = Modifier.weight(1f)) {
-            Text(
-                text = "Urgency: $label",
-                color = Color.White,
-                fontWeight = FontWeight.Bold,
-                fontSize = 13.sp
-            )
-            if (urgency.reason.isNotBlank()) {
+            is ParseResult.PlainText -> {
                 Text(
-                    text = urgency.reason,
-                    color = Color.White.copy(alpha = 0.85f),
-                    fontSize = 12.sp,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis
+                    text = parsed.text,
+                    color = colors.bodyText,
+                    fontSize = 14.sp,
+                    lineHeight = 20.sp
                 )
             }
         }
     }
 }
 
-private data class UrgencyStyle(
-    val brush: Brush,
-    val icon: ImageVector,
-    val label: String
-)
-
-private fun urgencyStyle(level: UrgencyLevel): UrgencyStyle = when (level) {
-    UrgencyLevel.LOW ->
-        UrgencyStyle(
-            Brush.horizontalGradient(listOf(Color(0xFF2E7D32), Color(0xFF388E3C))),
-            Icons.Filled.CheckCircle, "Low — Routine"
-        )
-    UrgencyLevel.MEDIUM ->
-        UrgencyStyle(
-            Brush.horizontalGradient(listOf(Color(0xFFF57F17), Color(0xFFFB8C00))),
-            Icons.Filled.Warning, "Moderate — Monitor"
-        )
-    UrgencyLevel.HIGH ->
-        UrgencyStyle(
-            Brush.horizontalGradient(listOf(Color(0xFFBF360C), Color(0xFFE64A19))),
-            Icons.Filled.Error, "High — Seek Care"
-        )
-    UrgencyLevel.EMERGENCY ->
-        UrgencyStyle(
-            Brush.horizontalGradient(listOf(Color(0xFFB71C1C), Color(0xFFC62828))),
-            Icons.Filled.LocalHospital, "EMERGENCY — Act Now"
-        )
-}
-
 // ─────────────────────────────────────────────────────────────────────────────
-// Message Block (primary prose paragraph)
+// Core recursive node renderer
 // ─────────────────────────────────────────────────────────────────────────────
 
 @Composable
-private fun MessageBlockView(
-    section: Section.MessageBlock,
-    colors: MedCardColors,
+private fun JsonNodeView(
+    node: JsonNode,
+    depth: Int,
+    colors: RendererColors,
+    isDark: Boolean,
+    parentLabel: String = ""
+) {
+    when (node) {
+        is JsonNode.Obj  -> ObjectNodeView(node, depth, colors, isDark)
+        is JsonNode.Arr  -> ArrayNodeView(node, depth, colors, isDark, parentLabel)
+        is JsonNode.Leaf -> LeafNodeView(node, depth, colors)
+    }
+}
+
+// ── Object  ───────────────────────────────────────────────────────────────────
+
+@Composable
+private fun ObjectNodeView(
+    node: JsonNode.Obj,
+    depth: Int,
+    colors: RendererColors,
     isDark: Boolean
 ) {
-    Text(
-        text = MarkdownParser.parse(section.text, isDark),
-        color = colors.bodyText,
-        fontSize = 15.sp,
-        lineHeight = 22.sp
-    )
-}
-
-// ─────────────────────────────────────────────────────────────────────────────
-// Bullet List
-// ─────────────────────────────────────────────────────────────────────────────
-
-@Composable
-private fun BulletListView(section: Section.BulletList, colors: MedCardColors) {
-    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-        // Header row
-        SectionHeader(
-            title = section.title,
-            icon = sectionIconVector(section.icon),
-            tint = colors.sectionIconTint,
-            colors = colors
-        )
-        Spacer(Modifier.height(4.dp))
-
-        section.items.forEachIndexed { index, item ->
-            BulletItem(
-                index = index,
-                text = item,
-                icon = section.icon,
-                colors = colors
-            )
-        }
-    }
-}
-
-@Composable
-private fun BulletItem(index: Int, text: String, icon: SectionIcon, colors: MedCardColors) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(8.dp))
-            .background(if (index % 2 == 0) colors.rowEven else colors.rowOdd)
-            .padding(horizontal = 12.dp, vertical = 9.dp),
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
-        verticalAlignment = Alignment.Top
-    ) {
-        // Bullet indicator
-        when (icon) {
-            SectionIcon.NEXT -> {
-                // Numbered circles for steps
-                Box(
-                    modifier = Modifier
-                        .size(20.dp)
-                        .background(colors.accentBlue, CircleShape),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Text(
-                        text = "${index + 1}",
-                        color = Color.White,
-                        fontSize = 11.sp,
-                        fontWeight = FontWeight.Bold
-                    )
-                }
-            }
-            SectionIcon.LAB -> {
-                Icon(
-                    Icons.Outlined.Science,
-                    contentDescription = null,
-                    tint = colors.accentTeal,
-                    modifier = Modifier.size(16.dp).padding(top = 2.dp)
-                )
-            }
-            SectionIcon.MEDICAL -> {
-                Icon(
-                    Icons.Outlined.MedicalServices,
-                    contentDescription = null,
-                    tint = colors.accentBlue,
-                    modifier = Modifier.size(16.dp).padding(top = 2.dp)
-                )
-            }
-            else -> {
-                Box(
-                    modifier = Modifier
-                        .padding(top = 7.dp)
-                        .size(6.dp)
-                        .background(colors.bulletDot, CircleShape)
-                )
-            }
-        }
-
-        Text(
-            text = text,
-            color = colors.bodyText,
-            fontSize = 14.sp,
-            lineHeight = 20.sp,
-            modifier = Modifier.weight(1f)
-        )
-    }
-}
-
-// ─────────────────────────────────────────────────────────────────────────────
-// Key-Value List
-// ─────────────────────────────────────────────────────────────────────────────
-
-@Composable
-private fun KeyValueListView(section: Section.KeyValueList, colors: MedCardColors) {
-    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-        SectionHeader(
-            title = section.title,
-            icon = sectionIconVector(section.icon),
-            tint = colors.sectionIconTint,
-            colors = colors
-        )
-        Spacer(Modifier.height(4.dp))
-
-        // Column headers
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .background(colors.tableHeader)
-                .padding(horizontal = 12.dp, vertical = 6.dp)
-        ) {
-            Text("Parameter", color = colors.mutedText, fontSize = 11.sp,
-                fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(0.4f))
-            Text("Value", color = colors.mutedText, fontSize = 11.sp,
-                fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(0.6f))
-        }
-
-        section.entries.forEachIndexed { index, (key, value) ->
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .background(if (index % 2 == 0) colors.rowEven else colors.rowOdd)
-                    .padding(horizontal = 12.dp, vertical = 9.dp),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalAlignment = Alignment.Top
-            ) {
-                Text(
-                    text = key,
-                    color = colors.labelText,
-                    fontSize = 13.sp,
-                    fontWeight = FontWeight.Medium,
-                    modifier = Modifier.weight(0.4f)
-                )
-                Text(
-                    text = value,
-                    color = colors.bodyText,
-                    fontSize = 13.sp,
-                    modifier = Modifier.weight(0.6f)
-                )
-            }
-        }
-    }
-}
-
-// ─────────────────────────────────────────────────────────────────────────────
-// Diagnosis List (expandable cards)
-// ─────────────────────────────────────────────────────────────────────────────
-
-@Composable
-private fun DiagnosisListView(section: Section.DiagnosisList, colors: MedCardColors) {
-    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-        SectionHeader(
-            title = section.title,
-            icon = Icons.Outlined.ManageSearch,
-            tint = colors.accentBlue,
-            colors = colors
-        )
-        Spacer(Modifier.height(4.dp))
-
-        section.items.forEachIndexed { index, item ->
-            DiagnosisItemCard(item = item, index = index, colors = colors)
-        }
-    }
-}
-
-@Composable
-private fun DiagnosisItemCard(item: DiagnosisItem, index: Int, colors: MedCardColors) {
-    var expanded by remember { mutableStateOf(index == 0) } // first item expanded by default
-    val rotationAngle by animateFloatAsState(
-        targetValue = if (expanded) 180f else 0f,
-        animationSpec = spring(stiffness = Spring.StiffnessMedium),
-        label = "chevron"
-    )
+    val indentStart = (depth * 12).dp
 
     Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(8.dp))
-            .border(1.dp, colors.diagBorder, RoundedCornerShape(8.dp))
-            .background(colors.diagBg)
-    ) {
-        // ── Header row ────────────────────────────────────────────────────────
-        Row(
-            modifier = Modifier
+        modifier = if (depth > 0)
+            Modifier
                 .fillMaxWidth()
-                .clickable(
-                    interactionSource = remember { MutableInteractionSource() },
-                    indication = ripple(color = colors.accentBlue)
-                ) { expanded = !expanded }
-                .padding(horizontal = 12.dp, vertical = 11.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(10.dp)
-        ) {
-            // Index badge
-            Box(
-                modifier = Modifier
-                    .size(22.dp)
-                    .background(colors.accentBlue.copy(alpha = 0.15f), CircleShape),
-                contentAlignment = Alignment.Center
-            ) {
-                Text(
-                    text = "${index + 1}",
-                    color = colors.accentBlue,
-                    fontSize = 11.sp,
-                    fontWeight = FontWeight.Bold
-                )
-            }
-
-            Text(
-                text = item.name.ifBlank { "Condition ${index + 1}" },
-                color = colors.headingText,
-                fontSize = 14.sp,
-                fontWeight = FontWeight.SemiBold,
-                modifier = Modifier.weight(1f)
-            )
-
-            // Probability bar
-            item.probability?.let { prob ->
-                ProbabilityChip(prob, colors)
-                Spacer(Modifier.width(4.dp))
-            }
-
-            // Status badge
-            item.status?.let { status ->
-                StatusChip(status)
-                Spacer(Modifier.width(4.dp))
-            }
-
-            Icon(
-                Icons.Default.KeyboardArrowDown,
-                contentDescription = if (expanded) "Collapse" else "Expand",
-                tint = colors.mutedText,
-                modifier = Modifier.size(18.dp).rotate(rotationAngle)
-            )
+                .padding(start = indentStart)
+                .clip(RoundedCornerShape(10.dp))
+                .border(1.dp, colors.nestBorder(depth), RoundedCornerShape(10.dp))
+                .background(colors.nestBg(depth))
+                .padding(10.dp)
+        else
+            Modifier.fillMaxWidth(),
+        verticalArrangement = Arrangement.spacedBy(10.dp)
+    ) {
+        node.entries.forEach { (key, value) ->
+            KeyedEntryView(key = key, value = value, depth = depth, colors = colors, isDark = isDark)
         }
+    }
+}
 
-        // ── Expanded content ──────────────────────────────────────────────────
-        AnimatedVisibility(
-            visible = expanded,
-            enter = expandVertically() + fadeIn(),
-            exit = shrinkVertically() + fadeOut()
-        ) {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .background(colors.diagExpandBg)
-                    .padding(start = 12.dp, end = 12.dp, top = 4.dp, bottom = 12.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                HorizontalDivider(color = colors.diagBorder, thickness = 1.dp)
+@Composable
+private fun KeyedEntryView(
+    key: String,
+    value: JsonNode,
+    depth: Int,
+    colors: RendererColors,
+    isDark: Boolean
+) {
+    val label = formatKey(key)
 
-                if (item.description.isNotBlank()) {
+    when (value) {
+        // Leaf → inline label + value on same row (or stacked for long text)
+        is JsonNode.Leaf -> {
+            val text = value.display
+            if (text.length > 80) {
+                // Long text → label above, full text below
+                Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                    SectionLabel(label, colors)
                     Text(
-                        text = item.description,
+                        text = text,
                         color = colors.bodyText,
                         fontSize = 13.sp,
                         lineHeight = 19.sp
                     )
                 }
-
-                if (item.examples.isNotEmpty()) {
+            } else {
+                // Short → inline pill style
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalAlignment = Alignment.Top
+                ) {
                     Text(
-                        text = "Related Symptoms",
-                        color = colors.labelText,
-                        fontSize = 12.sp,
-                        fontWeight = FontWeight.SemiBold
+                        text = "$label:",
+                        color = colors.accentTeal,
+                        fontSize = 11.sp,
+                        fontWeight = FontWeight.Bold,
+                        letterSpacing = 0.3.sp,
+                        modifier = Modifier.widthIn(min = 80.dp)
                     )
-                    Row(
-                        horizontalArrangement = Arrangement.spacedBy(6.dp),
-                        modifier = Modifier.fillMaxWidth()
-                    ) {
-                        item.examples.take(5).forEach { ex ->
-                            Box(
-                                modifier = Modifier
-                                    .clip(RoundedCornerShape(50))
-                                    .background(colors.chipBg)
-                                    .padding(horizontal = 8.dp, vertical = 4.dp)
-                            ) {
-                                Text(ex, color = colors.chipText, fontSize = 11.sp)
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    }
-}
-
-@Composable
-private fun ProbabilityChip(prob: Int, colors: MedCardColors) {
-    val chipColor = when {
-        prob >= 70 -> Color(0xFFBF360C)
-        prob >= 40 -> Color(0xFFF57F17)
-        else       -> Color(0xFF2E7D32)
-    }
-    Box(
-        modifier = Modifier
-            .clip(RoundedCornerShape(50))
-            .background(chipColor.copy(alpha = 0.12f))
-            .padding(horizontal = 8.dp, vertical = 3.dp)
-    ) {
-        Text(
-            text = "$prob%",
-            color = chipColor,
-            fontSize = 11.sp,
-            fontWeight = FontWeight.Bold
-        )
-    }
-}
-
-@Composable
-private fun StatusChip(status: String) {
-    val uppercaseStatus = status.uppercase().trim()
-    val chipColor = when {
-        uppercaseStatus in listOf("LOW", "L") -> Color(0xFF1565C0) // Blue
-        uppercaseStatus in listOf("NORMAL", "N", "OK") -> Color(0xFF2E7D32) // Green
-        uppercaseStatus in listOf("HIGH", "H", "ABNORMAL", "A") -> Color(0xFFF57F17) // Amber
-        uppercaseStatus in listOf("CRITICAL", "C", "PANIC") -> Color(0xFFB71C1C) // Red
-        else -> Color(0xFF546E7A) // Muted Grey
-    }
-    Box(
-        modifier = Modifier
-            .clip(RoundedCornerShape(50))
-            .background(chipColor.copy(alpha = 0.12f))
-            .padding(horizontal = 8.dp, vertical = 3.dp)
-    ) {
-        Text(
-            text = uppercaseStatus,
-            color = chipColor,
-            fontSize = 11.sp,
-            fontWeight = FontWeight.Bold
-        )
-    }
-}
-
-// ─────────────────────────────────────────────────────────────────────────────
-// Callout Block
-// ─────────────────────────────────────────────────────────────────────────────
-
-@Composable
-private fun CalloutBlockView(
-    section: Section.CalloutBlock,
-    colors: MedCardColors,
-    isDark: Boolean
-) {
-    val style = calloutStyle(section.style, isDark)
-
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(10.dp))
-            .background(style.bgColor)
-            .border(1.dp, style.borderColor, RoundedCornerShape(10.dp))
-    ) {
-        // Left accent bar
-        Box(
-            modifier = Modifier
-                .width(4.dp)
-                .fillMaxHeight()
-                .background(style.accentColor)
-        )
-
-        Column(
-            modifier = Modifier
-                .weight(1f)
-                .padding(start = 12.dp, end = 12.dp, top = 10.dp, bottom = 10.dp),
-            verticalArrangement = Arrangement.spacedBy(6.dp)
-        ) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(6.dp)
-            ) {
-                Icon(style.icon, contentDescription = null,
-                    tint = style.accentColor, modifier = Modifier.size(15.dp))
-                Text(
-                    text = section.title,
-                    color = style.accentColor,
-                    fontSize = 12.sp,
-                    fontWeight = FontWeight.Bold,
-                    letterSpacing = 0.4.sp
-                )
-            }
-            Text(
-                text = MarkdownParser.parse(section.body, isDark),
-                color = colors.bodyText,
-                fontSize = 14.sp,
-                lineHeight = 20.sp
-            )
-        }
-    }
-}
-
-private data class CalloutColors(
-    val bgColor: Color,
-    val borderColor: Color,
-    val accentColor: Color,
-    val icon: ImageVector
-)
-
-private fun calloutStyle(style: CalloutStyle, isDark: Boolean): CalloutColors = when (style) {
-    CalloutStyle.INFO       -> CalloutColors(
-        if (isDark) Color(0xFF1E3A5F) else Color(0xFFE3F2FD),
-        Color(0xFF90CAF9), Color(0xFF1565C0), Icons.Outlined.Info
-    )
-    CalloutStyle.ADVICE     -> CalloutColors(
-        if (isDark) Color(0xFF1B3A34) else Color(0xFFE0F2F1),
-        Color(0xFF80CBC4), Color(0xFF00695C), Icons.Outlined.Lightbulb
-    )
-    CalloutStyle.WARNING    -> CalloutColors(
-        if (isDark) Color(0xFF3E2A00) else Color(0xFFFFF8E1),
-        Color(0xFFFFCC02), Color(0xFFF57F17), Icons.Filled.Warning
-    )
-    CalloutStyle.DANGER     -> CalloutColors(
-        if (isDark) Color(0xFF3B0A0A) else Color(0xFFFFEBEE),
-        Color(0xFFEF9A9A), Color(0xFFC62828), Icons.Filled.LocalHospital
-    )
-    CalloutStyle.NEXT_STEPS -> CalloutColors(
-        if (isDark) Color(0xFF2D1B4E) else Color(0xFFF3E5F5),
-        Color(0xFFCE93D8), Color(0xFF6A1B9A), Icons.Outlined.ArrowForwardIos
-    )
-    CalloutStyle.SUMMARY    -> CalloutColors(
-        if (isDark) Color(0xFF1C2B3A) else Color(0xFFF5F5F5),
-        Color(0xFFBDBDBD), Color(0xFF546E7A), Icons.Outlined.Summarize
-    )
-}
-
-// ─────────────────────────────────────────────────────────────────────────────
-// Code Block
-// ─────────────────────────────────────────────────────────────────────────────
-
-@Composable
-private fun CodeBlockView(section: Section.CodeBlock, colors: MedCardColors) {
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(8.dp))
-            .background(Color(0xFF1E293B))
-            .padding(12.dp),
-        verticalArrangement = Arrangement.spacedBy(4.dp)
-    ) {
-        if (section.language.isNotBlank()) {
-            Text(
-                text = section.language.uppercase(),
-                color = Color(0xFF64748B),
-                fontSize = 10.sp,
-                fontWeight = FontWeight.SemiBold,
-                letterSpacing = 1.sp
-            )
-        }
-        Text(
-            text = section.code,
-            color = Color(0xFFA5F3FC),
-            fontSize = 12.sp,
-            fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace,
-            lineHeight = 18.sp
-        )
-    }
-}
-
-// ─────────────────────────────────────────────────────────────────────────────
-// Table Block
-// ─────────────────────────────────────────────────────────────────────────────
-
-@Composable
-private fun TableBlockView(section: Section.TableBlock, colors: MedCardColors) {
-    Column(verticalArrangement = Arrangement.spacedBy(1.dp)) {
-        SectionHeader(
-            title = section.title,
-            icon = Icons.Outlined.TableChart,
-            tint = colors.sectionIconTint,
-            colors = colors
-        )
-        Spacer(Modifier.height(4.dp))
-
-        // Header row
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .background(colors.tableHeader)
-                .padding(horizontal = 12.dp, vertical = 8.dp)
-        ) {
-            section.headers.forEach { h ->
-                Text(
-                    text = h,
-                    color = colors.headingText,
-                    fontSize = 12.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    modifier = Modifier.weight(1f)
-                )
-            }
-        }
-
-        section.rows.forEachIndexed { i, row ->
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .background(if (i % 2 == 0) colors.rowEven else colors.rowOdd)
-                    .padding(horizontal = 12.dp, vertical = 8.dp)
-            ) {
-                row.forEach { cell ->
                     Text(
-                        text = cell,
+                        text = text,
                         color = colors.bodyText,
-                        fontSize = 13.sp,
+                        fontSize = 12.sp,
+                        lineHeight = 17.sp,
                         modifier = Modifier.weight(1f)
                     )
                 }
             }
         }
+
+        // Array → label as section header, items below
+        is JsonNode.Arr -> {
+            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                SectionLabel(label, colors)
+                ArrayNodeView(node = value, depth = depth, colors = colors, isDark = isDark, parentLabel = label)
+            }
+        }
+
+        // Nested object → label as subheading, card below
+        is JsonNode.Obj -> {
+            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                SubHeading(label = label, depth = depth, colors = colors)
+                ObjectNodeView(node = value, depth = depth + 1, colors = colors, isDark = isDark)
+            }
+        }
     }
 }
 
+// ── Array  ────────────────────────────────────────────────────────────────────
+
+@Composable
+private fun ArrayNodeView(
+    node: JsonNode.Arr,
+    depth: Int,
+    colors: RendererColors,
+    isDark: Boolean,
+    parentLabel: String
+) {
+    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        node.items.forEachIndexed { index, item ->
+            when (item) {
+                // String item → bullet
+                is JsonNode.Leaf -> {
+                    BulletItem(text = item.display, index = index, colors = colors)
+                }
+
+                // Object item → numbered card
+                is JsonNode.Obj -> {
+                    Column(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        // Index badge with context
+                        Row(
+                            horizontalArrangement = Arrangement.spacedBy(6.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(4.dp))
+                                .background(colors.accentTeal.copy(alpha = 0.08f))
+                                .padding(horizontal = 8.dp, vertical = 4.dp)
+                        ) {
+                            Text(
+                                text = getIndexLabel(parentLabel, index).uppercase(),
+                                color = colors.accentTeal,
+                                fontSize = 9.sp,
+                                fontWeight = FontWeight.Bold,
+                                letterSpacing = 0.5.sp
+                            )
+                        }
+                        ObjectNodeView(
+                            node = item,
+                            depth = depth + 1,
+                            colors = colors,
+                            isDark = isDark
+                        )
+                    }
+                }
+
+                // Nested array → recurse
+                is JsonNode.Arr -> {
+                    ArrayNodeView(node = item, depth = depth + 1, colors = colors, isDark = isDark, parentLabel = parentLabel)
+                }
+            }
+        }
+    }
+}
+
+// ── Leaf ──────────────────────────────────────────────────────────────────────
+
+@Composable
+private fun LeafNodeView(node: JsonNode.Leaf, depth: Int, colors: RendererColors) {
+    Text(
+        text = node.display,
+        color = colors.bodyText,
+        fontSize = 13.sp,
+        lineHeight = 19.sp,
+        modifier = if (depth > 0) Modifier.padding(start = (depth * 8).dp) else Modifier
+    )
+}
+
 // ─────────────────────────────────────────────────────────────────────────────
-// Shared sub-composables
+// Small helper composables
 // ─────────────────────────────────────────────────────────────────────────────
 
 @Composable
-private fun SectionHeader(
-    title: String,
-    icon: ImageVector,
-    tint: Color,
-    colors: MedCardColors
-) {
+private fun SectionLabel(label: String, colors: RendererColors) {
+    Text(
+        text = label.uppercase(),
+        color = colors.accentTeal,
+        fontSize = 10.sp,
+        fontWeight = FontWeight.Black,
+        letterSpacing = 0.8.sp
+    )
+}
+
+@Composable
+private fun SubHeading(label: String, depth: Int, colors: RendererColors) {
+    val size = maxOf(13 - depth, 10).sp
+    val weight = if (depth == 0) FontWeight.Bold else FontWeight.SemiBold
     Row(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(6.dp)
     ) {
         Box(
             modifier = Modifier
-                .size(24.dp)
-                .background(tint.copy(alpha = 0.12f), RoundedCornerShape(6.dp)),
-            contentAlignment = Alignment.Center
-        ) {
-            Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(14.dp))
-        }
-        Text(
-            text = title,
-            color = colors.headingText,
-            fontSize = 13.sp,
-            fontWeight = FontWeight.SemiBold,
-            letterSpacing = 0.2.sp
+                .width(3.dp)
+                .height(14.dp)
+                .clip(RoundedCornerShape(2.dp))
+                .background(colors.accentTeal.copy(alpha = 0.6f))
         )
-        Spacer(Modifier.weight(1f))
-        HorizontalDivider(
-            modifier = Modifier.weight(3f),
-            color = colors.divider,
-            thickness = 1.dp
+        Text(
+            text = label,
+            color = colors.headingText,
+            fontSize = size,
+            fontWeight = weight,
+            letterSpacing = 0.2.sp
         )
     }
 }
 
 @Composable
-private fun DisclaimerFooter(disclaimer: String, colors: MedCardColors) {
+private fun BulletItem(text: String, index: Int, colors: RendererColors) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalAlignment = Alignment.Top
+    ) {
+        Text(
+            text = "•",
+            color = colors.accentTeal,
+            fontSize = 12.sp,
+            fontWeight = FontWeight.Bold,
+            modifier = Modifier.padding(top = 1.dp)
+        )
+        Text(
+            text = text,
+            color = colors.bodyText,
+            fontSize = 12.sp,
+            lineHeight = 17.sp,
+            modifier = Modifier.weight(1f)
+        )
+    }
+}
+
+@Composable
+private fun CutoffBanner(colors: RendererColors) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .background(colors.disclaimerBg)
-            .padding(horizontal = 14.dp, vertical = 8.dp),
+            .clip(RoundedCornerShape(8.dp))
+            .background(Color(0xFFF59E0B).copy(alpha = 0.1f))
+            .border(1.dp, Color(0xFFF59E0B).copy(alpha = 0.25f), RoundedCornerShape(8.dp))
+            .padding(horizontal = 10.dp, vertical = 6.dp),
         horizontalArrangement = Arrangement.spacedBy(6.dp),
-        verticalAlignment = Alignment.Top
+        verticalAlignment = Alignment.CenterVertically
     ) {
-        Icon(
-            Icons.Outlined.Info,
-            contentDescription = null,
-            tint = colors.mutedText,
-            modifier = Modifier.size(12.dp).padding(top = 1.dp)
-        )
+        Text("⚠", color = Color(0xFFF59E0B), fontSize = 11.sp)
         Text(
-            text = disclaimer,
-            color = colors.mutedText,
-            fontSize = 11.sp,
-            fontStyle = FontStyle.Italic,
-            lineHeight = 16.sp
+            text = "Response was cut off — partial content shown above.",
+            color = Color(0xFFF59E0B),
+            fontSize = 10.sp,
+            fontWeight = FontWeight.SemiBold
         )
     }
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Icon resolver
+// JSON parsing & data model
 // ─────────────────────────────────────────────────────────────────────────────
 
-private fun sectionIconVector(icon: SectionIcon): ImageVector = when (icon) {
-    SectionIcon.BULLET  -> Icons.Outlined.FiberManualRecord
-    SectionIcon.INFO    -> Icons.Outlined.Info
-    SectionIcon.WARNING -> Icons.Filled.Warning
-    SectionIcon.CHECK   -> Icons.Outlined.CheckCircle
-    SectionIcon.LIST    -> Icons.Outlined.List
-    SectionIcon.MEDICAL -> Icons.Outlined.MedicalServices
-    SectionIcon.LAB     -> Icons.Outlined.Science
-    SectionIcon.NEXT    -> Icons.Outlined.ArrowForwardIos
+/** Sealed tree model that mirrors JSON structure */
+private sealed class JsonNode {
+    data class Obj(val entries: List<Pair<String, JsonNode>>) : JsonNode()
+    data class Arr(val items: List<JsonNode>)                 : JsonNode()
+    data class Leaf(val display: String)                      : JsonNode()
+}
+
+private sealed class ParseResult {
+    data class Success(val value: JsonNode) : ParseResult()
+    data class Partial(val value: JsonNode) : ParseResult()
+    data class PlainText(val text: String)  : ParseResult()
+}
+
+/**
+ * Attempts to parse [raw]:
+ *  1. Full valid JSON → Success
+ *  2. Truncated JSON  → repair by closing unclosed brackets, then Partial
+ *  3. Neither         → PlainText
+ */
+@Composable
+private fun rememberParsedJson(raw: String): ParseResult {
+    return remember(raw) {
+        val trimmed = raw.trim()
+        if (trimmed.isEmpty()) return@remember ParseResult.PlainText("")
+
+        // Try full parse first
+        tryParseNode(trimmed)?.let { return@remember ParseResult.Success(it) }
+
+        // Try repairing truncated JSON
+        val repaired = repairTruncatedJson(trimmed)
+        if (repaired != null) {
+            tryParseNode(repaired)?.let { return@remember ParseResult.Partial(it) }
+        }
+
+        // Fallback: plain text
+        ParseResult.PlainText(trimmed)
+    }
+}
+
+private fun tryParseNode(text: String): JsonNode? {
+    return try {
+        when {
+            text.startsWith("{") -> jsonObjToNode(JSONObject(text))
+            text.startsWith("[") -> jsonArrToNode(JSONArray(text))
+            else -> null
+        }
+    } catch (_: JSONException) {
+        null
+    }
+}
+
+private fun jsonObjToNode(obj: JSONObject): JsonNode.Obj {
+    val entries = mutableListOf<Pair<String, JsonNode>>()
+    val keys = obj.keys()
+    while (keys.hasNext()) {
+        val k = keys.next()
+        val v = obj.opt(k) ?: continue
+        if (v == JSONObject.NULL) continue
+        entries.add(k to anyToNode(v))
+    }
+    return JsonNode.Obj(entries)
+}
+
+private fun jsonArrToNode(arr: JSONArray): JsonNode.Arr {
+    val items = mutableListOf<JsonNode>()
+    for (i in 0 until arr.length()) {
+        val v = arr.opt(i) ?: continue
+        if (v == JSONObject.NULL) continue
+        items.add(anyToNode(v))
+    }
+    return JsonNode.Arr(items)
+}
+
+private fun anyToNode(v: Any): JsonNode = when (v) {
+    is JSONObject -> jsonObjToNode(v)
+    is JSONArray  -> jsonArrToNode(v)
+    else          -> JsonNode.Leaf(v.toString().trim().trimQuotes())
+}
+
+/** Repair truncated JSON by counting unclosed brackets and appending closers */
+private fun repairTruncatedJson(raw: String): String? {
+    val sb = StringBuilder(raw.trimEnd().trimEnd(',').trimEnd())
+
+    // Track brace/bracket depth via a simple stack
+    val stack = ArrayDeque<Char>()
+    var inString = false
+    var prevChar = ' '
+    for (ch in raw) {
+        when {
+            ch == '"' && prevChar != '\\'  -> inString = !inString
+            !inString && ch == '{' -> stack.addLast('{')
+            !inString && ch == '[' -> stack.addLast('[')
+            !inString && ch == '}' -> if (stack.lastOrNull() == '{') stack.removeLast()
+            !inString && ch == ']' -> if (stack.lastOrNull() == '[') stack.removeLast()
+        }
+        prevChar = ch
+    }
+
+    if (stack.isEmpty()) return null  // was already well-formed, parse failure is real
+
+    // If currently inside an open string, close it
+    if (inString) sb.append('"')
+
+    // Close all unclosed containers in reverse
+    stack.reversed().forEach { opener ->
+        sb.append(if (opener == '{') '}' else ']')
+    }
+
+    return sb.toString()
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Root unwrapping — strips transparent wrapper keys
+// ─────────────────────────────────────────────────────────────────────────────
+
+private val WRAPPER_KEYS = setOf("translation", "response", "data", "result", "output")
+
+/**
+ * If the top-level object has exactly ONE key that is a known wrapper,
+ * unwrap it transparently. Repeat until no more wrappers.
+ */
+private fun unwrapRoot(node: JsonNode): JsonNode {
+    var current = node
+    while (true) {
+        val obj = current as? JsonNode.Obj ?: break
+        if (obj.entries.size == 1 && obj.entries[0].first in WRAPPER_KEYS) {
+            current = obj.entries[0].second
+        } else {
+            break
+        }
+    }
+    return current
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Color tokens
 // ─────────────────────────────────────────────────────────────────────────────
 
-private class MedCardColors(isDark: Boolean) {
-    val cardBg         = if (isDark) Color(0xFF1E293B) else Color(0xFFFFFFFF)
-    val cardBorder     = if (isDark) Color(0xFF2D3F55) else Color(0xFFE3F2FD)
-    val headingText    = if (isDark) Color(0xFFE2EBF7) else Color(0xFF0D1B2E)
-    val bodyText       = if (isDark) Color(0xFFB8C9DC) else Color(0xFF374151)
-    val labelText      = if (isDark) Color(0xFF90A4AE) else Color(0xFF546E7A)
-    val mutedText      = if (isDark) Color(0xFF607D8B) else Color(0xFF9CA3AF)
-    val divider        = if (isDark) Color(0xFF2D3F55) else Color(0xFFE8F0FB)
-    val rowEven        = if (isDark) Color(0xFF1A2535) else Color(0xFFFFFFFF)
-    val rowOdd         = if (isDark) Color(0xFF1E2D40) else Color(0xFFF0F7FF)
-    val tableHeader    = if (isDark) Color(0xFF172132) else Color(0xFFDEEAFF)
-    val accentBlue     = Color(0xFF1565C0)
-    val accentTeal     = Color(0xFF00695C)
-    val sectionIconTint= if (isDark) Color(0xFF5C9BE5) else Color(0xFF1565C0)
-    val bulletDot      = if (isDark) Color(0xFF5C9BE5) else Color(0xFF90CAF9)
-    val diagBg         = if (isDark) Color(0xFF1A2535) else Color(0xFFFAFCFF)
-    val diagExpandBg   = if (isDark) Color(0xFF172132) else Color(0xFFF0F7FF)
-    val diagBorder     = if (isDark) Color(0xFF2D3F55) else Color(0xFFDEEAFF)
-    val chipBg         = if (isDark) Color(0xFF253547) else Color(0xFFE3F2FD)
-    val chipText       = if (isDark) Color(0xFF90C4FF) else Color(0xFF1565C0)
-    val disclaimerBg   = if (isDark) Color(0xFF172132) else Color(0xFFF8F9FA)
+private class RendererColors(val isDark: Boolean) {
+    val cardBg      = if (isDark) Color(0xFF1E293B) else Color(0xFFFFFFFF)
+    val cardBorder  = if (isDark) Color(0xFF2D3F55) else Color(0xFFE3F2FD)
+    val headingText = if (isDark) Color(0xFFE2EBF7) else Color(0xFF0D1B2E)
+    val bodyText    = if (isDark) Color(0xFFB8C9DC) else Color(0xFF374151)
+    val mutedText   = if (isDark) Color(0xFF607D8B) else Color(0xFF9CA3AF)
+    val accentTeal  = Color(0xFF00695C)
+
+    /** Returns progressively lighter nest background per depth */
+    fun nestBg(depth: Int): Color = when {
+        isDark -> when (depth % 3) {
+            0    -> Color(0xFF1E293B)
+            1    -> Color(0xFF1A2535)
+            else -> Color(0xFF162030)
+        }
+        else -> when (depth % 3) {
+            0    -> Color(0xFFF8FBFF)
+            1    -> Color(0xFFF0F7FF)
+            else -> Color(0xFFEAF3FF)
+        }
+    }
+
+    /** Returns progressively faded border per depth */
+    fun nestBorder(depth: Int): Color {
+        val alpha = maxOf(0.4f - depth * 0.1f, 0.1f)
+        return (if (isDark) Color(0xFF2D3F55) else Color(0xFFDEEAFF)).copy(alpha = alpha)
+    }
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Helpers
+// ─────────────────────────────────────────────────────────────────────────────
+
+private fun formatKey(key: String): String =
+    key.replace("_", " ")
+        .split(" ")
+        .filter { it.isNotBlank() }
+        .joinToString(" ") { w ->
+            w.lowercase().replaceFirstChar { if (it.isLowerCase()) it.titlecase() else it.toString() }
+        }
+
+private fun String.trimQuotes(): String =
+    if (length >= 2 && startsWith('"') && endsWith('"')) substring(1, length - 1) else this
+
+private fun getIndexLabel(parentLabel: String, index: Int): String {
+    val singular = when {
+        parentLabel.contains("diagnosis", ignoreCase = true) || parentLabel.contains("diagnoses", ignoreCase = true) -> "Diagnosis"
+        parentLabel.contains("interpretation", ignoreCase = true) -> "Interpretation"
+        parentLabel.contains("condition", ignoreCase = true) -> "Condition"
+        parentLabel.contains("biomarker", ignoreCase = true) || parentLabel.contains("detail", ignoreCase = true) -> "Detail"
+        parentLabel.contains("symptom", ignoreCase = true) -> "Symptom"
+        parentLabel.contains("step", ignoreCase = true) -> "Step"
+        parentLabel.contains("recommendation", ignoreCase = true) -> "Recommendation"
+        else -> "Item"
+    }
+    return "$singular ${index + 1}"
 }

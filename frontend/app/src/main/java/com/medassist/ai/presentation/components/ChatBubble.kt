@@ -245,7 +245,7 @@ fun ChatBubble(
                 }
                 is ParsedResponse.Structured -> {
                     StructuredResponseCard(
-                        card = parsed.card,
+                        rawJson = parsed.rawJson,
                         isDark = isDark,
                         modifier = Modifier.fillMaxWidth()
                     )

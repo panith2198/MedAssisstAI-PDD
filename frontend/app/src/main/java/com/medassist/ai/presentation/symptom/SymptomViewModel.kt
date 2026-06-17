@@ -238,7 +238,7 @@ class SymptomViewModel @Inject constructor(
 
             analyzeSymptomsUseCase(
                 text = textVal,
-                language = _uiState.value.language
+                language = if (_uiState.value.isAutoDetectEnabled) "auto" else _uiState.value.language
             ).collect { resource ->
                 when (resource) {
                     is Resource.Loading -> {

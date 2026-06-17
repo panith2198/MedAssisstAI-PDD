@@ -76,6 +76,11 @@ class SettingsViewModel @Inject constructor(
             userRepository.getProfile().fold(
                 onSuccess = { user ->
                     _uiState.update { it.copy(email = user.email) }
+                    user.preferredLang?.let { lang ->
+                        if (lang.isNotEmpty()) {
+                            userPreferences.setSelectedLanguage(lang)
+                        }
+                    }
                 },
                 onFailure = {
                     // Fallback to empty email or handle error
@@ -115,6 +120,13 @@ class SettingsViewModel @Inject constructor(
     private fun changeLanguage(languageCode: String) {
         viewModelScope.launch {
             userPreferences.setSelectedLanguage(languageCode)
+            userRepository.updateProfile(
+                fullName = null,
+                phone = null,
+                dateOfBirth = null,
+                gender = null,
+                preferredLang = languageCode
+            )
             _effects.send(SettingsEffect.ShowSnackbar("Language preference saved."))
             _effects.send(SettingsEffect.RestartApp)
         }
