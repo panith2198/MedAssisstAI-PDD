@@ -332,20 +332,20 @@ export default function LandingPage() {
         {/* Background grids decoration */}
         <div className="absolute inset-0 opacity-[0.03] dark:opacity-[0.05] bg-[linear-gradient(to_right,#808080_1px,transparent_1px),linear-gradient(to_bottom,#808080_1px,transparent_1px)] bg-[size:32px_32px] pointer-events-none" />
         
-        <div className="max-w-6xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
+        <div className="max-w-4xl mx-auto w-full flex flex-col items-center text-center gap-10 relative z-10">
           
-          {/* Left Column: Heading, CTA and stats */}
+          {/* Centered Heading, CTA and stats */}
           <motion.div 
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="lg:col-span-7 space-y-6 flex flex-col justify-center text-left"
+            className="space-y-6 flex flex-col items-center text-center max-w-3xl"
           >
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-bold bg-teal-50 dark:bg-teal-950/30 text-teal-700 dark:text-teal-400 border border-teal-200/50 dark:border-teal-900/30 w-fit select-none shadow-sm">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-bold bg-teal-50 dark:bg-teal-950/30 text-teal-700 dark:text-teal-400 border border-teal-200/50 dark:border-teal-900/30 w-fit select-none shadow-sm mx-auto">
               <Sparkle className="w-3.5 h-3.5 animate-spin text-teal-600 dark:text-teal-400" />
               {t.heroBadge}
             </span>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-black text-foreground tracking-tight leading-[1.08] select-none">
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-black text-foreground tracking-tight leading-[1.08] select-none text-center">
               {t.heroTitle.split('&').map((text, idx) => (
                 <span key={idx}>
                   {idx > 0 && <span className="bg-gradient-to-r from-teal-500 to-indigo-500 bg-clip-text text-transparent"> & </span>}
@@ -353,11 +353,11 @@ export default function LandingPage() {
                 </span>
               ))}
             </h1>
-            <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed max-w-lg font-semibold">
+            <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed max-w-2xl font-semibold text-center mx-auto">
               {t.heroDesc}
             </p>
 
-            <div className="flex flex-col sm:flex-row gap-3 pt-2">
+            <div className="flex flex-col sm:flex-row gap-3 pt-2 justify-center w-full">
               <Link to={isAuthenticated ? ROUTES.DASHBOARD : ROUTES.REGISTER}>
                 <Button className="w-full sm:w-auto h-11 px-6 bg-teal-600 hover:bg-teal-700 text-white font-bold rounded shadow-md shadow-teal-500/20 hover:scale-[1.01] transition-all">
                   {isAuthenticated ? "Go to Dashboard" : t.ctaGetStarted} <ChevronRight className="w-4 h-4 ml-1" />
@@ -381,7 +381,7 @@ export default function LandingPage() {
                   transition: { staggerChildren: 0.12 }
                 }
               }}
-              className="flex flex-wrap gap-3 pt-6"
+              className="flex flex-wrap gap-3 pt-6 justify-center"
             >
               <StatPill icon={ShieldCheck} label="Clinical RAG Validation" value="Grounded" />
               <StatPill icon={Lock} label="HIPAA Guard Standard" value="Encrypted" />
@@ -389,12 +389,12 @@ export default function LandingPage() {
             </motion.div>
           </motion.div>
 
-          {/* Right Column: Premium Interactive SVG Heartbeat & AI Sparkles (45%) */}
+          {/* Premium Interactive SVG Heartbeat & AI Sparkles (Centered) */}
           <motion.div 
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8, delay: 0.2 }}
-            className="lg:col-span-5 flex justify-center items-center relative"
+            className="flex justify-center items-center relative w-full"
           >
             <motion.div
               animate={{ y: [-6, 0, -6] }}
