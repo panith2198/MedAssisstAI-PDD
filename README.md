@@ -58,6 +58,9 @@ MedAssistAi/
 │   ├── app/               # Presentation, Domain, Data clean architecture layers
 │   ├── gradlew            # Gradle wrapper executable
 │   └── README.md          # Android detailed developer guide
+├── web/                   # Web Client Dashboard (React 18 + Vite)
+│   ├── src/               # React pages, stores, hooks, and api clients
+│   └── README.md          # Web dashboard detailed developer guide
 ├── database/              # Schema Definition files
 │   └── schema.sql         # InnoDB MySQL database schema definition
 ├── docker-compose.yml     # High-level full stack Docker orchestration
@@ -99,4 +102,6 @@ docker compose down
 For in-depth developer guides, configuration specifications, and local running guidelines, refer to the individual component manuals:
 
 * 🛡️ **[Backend API Core README](file:///e:/MedAssistAi/backend/README.md)**: Deep dive into the RAG vector engine, FastAPI controllers, Celery workers, and database configuration.
+* 💻 **[Web Client Dashboard README](file:///e:/MedAssistAi/web/README.md)**: Specifications for building, configuring, and running the React / Vite clinical dashboard.
 * 📱 **[Android Client README](file:///e:/MedAssistAi/frontend/README.md)**: Specifications for building, testing, and running the native Kotlin / Jetpack Compose application, including mock server network setups.
+
