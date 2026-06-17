@@ -3,12 +3,15 @@ import { toast } from 'sonner';
 
 export const useUiStore = create((set, get) => ({
   sidebarOpen: true,
+  mobileSidebarOpen: false,
   notifications: [],
   unreadCount: 0,
   toast: null, // { message, type: 'success' | 'error' | 'info' }
 
   toggleSidebar: () => set((state) => ({ sidebarOpen: !state.sidebarOpen })),
   setSidebarOpen: (sidebarOpen) => set({ sidebarOpen }),
+  setMobileSidebarOpen: (mobileSidebarOpen) => set({ mobileSidebarOpen }),
+
   
   setNotifications: (notifications) => {
     const unreadCount = notifications.filter(n => !n.is_read).length;

@@ -50,8 +50,9 @@ function SidebarTooltip({ label, children, show, variant = 'default' }) {
   );
 }
 
-export default function Sidebar() {
-  const sidebarOpen = useUiStore((state) => state.sidebarOpen);
+export default function Sidebar({ forceOpen = false, onItemClick }) {
+  const isSidebarOpenStore = useUiStore((state) => state.sidebarOpen);
+  const sidebarOpen = forceOpen || isSidebarOpenStore;
   const toggleSidebar = useUiStore((state) => state.toggleSidebar);
   const setSidebarOpen = useUiStore((state) => state.setSidebarOpen);
   const { logout } = useAuth();
@@ -67,6 +68,7 @@ export default function Sidebar() {
       setExpandedItems(prev => ({ ...prev, [label]: !prev[label] }));
     }
   };
+
 
   const mainLinks = [
     { to: ROUTES.DASHBOARD, label: 'Dashboard', icon: LayoutDashboard },
@@ -141,12 +143,13 @@ export default function Sidebar() {
                   key={child.label}
                   to={child.to}
                   end
+                  onClick={() => onItemClick?.()}
                   className={({ isActive }) =>
                     cn(
-                      'block py-2 px-2.5 text-[12px] font-medium rounded-md transition-all duration-150',
-                      isActive
-                        ? 'bg-teal-600 text-white shadow-sm'
-                        : 'text-sidebar-foreground/55 hover:text-sidebar-foreground hover:bg-sidebar-accent'
+                       'block py-2 px-2.5 text-[12px] font-medium rounded-md transition-all duration-150',
+                       isActive
+                         ? 'bg-teal-600 text-white shadow-sm'
+                         : 'text-sidebar-foreground/55 hover:text-sidebar-foreground hover:bg-sidebar-accent'
                     )
                   }
                 >
@@ -164,6 +167,7 @@ export default function Sidebar() {
         <NavLink
           to={item.to}
           end
+          onClick={() => onItemClick?.()}
           className={({ isActive }) =>
             cn(
               itemBase,
@@ -258,7 +262,10 @@ export default function Sidebar() {
       <div className={cn('shrink-0 border-t border-sidebar-border', sidebarOpen ? 'p-2.5' : 'py-3 px-[10px]')}>
         <SidebarTooltip label="Logout" show={!sidebarOpen} variant="danger">
           <button
-            onClick={logout}
+            onClick={() => {
+              logout();
+              onItemClick?.();
+            }}
             className={cn(
               itemBase,
               'text-red-500 hover:bg-red-500/10 hover:text-red-400 cursor-pointer',

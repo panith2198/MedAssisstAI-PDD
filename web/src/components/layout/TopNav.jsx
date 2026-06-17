@@ -10,6 +10,7 @@ import { Badge } from '../ui/badge';
 
 export default function TopNav() {
   const toggleSidebar = useUiStore((state) => state.toggleSidebar);
+  const setMobileSidebarOpen = useUiStore((state) => state.setMobileSidebarOpen);
   const { notifications, unreadCount, markAllAsRead } = useUiStore();
   const { markNotificationsRead } = useHistory();
   const user = useAuthStore((state) => state.user);
@@ -38,7 +39,7 @@ export default function TopNav() {
     <header className="h-14 shrink-0 border-b border-border bg-background/80 text-foreground backdrop-blur-md px-4 flex items-center justify-between z-30 select-none">
       {/* Left section: sidebar trigger for mobile */}
       <div className="flex items-center gap-4">
-        <Button variant="ghost" size="icon" onClick={toggleSidebar} className="md:hidden">
+        <Button variant="ghost" size="icon" onClick={() => setMobileSidebarOpen(true)} className="md:hidden">
           <Menu className="w-5 h-5" />
         </Button>
         <span className="text-xs font-bold text-slate-400 dark:text-slate-500 hidden sm:inline-block">Clinical Analytics Panel</span>
