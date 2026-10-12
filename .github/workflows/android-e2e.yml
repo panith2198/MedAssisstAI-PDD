@@ -1,0 +1,90 @@
+name: Android Appium E2E
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "frontend/**"
+      - "appium/**"
+      - ".github/workflows/android-e2e.yml"
+  pull_request:
+    paths:
+      - "frontend/**"
+      - "appium/**"
+      - ".github/workflows/android-e2e.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  android-appium:
+    name: Android Emulator Appium Suite
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: appium/package.json
+
+      - name: Install Appium dependencies
+        working-directory: appium
+        run: npm install
+
+      - name: Build Android debug APK
+        working-directory: frontend
+        run: |
+          chmod +x ./gradlew
+          ./gradlew assembleDebug --no-daemon
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Run Appium tests in Android emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 29
+          profile: Nexus 6
+          arch: x86_64
+          script: |
+            cd appium
+            APK_PATH="${GITHUB_WORKSPACE}/frontend/app/build/outputs/apk/debug/app-debug.apk" ./scripts/ci_run_tests.sh
+
+      - name: Upload Appium artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: appium-e2e-reports
+          path: appium/Test_Results
+          if-no-files-found: warn
+
+      - name: Deploy Android reports to gh-pages
+        if: ${{ github.event_name != 'pull_request' }}
+        uses: JamesIves/github-pages-deploy-action@v4
+        with:
+          folder: appium/Test_Results/HTML
+          target-folder: reports/android/latest
+          clean: false
+
+      - name: Deploy Android report history
+        if: ${{ github.event_name != 'pull_request' }}
+        uses: JamesIves/github-pages-deploy-action@v4
+        with:
+          folder: appium/Test_Results/HTML
+          target-folder: reports/android/history/build-${{ github.run_number }}
+          clean: false

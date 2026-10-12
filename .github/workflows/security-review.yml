@@ -1,0 +1,63 @@
+name: Backend Security Review
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "backend/**"
+      - "e2e/package.json"
+      - ".github/workflows/security-review.yml"
+  pull_request:
+    paths:
+      - "backend/**"
+      - "e2e/package.json"
+      - ".github/workflows/security-review.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  backend-security:
+    name: FastAPI Security Review
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: e2e/package.json
+
+      - name: Install reporting dependencies
+        working-directory: e2e
+        run: npm install
+
+      - name: Generate backend security review
+        env:
+          NODE_PATH: ${{ github.workspace }}/e2e/node_modules
+        run: node backend/scripts/generateSecuritySuite.js
+
+      - name: Publish backend security summary
+        run: |
+          set -euo pipefail
+          summary="backend/Test_Results/Security/executive-summary.md"
+          cat "$summary" >> "$GITHUB_STEP_SUMMARY"
+          critical="$(grep -E '^\| Critical \|' "$summary" | awk -F'|' '{ gsub(/ /, "", $3); print $3 }')"
+          critical="${critical:-0}"
+          if [ "$critical" -gt 0 ]; then
+            echo "Critical backend security findings detected: $critical"
+            exit 1
+          fi
+
+      - name: Upload backend security artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-security-review
+          path: backend/Test_Results/Security
+          if-no-files-found: warn

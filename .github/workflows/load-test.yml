@@ -1,0 +1,91 @@
+name: API Load Test
+
+on:
+  workflow_dispatch:
+    inputs:
+      backend_url:
+        description: "Backend base URL to load test. Leave empty to use the local CI stack."
+        required: false
+        default: ""
+      load_test_path:
+        description: "Path or full URL to test."
+        required: false
+        default: "/health"
+  push:
+    paths:
+      - "backend/**"
+      - "database/**"
+      - "docker-compose.yml"
+      - ".github/workflows/load-test.yml"
+  pull_request:
+    paths:
+      - "backend/**"
+      - "database/**"
+      - "docker-compose.yml"
+      - ".github/workflows/load-test.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  baseline-load-test:
+    name: Baseline Load Test
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    env:
+      BACKEND_URL: ${{ github.event.inputs.backend_url || 'http://127.0.0.1:8000' }}
+      LOAD_TEST_PATH: ${{ github.event.inputs.load_test_path || '/health' }}
+      LOAD_TEST_VUS: "100"
+      LOAD_TEST_DURATION: "1m"
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup k6
+        uses: grafana/setup-k6-action@v1
+
+      - name: Start local backend stack
+        if: ${{ github.event.inputs.backend_url == '' || github.event.inputs.backend_url == null }}
+        run: docker compose up -d --build db redis api
+
+      - name: Wait for backend health
+        run: |
+          set -euo pipefail
+          health_url="${BACKEND_URL%/}${LOAD_TEST_PATH}"
+          if [[ "${LOAD_TEST_PATH}" == http* ]]; then
+            health_url="${LOAD_TEST_PATH}"
+          fi
+
+          echo "Waiting for ${health_url}"
+          for attempt in {1..60}; do
+            if curl --fail --silent --show-error "${health_url}" >/dev/null; then
+              echo "Backend is healthy"
+              exit 0
+            fi
+            sleep 3
+          done
+
+          echo "Backend did not become healthy in time"
+          docker compose logs api db redis || true
+          exit 1
+
+      - name: Run k6 baseline load test
+        run: k6 run --summary-export=summary.json backend/scripts/load-test.js
+
+      - name: Publish load test summary
+        if: always()
+        run: node backend/scripts/parseK6Summary.js summary.json
+
+      - name: Upload k6 summary artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: k6-summary
+          path: summary.json
+          if-no-files-found: warn
+
+      - name: Stop local backend stack
+        if: ${{ always() && (github.event.inputs.backend_url == '' || github.event.inputs.backend_url == null) }}
+        run: docker compose down --volumes

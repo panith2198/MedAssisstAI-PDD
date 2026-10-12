@@ -139,6 +139,33 @@ celery -A app.core.celery_app worker --loglevel=info -P solo
 
 ---
 
+## Baseline API Load Testing
+
+The repository includes a k6 baseline load test for the FastAPI service:
+
+- **100 virtual users**
+- **1 minute continuous duration**
+- **Thresholds**: request failure rate under 5%, p95 latency under 1.5 seconds, and assertion checks above 95%
+
+Run it locally from the repository root after the backend is available on port `8000`:
+```bash
+k6 run --summary-export=summary.json backend/scripts/load-test.js
+node backend/scripts/parseK6Summary.js summary.json
+```
+
+Optional environment overrides:
+```bash
+BACKEND_URL=http://127.0.0.1:8000 \
+LOAD_TEST_PATH=/health \
+LOAD_TEST_VUS=100 \
+LOAD_TEST_DURATION=1m \
+k6 run --summary-export=summary.json backend/scripts/load-test.js
+```
+
+GitHub Actions runs the same baseline through `.github/workflows/load-test.yml`, uploads `summary.json`, and writes RPS, total requests, average/min/max/p95 response times, failure rate, and check rate into the workflow step summary.
+
+---
+
 ## 📝 Clinical Adherence & Core Implementations
 
 ### 1. Advanced Medication Reminders (`/api/v1/diet-med/medications`)

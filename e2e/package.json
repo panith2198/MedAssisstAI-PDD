@@ -1,0 +1,13 @@
+{
+  "name": "medassist-e2e",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test:web": "mocha \"tests/**/*.test.js\" --timeout 120000 --reporter ./utils/excelReporter.js"
+  },
+  "dependencies": {
+    "exceljs": "^4.4.0",
+    "mocha": "^11.0.1",
+    "selenium-webdriver": "^4.27.0"
+  }
+}

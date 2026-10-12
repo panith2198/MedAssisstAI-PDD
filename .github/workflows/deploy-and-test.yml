@@ -1,0 +1,156 @@
+name: Web E2E and Pages
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ["main", "master"]
+    paths:
+      - "web/**"
+      - "e2e/**"
+      - ".github/workflows/deploy-and-test.yml"
+  pull_request:
+    paths:
+      - "web/**"
+      - "e2e/**"
+      - ".github/workflows/deploy-and-test.yml"
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  web-e2e:
+    name: Build, Test, and Publish Reports
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    env:
+      PAGES_BASE_PATH: /MedAssisstAI-PDD/
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: |
+            web/package-lock.json
+            e2e/package.json
+
+      - name: Install web dependencies
+        working-directory: web
+        run: npm ci
+
+      - name: Install E2E dependencies
+        working-directory: e2e
+        run: npm install
+
+      - name: Generate web security review
+        env:
+          NODE_PATH: ${{ github.workspace }}/e2e/node_modules
+        run: node e2e/scripts/generateWebSecuritySuite.js
+
+      - name: Enforce zero-critical web security gate
+        run: |
+          set -euo pipefail
+          summary="e2e/Test_Results/Security/Web/web-executive-summary.md"
+          cat "$summary" >> "$GITHUB_STEP_SUMMARY"
+          critical="$(grep -E '^\| Critical \|' "$summary" | awk -F'|' '{ gsub(/ /, "", $3); print $3 }')"
+          critical="${critical:-0}"
+          if [ "$critical" -gt 0 ]; then
+            echo "Critical web security findings detected: $critical"
+            exit 1
+          fi
+
+      - name: Build web app for GitHub Pages
+        working-directory: web
+        run: npm run build -- --base "${PAGES_BASE_PATH}"
+
+      - name: Start local Vite preview
+        working-directory: web
+        run: |
+          set -euo pipefail
+          npx vite preview --port 5173 --host 127.0.0.1 &
+          echo $! > ../vite-preview.pid
+          sleep 4
+          curl --fail --retry 10 --retry-delay 2 --retry-connrefused "http://127.0.0.1:5173${PAGES_BASE_PATH}"
+          echo "TEST_BASE_URL=http://127.0.0.1:5173${PAGES_BASE_PATH}" >> "${GITHUB_ENV}"
+
+      - name: Run Selenium E2E suite
+        working-directory: e2e
+        run: npm run test:web
+
+      - name: Copy reports into web dist
+        if: always()
+        run: |
+          set -euo pipefail
+          mkdir -p "web/dist/reports/latest" "web/dist/reports/history/build-${{ github.run_number }}"
+
+          if [ -f "e2e/Test_Results/HTML/execution-report.html" ]; then
+            cp "e2e/Test_Results/HTML/execution-report.html" "web/dist/reports/latest/execution-report.html"
+            cp "e2e/Test_Results/HTML/execution-report.html" "web/dist/reports/history/build-${{ github.run_number }}/execution-report.html"
+          fi
+
+          if [ -f "e2e/Test_Results/Excel/selenium-report.xlsx" ]; then
+            cp "e2e/Test_Results/Excel/selenium-report.xlsx" "web/dist/reports/latest/selenium-report.xlsx"
+            cp "e2e/Test_Results/Excel/selenium-report.xlsx" "web/dist/reports/history/build-${{ github.run_number }}/selenium-report.xlsx"
+          fi
+
+          if [ -d "e2e/Test_Results/Security/Web" ]; then
+            mkdir -p "web/dist/reports/security/web/latest" "web/dist/reports/security/web/history/build-${{ github.run_number }}"
+            cp -R e2e/Test_Results/Security/Web/. "web/dist/reports/security/web/latest/"
+            cp -R e2e/Test_Results/Security/Web/. "web/dist/reports/security/web/history/build-${{ github.run_number }}/"
+          fi
+
+      - name: Append E2E step summary
+        if: always()
+        working-directory: e2e
+        env:
+          PAGES_BASE_URL: https://${{ github.repository_owner }}.github.io/MedAssisstAI-PDD
+        run: node utils/appendStepSummary.js Test_Results/selenium-results.json
+
+      - name: Upload Selenium report artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: selenium-e2e-reports
+          path: e2e/Test_Results
+          if-no-files-found: warn
+
+      - name: Upload web security artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: web-security-review
+          path: e2e/Test_Results/Security/Web
+          if-no-files-found: warn
+
+      - name: Configure GitHub Pages
+        if: ${{ github.event_name != 'pull_request' }}
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        if: ${{ github.event_name != 'pull_request' }}
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: web/dist
+
+      - name: Deploy Pages
+        if: ${{ github.event_name != 'pull_request' }}
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+      - name: Stop local Vite preview
+        if: always()
+        run: |
+          if [ -f vite-preview.pid ]; then
+            kill "$(cat vite-preview.pid)" || true
+          fi
