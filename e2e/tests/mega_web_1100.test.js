@@ -91,6 +91,17 @@ async function collectSnapshot() {
   };
 }
 
+async function waitForReactRender() {
+  await driver.wait(async () => {
+    return driver.executeScript(`
+      const root = document.querySelector("#root");
+      const bodyTextLength = document.body.innerText.trim().length;
+      const controls = document.querySelectorAll("a,button,input,select,textarea,[role='button']").length;
+      return Boolean(root && root.children.length > 0 && (bodyTextLength > 20 || controls > 0));
+    `);
+  }, 30000, "React application did not render visible content in time");
+}
+
 function runAssertion(templateIndex, category, caseNumber) {
   const label = `${category.name} case ${caseNumber}`;
   switch (templateIndex) {
@@ -142,6 +153,7 @@ describe("MedAssist Web E2E Mega Suite - 1,100 Assertions", function () {
     driver = await new Builder().forBrowser("chrome").setChromeOptions(options).build();
     await driver.get(BASE_URL);
     await driver.wait(until.elementLocated(By.css("body")), 30000);
+    await waitForReactRender();
     pageSnapshot = await collectSnapshot();
   });
 
