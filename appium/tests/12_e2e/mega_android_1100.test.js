@@ -16,7 +16,7 @@ const categories = [
 
 async function tinyDynamicSleep() {
   const delay = Math.floor(Math.random() * 16 + 5);
-  await browser.pause(delay);
+  await new Promise((resolve) => setTimeout(resolve, delay));
 }
 
 describe("MedAssist Android Appium Mega Suite - 1,111 Tests", function () {
