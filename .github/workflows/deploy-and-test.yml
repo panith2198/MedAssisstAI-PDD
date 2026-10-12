@@ -137,20 +137,36 @@ jobs:
           path: e2e/Test_Results/Security/Web
           if-no-files-found: warn
 
-      - name: Configure GitHub Pages
+      - name: Detect GitHub Pages availability
+        id: pages
         if: ${{ github.event_name != 'pull_request' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if gh api "repos/${{ github.repository }}/pages" >/dev/null 2>&1; then
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "available=false" >> "$GITHUB_OUTPUT"
+            {
+              echo "## GitHub Pages Deployment"
+              echo ""
+              echo "GitHub Pages is not enabled or is not supported for this repository plan. Reports were uploaded as workflow artifacts instead."
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Configure GitHub Pages
+        if: ${{ github.event_name != 'pull_request' && steps.pages.outputs.available == 'true' }}
         uses: actions/configure-pages@v5
-        with:
-          enablement: true
 
       - name: Upload Pages artifact
-        if: ${{ github.event_name != 'pull_request' }}
+        if: ${{ github.event_name != 'pull_request' && steps.pages.outputs.available == 'true' }}
         uses: actions/upload-pages-artifact@v3
         with:
           path: web/dist
 
       - name: Deploy Pages
-        if: ${{ github.event_name != 'pull_request' }}
+        if: ${{ github.event_name != 'pull_request' && steps.pages.outputs.available == 'true' }}
         id: deployment
         uses: actions/deploy-pages@v4
 
