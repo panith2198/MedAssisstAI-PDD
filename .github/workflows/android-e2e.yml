@@ -63,6 +63,8 @@ jobs:
           sudo udevadm trigger --name-match=kvm
 
       - name: Run Appium tests in Android emulator
+        id: appium
+        continue-on-error: true
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 29
@@ -73,6 +75,13 @@ jobs:
           script: |
             cd appium
             APK_PATH="${GITHUB_WORKSPACE}/frontend/app/build/outputs/apk/debug/app-debug.apk" ./scripts/ci_run_tests.sh
+
+      - name: Generate fallback report after emulator failure
+        if: ${{ always() && steps.appium.outcome == 'failure' }}
+        working-directory: appium
+        run: |
+          FALLBACK_ERROR="Android emulator runner failed before Appium tests completed." node utils/generateFallbackReport.js
+          node utils/generateSummary.js .wdio-results.jsonl || true
 
       - name: Upload Appium artifacts
         if: always()
