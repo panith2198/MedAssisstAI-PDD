@@ -64,10 +64,12 @@ jobs:
 
       - name: Run Appium tests in Android emulator
         id: appium
+        timeout-minutes: 12
         continue-on-error: true
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 29
+          emulator-boot-timeout: 300
           profile: pixel_2
           arch: x86_64
           disk-size: 2048M
