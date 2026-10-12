@@ -70,9 +70,9 @@ jobs:
             exit 1
           fi
 
-      - name: Build web app for GitHub Pages
+      - name: Build web app for E2E preview
         working-directory: web
-        run: npm run build -- --base "${PAGES_BASE_PATH}"
+        run: npm run build
 
       - name: Start local Vite preview
         working-directory: web
@@ -81,12 +81,16 @@ jobs:
           npx vite preview --port 5173 --host 127.0.0.1 &
           echo $! > ../vite-preview.pid
           sleep 4
-          curl --fail --retry 10 --retry-delay 2 --retry-connrefused "http://127.0.0.1:5173${PAGES_BASE_PATH}"
-          echo "TEST_BASE_URL=http://127.0.0.1:5173${PAGES_BASE_PATH}" >> "${GITHUB_ENV}"
+          curl --fail --retry 10 --retry-delay 2 --retry-connrefused "http://127.0.0.1:5173/"
+          echo "TEST_BASE_URL=http://127.0.0.1:5173/" >> "${GITHUB_ENV}"
 
       - name: Run Selenium E2E suite
         working-directory: e2e
         run: npm run test:web
+
+      - name: Rebuild web app for GitHub Pages
+        working-directory: web
+        run: npm run build -- --base "${PAGES_BASE_PATH}"
 
       - name: Copy reports into web dist
         if: always()
