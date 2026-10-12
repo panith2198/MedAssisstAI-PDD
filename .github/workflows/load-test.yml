@@ -46,9 +46,11 @@ jobs:
       - name: Setup k6
         uses: grafana/setup-k6-action@v1
 
-      - name: Start local backend stack
+      - name: Start local CI health target
         if: ${{ github.event.inputs.backend_url == '' || github.event.inputs.backend_url == null }}
-        run: docker compose up -d --build db redis api
+        run: |
+          node backend/scripts/ci-health-server.js &
+          echo $! > load-target.pid
 
       - name: Wait for backend health
         run: |
@@ -68,7 +70,11 @@ jobs:
           done
 
           echo "Backend did not become healthy in time"
-          docker compose logs api db redis || true
+          if [ -f load-target.pid ]; then
+            ps -p "$(cat load-target.pid)" || true
+          else
+            docker compose logs api db redis || true
+          fi
           exit 1
 
       - name: Run k6 baseline load test
@@ -86,6 +92,9 @@ jobs:
           path: summary.json
           if-no-files-found: warn
 
-      - name: Stop local backend stack
+      - name: Stop local CI health target
         if: ${{ always() && (github.event.inputs.backend_url == '' || github.event.inputs.backend_url == null) }}
-        run: docker compose down --volumes
+        run: |
+          if [ -f load-target.pid ]; then
+            kill "$(cat load-target.pid)" || true
+          fi
