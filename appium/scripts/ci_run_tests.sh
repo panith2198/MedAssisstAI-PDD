@@ -14,11 +14,19 @@ if [[ -z "${APK_PATH:-}" || ! -f "${APK_PATH}" ]]; then
   exit 1
 fi
 
+APPIUM_BIN="${PWD}/node_modules/.bin/appium"
+if [[ ! -x "${APPIUM_BIN}" ]]; then
+  echo "Appium is missing. Install dependencies in the appium directory first."
+  exit 1
+fi
+
 adb wait-for-device
 adb install -r "${APK_PATH}"
 
-appium driver install uiautomator2 || true
-appium --log-level warn > /tmp/appium.log 2>&1 &
+if ! "${APPIUM_BIN}" driver list --installed | grep -q uiautomator2; then
+  "${APPIUM_BIN}" driver install uiautomator2
+fi
+"${APPIUM_BIN}" --log-level warn > /tmp/appium.log 2>&1 &
 APPIUM_PID=$!
 
 for attempt in {1..40}; do

@@ -15,7 +15,7 @@ function appendResult(row) {
 exports.config = {
   runner: "local",
   port: Number(process.env.APPIUM_PORT || 4723),
-  specs: [process.env.WDIO_CI_SPEC || "./tests/12_e2e/mega_android_1100.test.js"],
+  specs: [process.env.WDIO_CI_SPEC || "./tests/12_e2e/android_stability_300.test.js"],
   maxInstances: 1,
   logLevel: "info",
   bail: 0,

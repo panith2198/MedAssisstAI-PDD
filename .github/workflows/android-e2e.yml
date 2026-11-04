@@ -54,6 +54,10 @@ jobs:
           rm -rf ~/.gradle/caches/modules-2/files-2.1
           rm -rf ~/.gradle/caches/transforms-*
           rm -rf ~/.gradle/caches/journal-*
+          # The APK is built; Appium does not need native build toolchains.
+          if [[ -n "${ANDROID_HOME:-}" ]]; then
+            sudo rm -rf "${ANDROID_HOME}/ndk" "${ANDROID_HOME}/cmake"
+          fi
           df -h
 
       - name: Enable KVM
@@ -65,14 +69,13 @@ jobs:
       - name: Run Appium tests in Android emulator
         id: appium
         timeout-minutes: 12
-        continue-on-error: true
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 29
           emulator-boot-timeout: 300
           profile: pixel_2
           arch: x86_64
-          disk-size: 2048M
+          disk-size: 1024M
           ram-size: 2048M
           script: |
             cd appium
