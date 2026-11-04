@@ -78,8 +78,7 @@ jobs:
           disk-size: 1024M
           ram-size: 2048M
           script: |
-            cd appium
-            APK_PATH="${GITHUB_WORKSPACE}/frontend/app/build/outputs/apk/debug/app-debug.apk" ./scripts/ci_run_tests.sh
+            cd appium && APK_PATH="${GITHUB_WORKSPACE}/frontend/app/build/outputs/apk/debug/app-debug.apk" ./scripts/ci_run_tests.sh
 
       - name: Generate fallback report after emulator failure
         if: ${{ always() && steps.appium.outcome == 'failure' }}
