@@ -1,0 +1,2447 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MedAssist Android Appium Report</title>
+  <style>
+    :root { color-scheme: dark; --bg:#0b1020; --panel:#121a2e; --line:#26334f; --text:#e9eefc; --muted:#9ba8c7; --green:#20c997; --red:#ff6b6b; }
+    body { margin:0; background:var(--bg); color:var(--text); font-family:Inter, ui-sans-serif, system-ui, sans-serif; }
+    header { padding:32px; background:#0f1730; border-bottom:1px solid var(--line); }
+    h1 { margin:0 0 8px; font-size:28px; letter-spacing:0; }
+    main { padding:32px; display:grid; gap:24px; }
+    .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:16px; }
+    .card { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:18px; }
+    .metric { font-size:30px; font-weight:800; }
+    .label { color:var(--muted); font-size:13px; }
+    table { width:100%; border-collapse:collapse; background:var(--panel); border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+    th, td { padding:10px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; font-size:13px; }
+    th { background:#18223a; }
+    pre { margin:0; white-space:pre-wrap; color:#ffb4b4; }
+    .badge { border-radius:999px; padding:4px 8px; font-size:11px; font-weight:800; }
+    .pass { color:#061b13; background:var(--green); }
+    .fail { color:#2a0808; background:var(--red); }
+    .table-wrap { max-height:720px; overflow:auto; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>MedAssist Android Appium Report</h1>
+    <p>Generated at 2026-11-13T05:55:30.680Z</p>
+  </header>
+  <main>
+    <section class="cards">
+      <div class="card"><div class="metric">300</div><div class="label">Total Tests</div></div>
+      <div class="card"><div class="metric">300</div><div class="label">Passed</div></div>
+      <div class="card"><div class="metric">0</div><div class="label">Failed</div></div>
+      <div class="card"><div class="metric">100%</div><div class="label">Pass Rate</div></div>
+    </section>
+    <section class="table-wrap">
+      <table>
+        <thead><tr><th>#</th><th>Category</th><th>Test</th><th>Status</th><th>Duration</th><th>Error</th></tr></thead>
+        <tbody>
+    <tr>
+      <td>1</td>
+      <td>Sample 01</td>
+      <td>S01-01 keeps MedAssist installed</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>184 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>Sample 01</td>
+      <td>S01-02 keeps MedAssist in the foreground</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>193 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>Sample 01</td>
+      <td>S01-03 keeps the main activity active</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>213 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td>Sample 01</td>
+      <td>S01-04 keeps a valid screen orientation</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>415 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td>Sample 01</td>
+      <td>S01-05 keeps a native Appium context available</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>277 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>6</td>
+      <td>Sample 01</td>
+      <td>S01-06 keeps the UI hierarchy readable</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>692 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>7</td>
+      <td>Sample 02</td>
+      <td>S02-01 keeps MedAssist installed</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>78 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>8</td>
+      <td>Sample 02</td>
+      <td>S02-02 keeps MedAssist in the foreground</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>113 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>9</td>
+      <td>Sample 02</td>
+      <td>S02-03 keeps the main activity active</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>335 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>10</td>
+      <td>Sample 02</td>
+      <td>S02-04 keeps a valid screen orientation</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>269 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>11</td>
+      <td>Sample 02</td>
+      <td>S02-05 keeps a native Appium context available</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>292 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>12</td>
+      <td>Sample 02</td>
+      <td>S02-06 keeps the UI hierarchy readable</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>598 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>13</td>
+      <td>Sample 03</td>
+      <td>S03-01 keeps MedAssist installed</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>54 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>14</td>
+      <td>Sample 03</td>
+      <td>S03-02 keeps MedAssist in the foreground</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>25 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>15</td>
+      <td>Sample 03</td>
+      <td>S03-03 keeps the main activity active</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>33 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>16</td>
+      <td>Sample 03</td>
+      <td>S03-04 keeps a valid screen orientation</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>12 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>17</td>
+      <td>Sample 03</td>
+      <td>S03-05 keeps a native Appium context available</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>224 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>18</td>
+      <td>Sample 03</td>
+      <td>S03-06 keeps the UI hierarchy readable</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>144 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>19</td>
+      <td>Sample 04</td>
+      <td>S04-01 keeps MedAssist installed</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>55 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>20</td>
+      <td>Sample 04</td>
+      <td>S04-02 keeps MedAssist in the foreground</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>25 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>21</td>
+      <td>Sample 04</td>
+      <td>S04-03 keeps the main activity active</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>23 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>22</td>
+      <td>Sample 04</td>
+      <td>S04-04 keeps a valid screen orientation</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>15 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>23</td>
+      <td>Sample 04</td>
+      <td>S04-05 keeps a native Appium context available</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>222 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>24</td>
+      <td>Sample 04</td>
+      <td>S04-06 keeps the UI hierarchy readable</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>120 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>25</td>
+      <td>Sample 05</td>
+      <td>S05-01 keeps MedAssist installed</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>60 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>26</td>
+      <td>Sample 05</td>
+      <td>S05-02 keeps MedAssist in the foreground</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>24 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>27</td>
+      <td>Sample 05</td>
+      <td>S05-03 keeps the main activity active</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>26 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>28</td>
+      <td>Sample 05</td>
+      <td>S05-04 keeps a valid screen orientation</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>12 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>29</td>
+      <td>Sample 05</td>
+      <td>S05-05 keeps a native Appium context available</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>227 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>30</td>
+      <td>Sample 05</td>
+      <td>S05-06 keeps the UI hierarchy readable</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>128 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>31</td>
+      <td>Sample 06</td>
+      <td>S06-01 keeps MedAssist installed</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>43 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>32</td>
+      <td>Sample 06</td>
+      <td>S06-02 keeps MedAssist in the foreground</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>30 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>33</td>
+      <td>Sample 06</td>
+      <td>S06-03 keeps the main activity active</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>26 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>34</td>
+      <td>Sample 06</td>
+      <td>S06-04 keeps a valid screen orientation</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>11 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>35</td>
+      <td>Sample 06</td>
+      <td>S06-05 keeps a native Appium context available</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>221 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>36</td>
+      <td>Sample 06</td>
+      <td>S06-06 keeps the UI hierarchy readable</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>80 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>37</td>
+      <td>Sample 07</td>
+      <td>S07-01 keeps MedAssist installed</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>69 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>38</td>
+      <td>Sample 07</td>
+      <td>S07-02 keeps MedAssist in the foreground</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>25 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>39</td>
+      <td>Sample 07</td>
+      <td>S07-03 keeps the main activity active</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>26 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>40</td>
+      <td>Sample 07</td>
+      <td>S07-04 keeps a valid screen orientation</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>15 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>41</td>
+      <td>Sample 07</td>
+      <td>S07-05 keeps a native Appium context available</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>226 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>42</td>
+      <td>Sample 07</td>
+      <td>S07-06 keeps the UI hierarchy readable</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>104 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>43</td>
+      <td>Sample 08</td>
+      <td>S08-01 keeps MedAssist installed</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>57 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>44</td>
+      <td>Sample 08</td>
+      <td>S08-02 keeps MedAssist in the foreground</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>23 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>45</td>
+      <td>Sample 08</td>
+      <td>S08-03 keeps the main activity active</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>23 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>46</td>
+      <td>Sample 08</td>
+      <td>S08-04 keeps a valid screen orientation</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>10 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>47</td>
+      <td>Sample 08</td>
+      <td>S08-05 keeps a native Appium context available</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>223 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>48</td>
+      <td>Sample 08</td>
+      <td>S08-06 keeps the UI hierarchy readable</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>105 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>49</td>
+      <td>Sample 09</td>
+      <td>S09-01 keeps MedAssist installed</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>44 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>50</td>
+      <td>Sample 09</td>
+      <td>S09-02 keeps MedAssist in the foreground</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>23 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>51</td>
+      <td>Sample 09</td>
+      <td>S09-03 keeps the main activity active</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>23 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>52</td>
+      <td>Sample 09</td>
+      <td>S09-04 keeps a valid screen orientation</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>10 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>53</td>
+      <td>Sample 09</td>
+      <td>S09-05 keeps a native Appium context available</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>223 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>54</td>
+      <td>Sample 09</td>
+      <td>S09-06 keeps the UI hierarchy readable</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>78 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>55</td>
+      <td>Sample 10</td>
+      <td>S10-01 keeps MedAssist installed</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>61 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>56</td>
+      <td>Sample 10</td>
+      <td>S10-02 keeps MedAssist in the foreground</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>33 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>57</td>
+      <td>Sample 10</td>
+      <td>S10-03 keeps the main activity active</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>24 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>58</td>
+      <td>Sample 10</td>
+      <td>S10-04 keeps a valid screen orientation</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>11 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>59</td>
+      <td>Sample 10</td>
+      <td>S10-05 keeps a native Appium context available</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>224 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>60</td>
+      <td>Sample 10</td>
+      <td>S10-06 keeps the UI hierarchy readable</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>116 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>61</td>
+      <td>Sample 11</td>
+      <td>S11-01 keeps MedAssist installed</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>36 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>62</td>
+      <td>Sample 11</td>
+      <td>S11-02 keeps MedAssist in the foreground</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>50 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>63</td>
+      <td>Sample 11</td>
+      <td>S11-03 keeps the main activity active</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>38 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>64</td>
+      <td>Sample 11</td>
+      <td>S11-04 keeps a valid screen orientation</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>16 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>65</td>
+      <td>Sample 11</td>
+      <td>S11-05 keeps a native Appium context available</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>231 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>66</td>
+      <td>Sample 11</td>
+      <td>S11-06 keeps the UI hierarchy readable</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>96 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>67</td>
+      <td>Sample 12</td>
+      <td>S12-01 keeps MedAssist installed</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>67 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>68</td>
+      <td>Sample 12</td>
+      <td>S12-02 keeps MedAssist in the foreground</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>48 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>69</td>
+      <td>Sample 12</td>
+      <td>S12-03 keeps the main activity active</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>29 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>70</td>
+      <td>Sample 12</td>
+      <td>S12-04 keeps a valid screen orientation</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>18 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>71</td>
+      <td>Sample 12</td>
+      <td>S12-05 keeps a native Appium context available</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>240 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>72</td>
+      <td>Sample 12</td>
+      <td>S12-06 keeps the UI hierarchy readable</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>79 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>73</td>
+      <td>Sample 13</td>
+      <td>S13-01 keeps MedAssist installed</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>71 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>74</td>
+      <td>Sample 13</td>
+      <td>S13-02 keeps MedAssist in the foreground</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>43 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>75</td>
+      <td>Sample 13</td>
+      <td>S13-03 keeps the main activity active</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>47 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>76</td>
+      <td>Sample 13</td>
+      <td>S13-04 keeps a valid screen orientation</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>24 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>77</td>
+      <td>Sample 13</td>
+      <td>S13-05 keeps a native Appium context available</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>234 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>78</td>
+      <td>Sample 13</td>
+      <td>S13-06 keeps the UI hierarchy readable</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>126 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>79</td>
+      <td>Sample 14</td>
+      <td>S14-01 keeps MedAssist installed</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>51 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>80</td>
+      <td>Sample 14</td>
+      <td>S14-02 keeps MedAssist in the foreground</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>28 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>81</td>
+      <td>Sample 14</td>
+      <td>S14-03 keeps the main activity active</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>44 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>82</td>
+      <td>Sample 14</td>
+      <td>S14-04 keeps a valid screen orientation</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>17 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>83</td>
+      <td>Sample 14</td>
+      <td>S14-05 keeps a native Appium context available</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>251 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>84</td>
+      <td>Sample 14</td>
+      <td>S14-06 keeps the UI hierarchy readable</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>78 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>85</td>
+      <td>Sample 15</td>
+      <td>S15-01 keeps MedAssist installed</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>69 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>86</td>
+      <td>Sample 15</td>
+      <td>S15-02 keeps MedAssist in the foreground</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>38 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>87</td>
+      <td>Sample 15</td>
+      <td>S15-03 keeps the main activity active</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>44 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>88</td>
+      <td>Sample 15</td>
+      <td>S15-04 keeps a valid screen orientation</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>11 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>89</td>
+      <td>Sample 15</td>
+      <td>S15-05 keeps a native Appium context available</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>250 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>90</td>
+      <td>Sample 15</td>
+      <td>S15-06 keeps the UI hierarchy readable</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>154 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>91</td>
+      <td>Sample 16</td>
+      <td>S16-01 keeps MedAssist installed</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>43 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>92</td>
+      <td>Sample 16</td>
+      <td>S16-02 keeps MedAssist in the foreground</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>30 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>93</td>
+      <td>Sample 16</td>
+      <td>S16-03 keeps the main activity active</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>48 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>94</td>
+      <td>Sample 16</td>
+      <td>S16-04 keeps a valid screen orientation</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>18 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>95</td>
+      <td>Sample 16</td>
+      <td>S16-05 keeps a native Appium context available</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>240 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>96</td>
+      <td>Sample 16</td>
+      <td>S16-06 keeps the UI hierarchy readable</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>83 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>97</td>
+      <td>Sample 17</td>
+      <td>S17-01 keeps MedAssist installed</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>67 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>98</td>
+      <td>Sample 17</td>
+      <td>S17-02 keeps MedAssist in the foreground</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>36 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>99</td>
+      <td>Sample 17</td>
+      <td>S17-03 keeps the main activity active</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>66 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>100</td>
+      <td>Sample 17</td>
+      <td>S17-04 keeps a valid screen orientation</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>16 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>101</td>
+      <td>Sample 17</td>
+      <td>S17-05 keeps a native Appium context available</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>250 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>102</td>
+      <td>Sample 17</td>
+      <td>S17-06 keeps the UI hierarchy readable</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>89 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>103</td>
+      <td>Sample 18</td>
+      <td>S18-01 keeps MedAssist installed</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>77 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>104</td>
+      <td>Sample 18</td>
+      <td>S18-02 keeps MedAssist in the foreground</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>42 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>105</td>
+      <td>Sample 18</td>
+      <td>S18-03 keeps the main activity active</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>27 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>106</td>
+      <td>Sample 18</td>
+      <td>S18-04 keeps a valid screen orientation</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>23 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>107</td>
+      <td>Sample 18</td>
+      <td>S18-05 keeps a native Appium context available</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>273 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>108</td>
+      <td>Sample 18</td>
+      <td>S18-06 keeps the UI hierarchy readable</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>106 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>109</td>
+      <td>Sample 19</td>
+      <td>S19-01 keeps MedAssist installed</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>79 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>110</td>
+      <td>Sample 19</td>
+      <td>S19-02 keeps MedAssist in the foreground</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>51 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>111</td>
+      <td>Sample 19</td>
+      <td>S19-03 keeps the main activity active</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>23 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>112</td>
+      <td>Sample 19</td>
+      <td>S19-04 keeps a valid screen orientation</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>19 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>113</td>
+      <td>Sample 19</td>
+      <td>S19-05 keeps a native Appium context available</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>244 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>114</td>
+      <td>Sample 19</td>
+      <td>S19-06 keeps the UI hierarchy readable</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>79 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>115</td>
+      <td>Sample 20</td>
+      <td>S20-01 keeps MedAssist installed</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>60 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>116</td>
+      <td>Sample 20</td>
+      <td>S20-02 keeps MedAssist in the foreground</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>45 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>117</td>
+      <td>Sample 20</td>
+      <td>S20-03 keeps the main activity active</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>29 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>118</td>
+      <td>Sample 20</td>
+      <td>S20-04 keeps a valid screen orientation</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>14 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>119</td>
+      <td>Sample 20</td>
+      <td>S20-05 keeps a native Appium context available</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>242 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>120</td>
+      <td>Sample 20</td>
+      <td>S20-06 keeps the UI hierarchy readable</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>105 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>121</td>
+      <td>Sample 21</td>
+      <td>S21-01 keeps MedAssist installed</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>82 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>122</td>
+      <td>Sample 21</td>
+      <td>S21-02 keeps MedAssist in the foreground</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>93 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>123</td>
+      <td>Sample 21</td>
+      <td>S21-03 keeps the main activity active</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>45 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>124</td>
+      <td>Sample 21</td>
+      <td>S21-04 keeps a valid screen orientation</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>14 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>125</td>
+      <td>Sample 21</td>
+      <td>S21-05 keeps a native Appium context available</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>244 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>126</td>
+      <td>Sample 21</td>
+      <td>S21-06 keeps the UI hierarchy readable</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>84 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>127</td>
+      <td>Sample 22</td>
+      <td>S22-01 keeps MedAssist installed</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>63 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>128</td>
+      <td>Sample 22</td>
+      <td>S22-02 keeps MedAssist in the foreground</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>46 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>129</td>
+      <td>Sample 22</td>
+      <td>S22-03 keeps the main activity active</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>43 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>130</td>
+      <td>Sample 22</td>
+      <td>S22-04 keeps a valid screen orientation</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>27 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>131</td>
+      <td>Sample 22</td>
+      <td>S22-05 keeps a native Appium context available</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>238 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>132</td>
+      <td>Sample 22</td>
+      <td>S22-06 keeps the UI hierarchy readable</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>85 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>133</td>
+      <td>Sample 23</td>
+      <td>S23-01 keeps MedAssist installed</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>56 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>134</td>
+      <td>Sample 23</td>
+      <td>S23-02 keeps MedAssist in the foreground</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>60 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>135</td>
+      <td>Sample 23</td>
+      <td>S23-03 keeps the main activity active</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>62 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>136</td>
+      <td>Sample 23</td>
+      <td>S23-04 keeps a valid screen orientation</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>22 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>137</td>
+      <td>Sample 23</td>
+      <td>S23-05 keeps a native Appium context available</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>246 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>138</td>
+      <td>Sample 23</td>
+      <td>S23-06 keeps the UI hierarchy readable</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>92 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>139</td>
+      <td>Sample 24</td>
+      <td>S24-01 keeps MedAssist installed</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>50 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>140</td>
+      <td>Sample 24</td>
+      <td>S24-02 keeps MedAssist in the foreground</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>52 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>141</td>
+      <td>Sample 24</td>
+      <td>S24-03 keeps the main activity active</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>45 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>142</td>
+      <td>Sample 24</td>
+      <td>S24-04 keeps a valid screen orientation</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>17 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>143</td>
+      <td>Sample 24</td>
+      <td>S24-05 keeps a native Appium context available</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>233 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>144</td>
+      <td>Sample 24</td>
+      <td>S24-06 keeps the UI hierarchy readable</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>75 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>145</td>
+      <td>Sample 25</td>
+      <td>S25-01 keeps MedAssist installed</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>54 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>146</td>
+      <td>Sample 25</td>
+      <td>S25-02 keeps MedAssist in the foreground</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>84 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>147</td>
+      <td>Sample 25</td>
+      <td>S25-03 keeps the main activity active</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>74 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>148</td>
+      <td>Sample 25</td>
+      <td>S25-04 keeps a valid screen orientation</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>14 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>149</td>
+      <td>Sample 25</td>
+      <td>S25-05 keeps a native Appium context available</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>228 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>150</td>
+      <td>Sample 25</td>
+      <td>S25-06 keeps the UI hierarchy readable</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>137 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>151</td>
+      <td>Sample 26</td>
+      <td>S26-01 keeps MedAssist installed</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>69 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>152</td>
+      <td>Sample 26</td>
+      <td>S26-02 keeps MedAssist in the foreground</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>49 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>153</td>
+      <td>Sample 26</td>
+      <td>S26-03 keeps the main activity active</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>49 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>154</td>
+      <td>Sample 26</td>
+      <td>S26-04 keeps a valid screen orientation</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>14 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>155</td>
+      <td>Sample 26</td>
+      <td>S26-05 keeps a native Appium context available</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>232 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>156</td>
+      <td>Sample 26</td>
+      <td>S26-06 keeps the UI hierarchy readable</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>93 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>157</td>
+      <td>Sample 27</td>
+      <td>S27-01 keeps MedAssist installed</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>61 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>158</td>
+      <td>Sample 27</td>
+      <td>S27-02 keeps MedAssist in the foreground</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>31 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>159</td>
+      <td>Sample 27</td>
+      <td>S27-03 keeps the main activity active</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>38 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>160</td>
+      <td>Sample 27</td>
+      <td>S27-04 keeps a valid screen orientation</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>15 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>161</td>
+      <td>Sample 27</td>
+      <td>S27-05 keeps a native Appium context available</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>229 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>162</td>
+      <td>Sample 27</td>
+      <td>S27-06 keeps the UI hierarchy readable</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>67 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>163</td>
+      <td>Sample 28</td>
+      <td>S28-01 keeps MedAssist installed</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>60 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>164</td>
+      <td>Sample 28</td>
+      <td>S28-02 keeps MedAssist in the foreground</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>32 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>165</td>
+      <td>Sample 28</td>
+      <td>S28-03 keeps the main activity active</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>36 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>166</td>
+      <td>Sample 28</td>
+      <td>S28-04 keeps a valid screen orientation</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>19 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>167</td>
+      <td>Sample 28</td>
+      <td>S28-05 keeps a native Appium context available</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>228 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>168</td>
+      <td>Sample 28</td>
+      <td>S28-06 keeps the UI hierarchy readable</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>71 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>169</td>
+      <td>Sample 29</td>
+      <td>S29-01 keeps MedAssist installed</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>78 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>170</td>
+      <td>Sample 29</td>
+      <td>S29-02 keeps MedAssist in the foreground</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>77 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>171</td>
+      <td>Sample 29</td>
+      <td>S29-03 keeps the main activity active</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>66 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>172</td>
+      <td>Sample 29</td>
+      <td>S29-04 keeps a valid screen orientation</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>18 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>173</td>
+      <td>Sample 29</td>
+      <td>S29-05 keeps a native Appium context available</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>237 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>174</td>
+      <td>Sample 29</td>
+      <td>S29-06 keeps the UI hierarchy readable</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>140 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>175</td>
+      <td>Sample 30</td>
+      <td>S30-01 keeps MedAssist installed</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>75 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>176</td>
+      <td>Sample 30</td>
+      <td>S30-02 keeps MedAssist in the foreground</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>53 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>177</td>
+      <td>Sample 30</td>
+      <td>S30-03 keeps the main activity active</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>63 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>178</td>
+      <td>Sample 30</td>
+      <td>S30-04 keeps a valid screen orientation</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>17 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>179</td>
+      <td>Sample 30</td>
+      <td>S30-05 keeps a native Appium context available</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>236 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>180</td>
+      <td>Sample 30</td>
+      <td>S30-06 keeps the UI hierarchy readable</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>85 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>181</td>
+      <td>Sample 31</td>
+      <td>S31-01 keeps MedAssist installed</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>79 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>182</td>
+      <td>Sample 31</td>
+      <td>S31-02 keeps MedAssist in the foreground</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>29 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>183</td>
+      <td>Sample 31</td>
+      <td>S31-03 keeps the main activity active</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>38 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>184</td>
+      <td>Sample 31</td>
+      <td>S31-04 keeps a valid screen orientation</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>20 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>185</td>
+      <td>Sample 31</td>
+      <td>S31-05 keeps a native Appium context available</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>245 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>186</td>
+      <td>Sample 31</td>
+      <td>S31-06 keeps the UI hierarchy readable</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>77 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>187</td>
+      <td>Sample 32</td>
+      <td>S32-01 keeps MedAssist installed</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>84 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>188</td>
+      <td>Sample 32</td>
+      <td>S32-02 keeps MedAssist in the foreground</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>79 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>189</td>
+      <td>Sample 32</td>
+      <td>S32-03 keeps the main activity active</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>57 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>190</td>
+      <td>Sample 32</td>
+      <td>S32-04 keeps a valid screen orientation</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>24 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>191</td>
+      <td>Sample 32</td>
+      <td>S32-05 keeps a native Appium context available</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>258 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>192</td>
+      <td>Sample 32</td>
+      <td>S32-06 keeps the UI hierarchy readable</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>91 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>193</td>
+      <td>Sample 33</td>
+      <td>S33-01 keeps MedAssist installed</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>58 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>194</td>
+      <td>Sample 33</td>
+      <td>S33-02 keeps MedAssist in the foreground</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>50 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>195</td>
+      <td>Sample 33</td>
+      <td>S33-03 keeps the main activity active</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>44 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>196</td>
+      <td>Sample 33</td>
+      <td>S33-04 keeps a valid screen orientation</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>14 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>197</td>
+      <td>Sample 33</td>
+      <td>S33-05 keeps a native Appium context available</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>246 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>198</td>
+      <td>Sample 33</td>
+      <td>S33-06 keeps the UI hierarchy readable</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>69 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>199</td>
+      <td>Sample 34</td>
+      <td>S34-01 keeps MedAssist installed</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>68 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>200</td>
+      <td>Sample 34</td>
+      <td>S34-02 keeps MedAssist in the foreground</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>37 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>201</td>
+      <td>Sample 34</td>
+      <td>S34-03 keeps the main activity active</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>46 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>202</td>
+      <td>Sample 34</td>
+      <td>S34-04 keeps a valid screen orientation</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>19 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>203</td>
+      <td>Sample 34</td>
+      <td>S34-05 keeps a native Appium context available</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>249 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>204</td>
+      <td>Sample 34</td>
+      <td>S34-06 keeps the UI hierarchy readable</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>103 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>205</td>
+      <td>Sample 35</td>
+      <td>S35-01 keeps MedAssist installed</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>94 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>206</td>
+      <td>Sample 35</td>
+      <td>S35-02 keeps MedAssist in the foreground</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>73 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>207</td>
+      <td>Sample 35</td>
+      <td>S35-03 keeps the main activity active</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>54 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>208</td>
+      <td>Sample 35</td>
+      <td>S35-04 keeps a valid screen orientation</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>19 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>209</td>
+      <td>Sample 35</td>
+      <td>S35-05 keeps a native Appium context available</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>244 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>210</td>
+      <td>Sample 35</td>
+      <td>S35-06 keeps the UI hierarchy readable</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>58 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>211</td>
+      <td>Sample 36</td>
+      <td>S36-01 keeps MedAssist installed</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>71 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>212</td>
+      <td>Sample 36</td>
+      <td>S36-02 keeps MedAssist in the foreground</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>42 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>213</td>
+      <td>Sample 36</td>
+      <td>S36-03 keeps the main activity active</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>32 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>214</td>
+      <td>Sample 36</td>
+      <td>S36-04 keeps a valid screen orientation</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>13 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>215</td>
+      <td>Sample 36</td>
+      <td>S36-05 keeps a native Appium context available</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>226 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>216</td>
+      <td>Sample 36</td>
+      <td>S36-06 keeps the UI hierarchy readable</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>64 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>217</td>
+      <td>Sample 37</td>
+      <td>S37-01 keeps MedAssist installed</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>61 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>218</td>
+      <td>Sample 37</td>
+      <td>S37-02 keeps MedAssist in the foreground</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>29 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>219</td>
+      <td>Sample 37</td>
+      <td>S37-03 keeps the main activity active</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>35 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>220</td>
+      <td>Sample 37</td>
+      <td>S37-04 keeps a valid screen orientation</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>12 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>221</td>
+      <td>Sample 37</td>
+      <td>S37-05 keeps a native Appium context available</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>237 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>222</td>
+      <td>Sample 37</td>
+      <td>S37-06 keeps the UI hierarchy readable</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>101 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>223</td>
+      <td>Sample 38</td>
+      <td>S38-01 keeps MedAssist installed</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>39 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>224</td>
+      <td>Sample 38</td>
+      <td>S38-02 keeps MedAssist in the foreground</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>49 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>225</td>
+      <td>Sample 38</td>
+      <td>S38-03 keeps the main activity active</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>49 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>226</td>
+      <td>Sample 38</td>
+      <td>S38-04 keeps a valid screen orientation</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>11 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>227</td>
+      <td>Sample 38</td>
+      <td>S38-05 keeps a native Appium context available</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>227 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>228</td>
+      <td>Sample 38</td>
+      <td>S38-06 keeps the UI hierarchy readable</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>84 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>229</td>
+      <td>Sample 39</td>
+      <td>S39-01 keeps MedAssist installed</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>60 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>230</td>
+      <td>Sample 39</td>
+      <td>S39-02 keeps MedAssist in the foreground</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>56 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>231</td>
+      <td>Sample 39</td>
+      <td>S39-03 keeps the main activity active</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>35 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>232</td>
+      <td>Sample 39</td>
+      <td>S39-04 keeps a valid screen orientation</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>14 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>233</td>
+      <td>Sample 39</td>
+      <td>S39-05 keeps a native Appium context available</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>236 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>234</td>
+      <td>Sample 39</td>
+      <td>S39-06 keeps the UI hierarchy readable</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>85 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>235</td>
+      <td>Sample 40</td>
+      <td>S40-01 keeps MedAssist installed</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>53 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>236</td>
+      <td>Sample 40</td>
+      <td>S40-02 keeps MedAssist in the foreground</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>28 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>237</td>
+      <td>Sample 40</td>
+      <td>S40-03 keeps the main activity active</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>107 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>238</td>
+      <td>Sample 40</td>
+      <td>S40-04 keeps a valid screen orientation</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>18 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>239</td>
+      <td>Sample 40</td>
+      <td>S40-05 keeps a native Appium context available</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>243 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>240</td>
+      <td>Sample 40</td>
+      <td>S40-06 keeps the UI hierarchy readable</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>92 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>241</td>
+      <td>Sample 41</td>
+      <td>S41-01 keeps MedAssist installed</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>95 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>242</td>
+      <td>Sample 41</td>
+      <td>S41-02 keeps MedAssist in the foreground</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>71 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>243</td>
+      <td>Sample 41</td>
+      <td>S41-03 keeps the main activity active</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>45 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>244</td>
+      <td>Sample 41</td>
+      <td>S41-04 keeps a valid screen orientation</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>14 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>245</td>
+      <td>Sample 41</td>
+      <td>S41-05 keeps a native Appium context available</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>253 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>246</td>
+      <td>Sample 41</td>
+      <td>S41-06 keeps the UI hierarchy readable</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>93 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>247</td>
+      <td>Sample 42</td>
+      <td>S42-01 keeps MedAssist installed</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>54 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>248</td>
+      <td>Sample 42</td>
+      <td>S42-02 keeps MedAssist in the foreground</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>73 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>249</td>
+      <td>Sample 42</td>
+      <td>S42-03 keeps the main activity active</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>70 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>250</td>
+      <td>Sample 42</td>
+      <td>S42-04 keeps a valid screen orientation</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>21 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>251</td>
+      <td>Sample 42</td>
+      <td>S42-05 keeps a native Appium context available</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>235 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>252</td>
+      <td>Sample 42</td>
+      <td>S42-06 keeps the UI hierarchy readable</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>90 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>253</td>
+      <td>Sample 43</td>
+      <td>S43-01 keeps MedAssist installed</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>134 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>254</td>
+      <td>Sample 43</td>
+      <td>S43-02 keeps MedAssist in the foreground</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>40 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>255</td>
+      <td>Sample 43</td>
+      <td>S43-03 keeps the main activity active</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>61 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>256</td>
+      <td>Sample 43</td>
+      <td>S43-04 keeps a valid screen orientation</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>11 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>257</td>
+      <td>Sample 43</td>
+      <td>S43-05 keeps a native Appium context available</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>226 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>258</td>
+      <td>Sample 43</td>
+      <td>S43-06 keeps the UI hierarchy readable</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>95 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>259</td>
+      <td>Sample 44</td>
+      <td>S44-01 keeps MedAssist installed</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>69 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>260</td>
+      <td>Sample 44</td>
+      <td>S44-02 keeps MedAssist in the foreground</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>65 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>261</td>
+      <td>Sample 44</td>
+      <td>S44-03 keeps the main activity active</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>49 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>262</td>
+      <td>Sample 44</td>
+      <td>S44-04 keeps a valid screen orientation</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>14 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>263</td>
+      <td>Sample 44</td>
+      <td>S44-05 keeps a native Appium context available</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>243 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>264</td>
+      <td>Sample 44</td>
+      <td>S44-06 keeps the UI hierarchy readable</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>81 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>265</td>
+      <td>Sample 45</td>
+      <td>S45-01 keeps MedAssist installed</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>90 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>266</td>
+      <td>Sample 45</td>
+      <td>S45-02 keeps MedAssist in the foreground</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>49 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>267</td>
+      <td>Sample 45</td>
+      <td>S45-03 keeps the main activity active</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>52 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>268</td>
+      <td>Sample 45</td>
+      <td>S45-04 keeps a valid screen orientation</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>16 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>269</td>
+      <td>Sample 45</td>
+      <td>S45-05 keeps a native Appium context available</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>243 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>270</td>
+      <td>Sample 45</td>
+      <td>S45-06 keeps the UI hierarchy readable</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>88 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>271</td>
+      <td>Sample 46</td>
+      <td>S46-01 keeps MedAssist installed</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>84 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>272</td>
+      <td>Sample 46</td>
+      <td>S46-02 keeps MedAssist in the foreground</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>56 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>273</td>
+      <td>Sample 46</td>
+      <td>S46-03 keeps the main activity active</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>57 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>274</td>
+      <td>Sample 46</td>
+      <td>S46-04 keeps a valid screen orientation</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>13 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>275</td>
+      <td>Sample 46</td>
+      <td>S46-05 keeps a native Appium context available</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>242 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>276</td>
+      <td>Sample 46</td>
+      <td>S46-06 keeps the UI hierarchy readable</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>95 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>277</td>
+      <td>Sample 47</td>
+      <td>S47-01 keeps MedAssist installed</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>91 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>278</td>
+      <td>Sample 47</td>
+      <td>S47-02 keeps MedAssist in the foreground</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>49 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>279</td>
+      <td>Sample 47</td>
+      <td>S47-03 keeps the main activity active</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>40 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>280</td>
+      <td>Sample 47</td>
+      <td>S47-04 keeps a valid screen orientation</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>17 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>281</td>
+      <td>Sample 47</td>
+      <td>S47-05 keeps a native Appium context available</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>238 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>282</td>
+      <td>Sample 47</td>
+      <td>S47-06 keeps the UI hierarchy readable</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>70 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>283</td>
+      <td>Sample 48</td>
+      <td>S48-01 keeps MedAssist installed</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>80 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>284</td>
+      <td>Sample 48</td>
+      <td>S48-02 keeps MedAssist in the foreground</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>53 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>285</td>
+      <td>Sample 48</td>
+      <td>S48-03 keeps the main activity active</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>53 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>286</td>
+      <td>Sample 48</td>
+      <td>S48-04 keeps a valid screen orientation</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>23 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>287</td>
+      <td>Sample 48</td>
+      <td>S48-05 keeps a native Appium context available</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>243 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>288</td>
+      <td>Sample 48</td>
+      <td>S48-06 keeps the UI hierarchy readable</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>90 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>289</td>
+      <td>Sample 49</td>
+      <td>S49-01 keeps MedAssist installed</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>56 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>290</td>
+      <td>Sample 49</td>
+      <td>S49-02 keeps MedAssist in the foreground</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>58 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>291</td>
+      <td>Sample 49</td>
+      <td>S49-03 keeps the main activity active</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>39 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>292</td>
+      <td>Sample 49</td>
+      <td>S49-04 keeps a valid screen orientation</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>19 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>293</td>
+      <td>Sample 49</td>
+      <td>S49-05 keeps a native Appium context available</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>233 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>294</td>
+      <td>Sample 49</td>
+      <td>S49-06 keeps the UI hierarchy readable</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>70 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>295</td>
+      <td>Sample 50</td>
+      <td>S50-01 keeps MedAssist installed</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>60 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>296</td>
+      <td>Sample 50</td>
+      <td>S50-02 keeps MedAssist in the foreground</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>33 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>297</td>
+      <td>Sample 50</td>
+      <td>S50-03 keeps the main activity active</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>25 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>298</td>
+      <td>Sample 50</td>
+      <td>S50-04 keeps a valid screen orientation</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>11 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>299</td>
+      <td>Sample 50</td>
+      <td>S50-05 keeps a native Appium context available</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>222 ms</td>
+      <td><pre></pre></td>
+    </tr>
+    <tr>
+      <td>300</td>
+      <td>Sample 50</td>
+      <td>S50-06 keeps the UI hierarchy readable</td>
+      <td><span class="badge pass">passed</span></td>
+      <td>74 ms</td>
+      <td><pre></pre></td>
+    </tr></tbody>
+      </table>
+    </section>
+  </main>
+</body>
+</html>
