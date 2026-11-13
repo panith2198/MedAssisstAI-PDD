@@ -24,7 +24,8 @@ adb wait-for-device
 adb install -r "${APK_PATH}"
 
 "${APPIUM_BIN}" driver list --installed > /tmp/appium-drivers.txt
-if ! tr -d '\033' < /tmp/appium-drivers.txt | grep -q uiautomator2; then
+tr -d '\033' < /tmp/appium-drivers.txt > /tmp/appium-drivers-normalized.txt
+if ! grep -q uiautomator2 /tmp/appium-drivers-normalized.txt; then
   "${APPIUM_BIN}" driver install uiautomator2
 fi
 "${APPIUM_BIN}" --log-level warn > /tmp/appium.log 2>&1 &
