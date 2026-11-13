@@ -4,6 +4,7 @@ import androidx.room.Dao
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
+import androidx.room.Transaction
 import com.medassist.ai.data.local.db.entity.ConversationEntity
 
 @Dao
@@ -28,4 +29,10 @@ interface ConversationDao {
 
     @Query("SELECT * FROM conversations ORDER BY updatedAt DESC")
     fun getAllConversationsFlow(): kotlinx.coroutines.flow.Flow<List<ConversationEntity>>
+
+    @Transaction
+    suspend fun replaceAll(conversations: List<ConversationEntity>) {
+        clearAll()
+        if (conversations.isNotEmpty()) insertConversations(conversations)
+    }
 }

@@ -6,6 +6,11 @@ plugins {
     alias(libs.plugins.kotlin.serialization)
 }
 
+val medAssistApiBaseUrl = providers.gradleProperty("MEDASSIST_API_BASE_URL")
+    .orElse("https://medassisstai-api.welcos.in")
+    .get()
+    .trimEnd('/') + "/"
+
 android {
     namespace = "com.medassist.ai"
     compileSdk = 36
@@ -18,6 +23,7 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        buildConfigField("String", "BASE_URL", "\"$medAssistApiBaseUrl\"")
     }
 
     buildTypes {
@@ -27,10 +33,6 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
-            buildConfigField("String", "BASE_URL", "\"https://api.medassist.ai/\"")
-        }
-        debug {
-            buildConfigField("String", "BASE_URL", "\"http://192.168.31.46:8000/\"")
         }
     }
     compileOptions {

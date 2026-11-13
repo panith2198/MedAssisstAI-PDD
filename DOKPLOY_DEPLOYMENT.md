@@ -68,7 +68,7 @@ LOCAL_MODEL_PATH=
 MAX_FILE_SIZE_BYTES=10485760
 CHROMA_PERSIST_DIRECTORY=/app/chroma_db
 UPLOAD_DIR=/app/uploads
-CORS_ORIGINS=["https://medassisstai-api.welcos.in"]
+CORS_ORIGINS=["https://panith2198.github.io","https://medassisstai-api.welcos.in","http://localhost:5173","http://127.0.0.1:5173"]
 ```
 
 Optional SMTP values can be left empty unless password reset or email verification should send real email.
@@ -114,22 +114,18 @@ https://medassisstai-api.welcos.in/docs
 
 ## 6. Frontend / Android API URLs
 
+Both clients should use the same backend. The web app defaults to the Dokploy API URL below; Android uses the same URL for debug and release builds. Override Android locally with `-PMEDASSIST_API_BASE_URL=http://10.0.2.2:8000` when testing against a backend running on the host machine.
+
 For the web app, set:
 
 ```text
 VITE_API_URL=https://medassisstai-api.welcos.in/api/v1
 ```
 
-For Android release builds, the current value already points to:
+For Android local builds, override the shared endpoint with:
 
 ```text
-https://api.medassist.ai/
-```
-
-Update `frontend/app/build.gradle.kts` if the Android app should use the Dokploy domain:
-
-```text
-https://medassisstai-api.welcos.in/
+./gradlew assembleDebug -PMEDASSIST_API_BASE_URL=http://10.0.2.2:8000
 ```
 
 ## 7. Production Notes

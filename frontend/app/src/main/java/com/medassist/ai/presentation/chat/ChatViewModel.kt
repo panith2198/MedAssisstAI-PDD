@@ -149,24 +149,46 @@ class ChatViewModel @Inject constructor(
                 val currentConvId = _uiState.value.conversationId
                 when (event.option) {
                     "Clear History" -> {
-                        if (!currentConvId.isNullOrEmpty() && currentConvId != "new") {
+                        if (currentConvId.isNullOrEmpty() || currentConvId == "new") {
+                            allMessages = emptyList()
+                            _uiState.update { it.copy(messages = emptyList()) }
+                            _effects.trySend(ChatEffect.ShowSnackbar("History cleared."))
+                        } else {
                             viewModelScope.launch {
                                 chatRepository.clearConversationMessages(currentConvId)
+                                    .onSuccess {
+                                        allMessages = emptyList()
+                                        _uiState.update { it.copy(messages = emptyList()) }
+                                        _effects.trySend(ChatEffect.ShowSnackbar("History cleared across your devices."))
+                                    }
+                                    .onFailure { error ->
+                                        _effects.trySend(
+                                            ChatEffect.ShowSnackbar("Failed to clear history: ${error.localizedMessage}")
+                                        )
+                                    }
                             }
                         }
-                        allMessages = emptyList()
-                        _uiState.update { it.copy(messages = emptyList()) }
-                        _effects.trySend(ChatEffect.ShowSnackbar("History cleared successfully."))
                     }
                     "Delete Conversation" -> {
-                        if (!currentConvId.isNullOrEmpty() && currentConvId != "new") {
+                        if (currentConvId.isNullOrEmpty() || currentConvId == "new") {
+                            allMessages = emptyList()
+                            _uiState.update { it.copy(messages = emptyList(), conversationId = null) }
+                            _effects.trySend(ChatEffect.ShowSnackbar("Conversation discarded."))
+                        } else {
                             viewModelScope.launch {
                                 chatRepository.deleteConversation(currentConvId)
+                                    .onSuccess {
+                                        allMessages = emptyList()
+                                        _uiState.update { it.copy(messages = emptyList(), conversationId = null) }
+                                        _effects.trySend(ChatEffect.ShowSnackbar("Conversation deleted across your devices."))
+                                    }
+                                    .onFailure { error ->
+                                        _effects.trySend(
+                                            ChatEffect.ShowSnackbar("Failed to delete conversation: ${error.localizedMessage}")
+                                        )
+                                    }
                             }
                         }
-                        allMessages = emptyList()
-                        _uiState.update { it.copy(messages = emptyList(), conversationId = null) }
-                        _effects.trySend(ChatEffect.ShowSnackbar("Conversation deleted successfully."))
                     }
                 }
             }

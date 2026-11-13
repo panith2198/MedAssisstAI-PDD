@@ -2,6 +2,7 @@ package com.medassist.ai.data.remote.api
 
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.SerialName
+import kotlinx.serialization.json.JsonObject
 import com.medassist.ai.data.remote.dto.common.ApiResponseDto
 import com.medassist.ai.data.remote.dto.labreport.LabReportStatusDto
 import com.medassist.ai.data.remote.dto.labreport.LabReportUploadResponseDto
@@ -55,5 +56,5 @@ interface LabReportApiService {
     @DELETE("api/v1/lab-reports/{report_id}")
     suspend fun deleteReport(
         @Path("report_id") reportId: String
-    ): Response<ApiResponseDto<Unit>>
+    ): Response<ApiResponseDto<JsonObject>>
 }

@@ -4,6 +4,7 @@ import androidx.room.Dao
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
+import androidx.room.Transaction
 import com.medassist.ai.data.local.db.entity.SymptomCheckEntity
 
 @Dao
@@ -44,4 +45,10 @@ interface SymptomCheckDao {
 
     @Query("DELETE FROM symptom_checks")
     suspend fun clearAll()
+
+    @Transaction
+    suspend fun replaceAll(checks: List<SymptomCheckEntity>) {
+        clearAll()
+        if (checks.isNotEmpty()) insertChecks(checks)
+    }
 }

@@ -1,4 +1,4 @@
-export const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000/api/v1';
+export const API_BASE_URL = import.meta.env.VITE_API_URL || 'https://medassisstai-api.welcos.in/api/v1';
 
 export const LANGUAGES = [
   { code: 'auto', name: 'Auto-detect' },

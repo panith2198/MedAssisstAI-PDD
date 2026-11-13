@@ -348,7 +348,7 @@ class ChatService:
         query = select(Conversation).where(
             Conversation.user_id == user_id,
             Conversation.is_archived == False
-        ).order_by(Conversation.created_at.desc())
+        ).order_by(Conversation.updated_at.desc())
         
         result = await db.execute(query)
         conversations = result.scalars().all()
@@ -360,7 +360,8 @@ class ChatService:
                 context_type=c.context_type,
                 reference_id=c.reference_id,
                 message_count=c.message_count or 0,
-                created_at=c.created_at
+                created_at=c.created_at,
+                updated_at=c.updated_at
             )
             for c in conversations
         ]
@@ -535,4 +536,3 @@ class ChatService:
         
         conversation.message_count = 0
         await db.commit()
-

@@ -206,11 +206,32 @@ class ChatRepositoryImpl @Inject constructor(
         }
     }
 
+    @Suppress("UNUSED_PARAMETER")
     override suspend fun getConversations(page: Int, pageSize: Int): Result<List<Conversation>> {
         return try {
-            // Since there is no list API for conversations on backend, we return local cache list
-            val cached = localDao.getAllConversations().map { it.toDomain() }
-            Result.success(cached)
+            val response = apiService.getConversations()
+            if (!response.isSuccessful) {
+                return Result.failure(Exception("Failed to get conversations with status code ${response.code()}"))
+            }
+            val body = response.body() ?: return Result.failure(Exception("Empty response body from conversations API"))
+            if (!body.success) {
+                return Result.failure(Exception(body.message))
+            }
+            val data = body.data ?: return Result.failure(Exception("No conversations returned"))
+            val conversations = data.conversations.map { item ->
+                Conversation(
+                    conversationId = item.conversationId,
+                    contextType = item.contextType,
+                    referenceId = item.referenceId?.toString(),
+                    title = item.title,
+                    messageCount = item.messageCount,
+                    isArchived = false,
+                    createdAt = item.createdAt,
+                    updatedAt = item.updatedAt
+                )
+            }
+            localDao.replaceAll(conversations.map { it.toEntity() })
+            Result.success(conversations)
         } catch (e: Exception) {
             Result.failure(e)
         }
@@ -218,12 +239,16 @@ class ChatRepositoryImpl @Inject constructor(
 
     override suspend fun deleteConversation(conversationId: String): Result<Unit> {
         return try {
-            localDao.deleteConversationById(conversationId)
-            try {
-                apiService.deleteConversation(conversationId)
-            } catch (e: Exception) {
-                // Ignore network errors to ensure smooth offline behavior
+            val response = apiService.deleteConversation(conversationId)
+            if (!response.isSuccessful) {
+                return Result.failure(Exception("Failed to delete conversation with status code ${response.code()}"))
             }
+            val body = response.body()
+                ?: return Result.failure(Exception("Empty response body from delete conversation API"))
+            if (!body.success) {
+                return Result.failure(Exception(body.message))
+            }
+            localDao.deleteConversationById(conversationId)
             Result.success(Unit)
         } catch (e: Exception) {
             Result.failure(e)
@@ -232,6 +257,15 @@ class ChatRepositoryImpl @Inject constructor(
 
     override suspend fun clearConversationMessages(conversationId: String): Result<Unit> {
         return try {
+            val response = apiService.clearConversationMessages(conversationId)
+            if (!response.isSuccessful) {
+                return Result.failure(Exception("Failed to clear conversation with status code ${response.code()}"))
+            }
+            val body = response.body()
+                ?: return Result.failure(Exception("Empty response body from clear conversation API"))
+            if (!body.success) {
+                return Result.failure(Exception(body.message))
+            }
             val cached = localDao.getConversationById(conversationId)
             if (cached != null) {
                 localDao.insertConversation(
@@ -240,11 +274,6 @@ class ChatRepositoryImpl @Inject constructor(
                         updatedAt = System.currentTimeMillis().toString()
                     )
                 )
-            }
-            try {
-                apiService.clearConversationMessages(conversationId)
-            } catch (e: Exception) {
-                // Ignore network errors to ensure smooth offline behavior
             }
             Result.success(Unit)
         } catch (e: Exception) {

@@ -62,7 +62,7 @@ services:
       SMTP_USER: ${SMTP_USER:-}
       SMTP_PASSWORD: ${SMTP_PASSWORD:-}
       SMTP_FROM: ${SMTP_FROM:-}
-      CORS_ORIGINS: '["https://medassisstai-api.welcos.in"]'
+      CORS_ORIGINS: '["https://panith2198.github.io","https://medassisstai-api.welcos.in","http://localhost:5173","http://127.0.0.1:5173"]'
     volumes:
       - medassist_chroma_data:/app/chroma_db
       - medassist_uploads:/app/uploads

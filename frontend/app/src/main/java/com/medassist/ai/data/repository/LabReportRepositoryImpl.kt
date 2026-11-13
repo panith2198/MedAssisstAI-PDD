@@ -17,6 +17,10 @@ import okhttp3.MediaType.Companion.toMediaTypeOrNull
 import okhttp3.MultipartBody
 import okhttp3.RequestBody.Companion.toRequestBody
 import retrofit2.Response
+import java.text.ParseException
+import java.text.SimpleDateFormat
+import java.util.Locale
+import java.util.TimeZone
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -94,8 +98,9 @@ class LabReportRepositoryImpl @Inject constructor(
             }
             val data = body.data ?: return Result.failure(Exception("No paginated list data returned"))
             
-            val domainReports = data.items.map { it.toDomain(System.currentTimeMillis()) }
-            // Cache items
+            val domainReports = data.items.map { item ->
+                item.toDomain(parseTimestamp(item.createdAt, System.currentTimeMillis()))
+            }
             localDao.insertReports(domainReports.map { it.toEntity() })
             Result.success(domainReports)
         } catch (e: Exception) {
@@ -105,6 +110,40 @@ class LabReportRepositoryImpl @Inject constructor(
             } else {
                 Result.failure(e)
             }
+        }
+    }
+
+    override suspend fun refreshReports(pageSize: Int): Result<List<LabReport>> {
+        return try {
+            if (pageSize < 1) {
+                return Result.failure(IllegalArgumentException("pageSize must be greater than zero"))
+            }
+            val reports = mutableListOf<LabReport>()
+            var page = 1
+            var total = Int.MAX_VALUE
+            while (reports.size < total) {
+                val response = apiService.listReports(page, pageSize)
+                if (!response.isSuccessful) {
+                    return Result.failure(Exception("Failed to list reports with code ${response.code()}"))
+                }
+                val body = response.body()
+                    ?: return Result.failure(Exception("Empty response body from list API"))
+                if (!body.success) {
+                    return Result.failure(Exception(body.message))
+                }
+                val data = body.data ?: return Result.failure(Exception("No paginated list data returned"))
+                total = data.total
+                val pageReports = data.items.map { item ->
+                    item.toDomain(parseTimestamp(item.createdAt, System.currentTimeMillis()))
+                }
+                reports.addAll(pageReports)
+                if (pageReports.isEmpty()) break
+                page++
+            }
+            localDao.replaceAll(reports.map { it.toEntity() })
+            Result.success(reports)
+        } catch (e: Exception) {
+            Result.failure(e)
         }
     }
 
@@ -198,6 +237,17 @@ class LabReportRepositoryImpl @Inject constructor(
             anomalies = emptyList(),
             timestamp = timestamp
         )
+    }
+
+    private fun parseTimestamp(value: String, fallback: Long): Long {
+        return try {
+            SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", Locale.US).apply {
+                isLenient = false
+                timeZone = TimeZone.getTimeZone("UTC")
+            }.parse(value.take(19))?.time ?: fallback
+        } catch (_: ParseException) {
+            fallback
+        }
     }
 
     private fun BiomarkerDto.toDomain(): Biomarker {

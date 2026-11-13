@@ -80,7 +80,7 @@ npm install
 ```
 
 ### 2. Configure Environment Variables
-Create a `.env` or check local constants in `src/config/constants.js`. The client is configured to route api calls to `http://localhost:8000/api/v1` by default.
+The client uses the shared Dokploy API by default. To test against a local backend, set `VITE_API_URL=http://localhost:8000/api/v1` in `.env.local`.
 
 ### 3. Run Development Server
 Start the Vite development engine:

@@ -7,6 +7,7 @@ import kotlinx.serialization.SerialName
 data class SymptomAnalyzeResponseDto(
     @SerialName("check_id") val checkId: String,
     val text: String = "",
+    @SerialName("created_at") val createdAt: String? = null,
     val urgency: String,
     @SerialName("urgency_reason") val urgencyReason: String?,
     @SerialName("symptoms_identified") val symptomsIdentified: List<SymptomIdentifiedDto>,

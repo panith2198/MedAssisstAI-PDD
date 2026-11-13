@@ -13,6 +13,8 @@ interface LabReportRepository {
     suspend fun getReportStatus(reportId: String): Result<LabReport>
     
     suspend fun getReports(page: Int, pageSize: Int): Result<List<LabReport>>
+
+    suspend fun refreshReports(pageSize: Int): Result<List<LabReport>>
     
     suspend fun deleteReport(reportId: String): Result<Unit>
 
@@ -24,4 +26,3 @@ interface LabReportRepository {
 
     suspend fun restoreReport(report: LabReport): Result<Unit>
 }
-
