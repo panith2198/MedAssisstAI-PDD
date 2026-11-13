@@ -4,6 +4,7 @@ import androidx.room.Dao
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
+import androidx.room.Transaction
 import com.medassist.ai.data.local.db.entity.LabReportEntity
 
 @Dao
@@ -28,4 +29,10 @@ interface LabReportDao {
 
     @Query("SELECT * FROM lab_reports ORDER BY timestamp DESC")
     fun getAllReportsFlow(): kotlinx.coroutines.flow.Flow<List<LabReportEntity>>
+
+    @Transaction
+    suspend fun replaceAll(reports: List<LabReportEntity>) {
+        clearAll()
+        if (reports.isNotEmpty()) insertReports(reports)
+    }
 }

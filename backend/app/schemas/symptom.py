@@ -56,6 +56,7 @@ class SymptomCheckerAnalyzeRequest(BaseModel):
 class SymptomCheckerAnalyzeResponse(BaseModel):
     check_id: str
     text: str
+    created_at: Optional[datetime] = None
     urgency: str
     urgency_reason: Optional[str] = None
     symptoms_identified: List[SymptomCheckerIdentified]

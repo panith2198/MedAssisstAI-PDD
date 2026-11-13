@@ -58,6 +58,7 @@ def _map_to_new_response(check: SymptomCheck) -> SymptomCheckerAnalyzeResponse:
             return SymptomCheckerAnalyzeResponse(
                 check_id=check.uuid,
                 text=check.input_text,
+                created_at=check.created_at,
                 urgency=data.get("urgency", check.urgency_level),
                 urgency_reason=data.get("urgency_reason", "Evaluation recommended."),
                 symptoms_identified=[
@@ -108,6 +109,7 @@ def _map_to_new_response(check: SymptomCheck) -> SymptomCheckerAnalyzeResponse:
     return SymptomCheckerAnalyzeResponse(
         check_id=check.uuid,
         text=check.input_text,
+        created_at=check.created_at,
         urgency=check.urgency_level,
         urgency_reason="Based on general clinical rules.",
         symptoms_identified=symptoms_mapped,
@@ -456,6 +458,7 @@ class SymptomService:
         return SymptomCheckerAnalyzeResponse(
             check_id=symptom_check.uuid,
             text=symptom_check.input_text,
+            created_at=symptom_check.created_at,
             urgency=symptom_check.urgency_level,
             urgency_reason=structured_data.get("urgency_reason"),
             symptoms_identified=[
@@ -589,4 +592,3 @@ class SymptomService:
 
         await db.delete(record)
         await db.commit()
-

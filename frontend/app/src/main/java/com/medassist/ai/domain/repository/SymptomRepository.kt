@@ -13,5 +13,7 @@ interface SymptomRepository {
 
     fun getLocalHistory(): Flow<List<SymptomCheck>>
 
+    suspend fun refreshHistory(pageSize: Int): Result<List<SymptomCheck>>
+
     suspend fun deleteCheck(uuid: String): Resource<Unit>
 }

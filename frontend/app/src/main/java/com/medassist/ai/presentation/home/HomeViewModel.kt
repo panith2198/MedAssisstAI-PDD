@@ -152,14 +152,12 @@ class HomeViewModel @Inject constructor(
                 }
 
                 // Fetch recent symptoms
-                symptomRepository.getLocalHistory().first()
-                val freshSymptoms = symptomCheckDao.getAllChecks().map { it.toDomain() }
-                _symptomsFlow.value = freshSymptoms
+                symptomRepository.refreshHistory(pageSize = 100)
+                    .onSuccess { checks -> _symptomsFlow.value = checks }
 
                 // Fetch recent lab reports
-                labReportRepository.getReports(page = 1, pageSize = 20)
-                val freshLabs = labReportDao.getAllReports().map { it.toDomain() }
-                _labsFlow.value = freshLabs
+                labReportRepository.refreshReports(pageSize = 100)
+                    .onSuccess { reports -> _labsFlow.value = reports }
 
                 // Fetch recent chats
                 chatRepository.getConversations(page = 1, pageSize = 20)

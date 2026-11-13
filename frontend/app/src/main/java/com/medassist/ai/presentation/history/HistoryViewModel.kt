@@ -26,12 +26,13 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import java.text.ParseException
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 import java.util.Calendar
+import java.util.TimeZone
 import javax.inject.Inject
 
 data class HistoryUiState(
@@ -227,9 +228,16 @@ class HistoryViewModel @Inject constructor(
             }
             _error.value = null
             try {
-                symptomRepository.getLocalHistory().first()
-                labReportRepository.getReports(1, 100)
+                val refreshErrors = mutableListOf<String>()
+                symptomRepository.refreshHistory(100)
+                    .onFailure { refreshErrors.add("Symptoms: ${it.message ?: "request failed"}") }
+                labReportRepository.refreshReports(100)
+                    .onFailure { refreshErrors.add("Lab reports: ${it.message ?: "request failed"}") }
                 chatRepository.getConversations(1, 100)
+                    .onFailure { refreshErrors.add("Chats: ${it.message ?: "request failed"}") }
+                if (refreshErrors.isNotEmpty()) {
+                    _error.value = "Some history could not be refreshed. ${refreshErrors.joinToString("; ")}"
+                }
             } catch (e: Exception) {
                 _error.value = e.localizedMessage ?: "Failed to fetch history logs."
             } finally {
@@ -288,32 +296,72 @@ class HistoryViewModel @Inject constructor(
 
     private fun clearAllHistory(type: String) {
         viewModelScope.launch {
+            _isLoading.value = true
             try {
+                var total = 0
+                var failed = 0
                 when (type) {
                     "symptom" -> {
-                        symptomCheckDao.clearAll()
-                        _effects.send(HistoryEffect.ShowMessage("Symptom checker logs cleared successfully."))
+                        val refresh = symptomRepository.refreshHistory(100)
+                        if (refresh.isFailure) {
+                            _effects.send(HistoryEffect.ShowMessage("Could not load symptom history; nothing was cleared."))
+                            return@launch
+                        }
+                        refresh.getOrThrow().forEach { check ->
+                            total++
+                            if (symptomRepository.deleteCheck(check.checkId) is Resource.Error) failed++
+                        }
                     }
                     "lab" -> {
-                        labReportDao.clearAll()
-                        _effects.send(HistoryEffect.ShowMessage("Lab report history cleared successfully."))
+                        val refresh = labReportRepository.refreshReports(100)
+                        if (refresh.isFailure) {
+                            _effects.send(HistoryEffect.ShowMessage("Could not load lab report history; nothing was cleared."))
+                            return@launch
+                        }
+                        refresh.getOrThrow().forEach { report ->
+                            total++
+                            if (labReportRepository.deleteReport(report.reportId).isFailure) failed++
+                        }
                     }
                     "chat" -> {
-                        conversationDao.clearAll()
-                        _effects.send(HistoryEffect.ShowMessage("Chat consultations history cleared successfully."))
+                        val refresh = chatRepository.getConversations(1, 100)
+                        if (refresh.isFailure) {
+                            _effects.send(HistoryEffect.ShowMessage("Could not load chat history; nothing was cleared."))
+                            return@launch
+                        }
+                        refresh.getOrThrow().forEach { conversation ->
+                            total++
+                            if (chatRepository.deleteConversation(conversation.conversationId).isFailure) failed++
+                        }
+                    }
+                    else -> {
+                        _effects.send(HistoryEffect.ShowMessage("Unsupported history type: $type"))
+                        return@launch
                     }
                 }
+                val deleted = total - failed
+                val message = when {
+                    total == 0 -> "There is no history to clear."
+                    failed == 0 -> "Cleared $deleted records across your devices."
+                    else -> "Cleared $deleted of $total records; $failed could not be deleted."
+                }
+                _effects.send(HistoryEffect.ShowMessage(message))
             } catch (e: Exception) {
                 _effects.send(HistoryEffect.ShowMessage("Failed to clear history: ${e.localizedMessage}"))
+            } finally {
+                _isLoading.value = false
             }
         }
     }
 
     private fun parseChatTimestamp(dateStr: String): Long {
+        dateStr.toLongOrNull()?.let { return it }
         return try {
-            val parser = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", Locale.getDefault())
-            parser.parse(dateStr)?.time ?: 0L
-        } catch (e: Exception) {
+            SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", Locale.US).apply {
+                isLenient = false
+                timeZone = TimeZone.getTimeZone("UTC")
+            }.parse(dateStr.take(19))?.time ?: 0L
+        } catch (_: ParseException) {
             0L
         }
     }
@@ -329,23 +377,29 @@ class HistoryViewModel @Inject constructor(
         if (backup == null) return
         deletedItemsBackup[itemId] = backup
 
-        viewModelScope.launch {
-            try {
-                when (type) {
-                    "symptom" -> symptomRepository.deleteCheck(itemId)
-                    "lab" -> labReportRepository.deleteReportLocally(itemId)
-                    "chat" -> chatRepository.deleteConversation(itemId)
-                }
-            } catch (e: Exception) {
-                // log or handle local deletion failure
-            }
-        }
-
         pendingDeletes[itemId]?.cancel()
 
         val job = viewModelScope.launch {
-            delay(5000)
-            performPermanentDelete(itemId, type)
+            try {
+                when (type) {
+                    "symptom" -> symptomCheckDao.deleteCheckById(itemId)
+                    "lab" -> labReportDao.deleteReportById(itemId)
+                    "chat" -> conversationDao.deleteConversationById(itemId)
+                }
+                delay(5000)
+                performPermanentDelete(itemId, type)
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                deletedItemsBackup.remove(itemId)
+                when (type) {
+                    "symptom" -> symptomCheckDao.insertCheck((backup as SymptomCheck).toEntity())
+                    "lab" -> labReportRepository.restoreReport(backup as LabReport)
+                    "chat" -> chatRepository.restoreConversation(backup as Conversation)
+                }
+                pendingDeletes.remove(itemId)
+                _effects.trySend(HistoryEffect.ShowMessage("Failed to update local history: ${e.localizedMessage}"))
+            }
         }
         pendingDeletes[itemId] = job
 

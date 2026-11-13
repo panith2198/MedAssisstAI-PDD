@@ -32,10 +32,13 @@ This is the native Android client application for the MedAssist AI platform. The
 - **Gradle**: Version 9.3+
 
 ### Network Configuration for Device/Emulator Testing
-By default, the client Retrofit services connect to the backend server. To configure connections for your local device or emulator:
-1. Identify your local developer computer's Wi-Fi IP address (e.g., `192.168.1.10` via `ipconfig` on Windows).
-2. Ensure the backend FastAPI server is running with the `--host 0.0.0.0` configuration flag.
-3. Open `NetworkModule.kt` (located at `app/src/main/java/com/medassist/ai/di/NetworkModule.kt`) and update the `BASE_URL` parameter to point to your computer's local IP address and port `8000`.
+Both debug and release builds use the shared Dokploy API by default. To test against a backend running on the development computer, override the base URL at build time:
+
+```bash
+./gradlew assembleDebug -PMEDASSIST_API_BASE_URL=http://10.0.2.2:8000
+```
+
+For a physical device, replace `10.0.2.2` with the development computer's LAN IP and ensure the backend listens on `0.0.0.0:8000`.
 
 ---
 

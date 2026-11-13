@@ -12,12 +12,13 @@ import com.medassist.ai.domain.model.SymptomResult
 import com.medassist.ai.domain.model.UrgencyLevel
 import com.medassist.ai.domain.repository.SymptomRepository
 import com.medassist.ai.domain.usecase.symptom.Resource
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.map
-import kotlinx.coroutines.launch
+import java.text.ParseException
+import java.text.SimpleDateFormat
+import java.util.Locale
+import java.util.TimeZone
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -70,31 +71,56 @@ class SymptomRepositoryImpl @Inject constructor(
     }
 
     override fun getLocalHistory(): Flow<List<SymptomCheck>> {
-        // Trigger background refresh from network api
-        CoroutineScope(Dispatchers.IO).launch {
-            try {
-                val response = apiService.getSymptomHistory(page = 1, pageSize = 100)
-                if (response.isSuccessful) {
-                    val body = response.body()
-                    if (body != null && body.success && body.data != null) {
-                        val entities = body.data.items.map { dto ->
-                            dto.toEntity(dto.text, System.currentTimeMillis())
-                        }
-                        localDao.insertChecks(entities)
-                    }
-                }
-            } catch (e: Exception) {
-                // Background refresh failure ignored
-            }
-        }
-        // Continuous flow from Room
         return localDao.getAllChecksFlow().map { entities ->
             entities.map { it.toDomain() }
         }
     }
 
+    override suspend fun refreshHistory(pageSize: Int): Result<List<SymptomCheck>> {
+        return try {
+            if (pageSize < 1) {
+                return Result.failure(IllegalArgumentException("pageSize must be greater than zero"))
+            }
+            val entities = mutableListOf<SymptomCheckEntity>()
+            var page = 1
+            var total = Int.MAX_VALUE
+            while (entities.size < total) {
+                val response = apiService.getSymptomHistory(page, pageSize)
+                if (!response.isSuccessful) {
+                    return Result.failure(Exception("Failed to get symptom history with status code ${response.code()}"))
+                }
+                val body = response.body()
+                    ?: return Result.failure(Exception("Empty response body from symptom history API"))
+                if (!body.success) {
+                    return Result.failure(Exception(body.message))
+                }
+                val data = body.data ?: return Result.failure(Exception("No symptom history returned"))
+                total = data.total
+                val pageEntities = data.items.map { dto ->
+                    dto.toEntity(dto.text, System.currentTimeMillis())
+                }
+                entities.addAll(pageEntities)
+                if (pageEntities.isEmpty()) break
+                page++
+            }
+            localDao.replaceAll(entities)
+            Result.success(entities.map { it.toDomain() })
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
+    }
+
     override suspend fun deleteCheck(uuid: String): Resource<Unit> {
         return try {
+            val response = apiService.deleteSymptomCheck(uuid)
+            if (!response.isSuccessful) {
+                return Resource.Error("Failed to delete symptom check with status code ${response.code()}")
+            }
+            val body = response.body()
+                ?: return Resource.Error("Empty response body from delete symptom check API")
+            if (!body.success) {
+                return Resource.Error(body.message)
+            }
             localDao.deleteCheckById(uuid)
             Resource.Success(Unit)
         } catch (e: Exception) {
@@ -143,8 +169,20 @@ class SymptomRepositoryImpl @Inject constructor(
             whenToSeekCare = whenToSeekCare,
             disclaimer = disclaimer,
             responseLanguage = responseLanguage,
-            timestamp = defaultTimestamp
+            timestamp = parseTimestamp(createdAt, defaultTimestamp)
         )
+    }
+
+    private fun parseTimestamp(value: String?, fallback: Long): Long {
+        if (value == null) return fallback
+        return try {
+            SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss", Locale.US).apply {
+                isLenient = false
+                timeZone = TimeZone.getTimeZone("UTC")
+            }.parse(value.take(19))?.time ?: fallback
+        } catch (_: ParseException) {
+            fallback
+        }
     }
 
     private fun SymptomCheckEntity.toDomain(): SymptomCheck {

@@ -70,11 +70,11 @@ const findings = [
   },
   {
     id: "WEB-LOW-004",
-    title: "Default API fallback points to localhost",
+    title: "Default API endpoint is configured in the source fallback",
     file: "web/src/config/constants.js",
-    line: lineOf(files.constants, "localhost:8000"),
-    evidence: "API_BASE_URL falls back to http://localhost:8000/api/v1.",
-    recommendation: "Require VITE_API_URL in production builds and fail fast when it is missing.",
+    line: lineOf(files.constants, "medassisstai-api.welcos.in"),
+    evidence: "API_BASE_URL falls back to the public Dokploy API; VITE_API_URL can override it per environment.",
+    recommendation: "Set VITE_API_URL explicitly for each deployment environment.",
   },
   {
     id: "WEB-LOW-005",
